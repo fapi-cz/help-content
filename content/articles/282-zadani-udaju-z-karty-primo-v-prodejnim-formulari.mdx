@@ -19,7 +19,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/282-zadani-udaju-z-karty-primo-v-prodejnim-formulari
 order: 235
-updatedAt: 2026-07-13T12:06:51Z
+updatedAt: 2026-12-01T08:27:35.126Z
 legacyAnchors:
   - id: -Jak-tuto-monost-aktivovat-Nis89
     tag: h2
@@ -47,7 +47,7 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 4
 ---
-Chcete svým zákazníkům zjednodušit nákupní proces? Díky **platební bráně Stripe** je možné, aby zákazník **vyplnil platební údaje z karty přímo v prodejním formuláři**, bez nutnosti přesměrování na externí platební stránku.
+Při použití **platební brány Stripe** může zákazník **zadat platební údaje přímo v prodejním formuláři**. Další ověření nebo dokončení platby ale může vyžadovat přechod na jinou stránku.
 
 Tato funkce výrazně zrychluje a zpříjemňuje nákup – zejména na mobilních zařízeních.
 
@@ -59,8 +59,8 @@ Tato funkce je dostupná **pouze při použití platební brány Stripe** a je p
 
 ### Postup aktivace:
 
-1.  Přejděte do editace konkrétního **prodejního formuláře**, kde chcete tuto možnost používat.
-2.  V prodejním formuláři v kroku **3\. Platba, doprava a fakturace,** najděte sekci **Platební brány**
+1.  V nabídce **Prodej → <a href="https://web.fapi.cz/forms/" target="_blank" rel="noopener">Prodejní formuláře</a>** otevřete úpravu formuláře, kde chcete tuto možnost používat.
+2.  V úpravě <a href="https://web.fapi.cz/forms/" target="_blank" rel="noopener">prodejního formuláře</a> v kroku **3\. Platba, doprava a fakturace** najděte sekci **Platební brány**.
 3.  V této sekce zaškrtněte možnost:
 
     **„Údaje z platební karty zadávat v prodejním formuláři“**
@@ -77,22 +77,22 @@ Aby tato funkce správně fungovala, je **nezbytné sbírat údaj o státu** zá
 
 Aby se vám tato funkce správně v prodejním formuláři zobrazovala, je **nezbytné sbírat údaj o státu** zákazníka.
 
-🔒 Bez informace o zemi původu zákazníka totiž **platební brána Stripe neumožní zpracovat platbu přímo ve formuláři.**
+Bez údaje o státu zákazníka **FAPI vložený platební blok Stripe nezobrazí**.
 
 ### Jak ověřit, že stát sbíráte?
 
--   Ujistěte se, že máte v **sekci Zobrazená pole v 6. kroku prodejního formuláře** aktivované pole **„Stát“**.
+-   V úpravě <a href="https://web.fapi.cz/forms/" target="_blank" rel="noopener">prodejního formuláře</a> v kroku **6\. Zobrazená pole** zkontrolujte sběr údaje **Stát**.
 
 ![Zadání platební karty přímo v prodejním formuláři](/assets/articles/807593131df2104c.png)
 
 :::note
-Pokud po aktivaci nesouhlasíte se zobrazením další platební metody, např. **Klarna** - je potřeba si tuto možnost **deaktivovat přímo na platební bráně Stripe**.
+Uvnitř vloženého platebního bloku Stripe se mohou nabídnout i další způsobilé platební metody, například Klarna. Jejich nabídka není totožná se seznamem způsobů platby ve FAPI: řídí se nastavením ve Stripe a podmínkami konkrétní platby. Metodu, kterou nechcete nabízet, upravte v <a href="https://dashboard.stripe.com/settings/payment_methods" target="_blank" rel="noopener">nastavení platebních metod Stripe</a>.
 
-Důležité upozornění při tomto způsobu nefungují u Stripe platební metody pro Google a Apple Pay.
+Apple Pay a Google Pay mají další podmínky dostupnosti. Zapnutí přímého zadávání samo o sobě nezaručuje jejich zobrazení; podrobnosti najdete v návodu <a href="/article/334-stripe-a-pouzivani-apple-a-google-pay" target="_blank" rel="noopener">Stripe a používání Apple a Google Pay</a>.
 :::
 
 ## Výhody přímého zadání údajů ve formuláři
 
--   Rychlejší nákup bez přesměrování
+-   Zadání platebních údajů na stejném místě jako objednávky
 -   Lepší konverze na mobilních zařízeních
 -   Profesionální vzhled a vyšší důvěryhodnost

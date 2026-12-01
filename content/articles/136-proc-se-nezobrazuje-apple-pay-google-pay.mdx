@@ -15,7 +15,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/136-proc-se-nezobrazuje-apple-pay-google-pay
 order: 119
-updatedAt: 2026-07-13T10:54:57Z
+updatedAt: 2026-12-01T08:27:35.126Z
 legacyAnchors:
   - id: Pro-zkaznk-nevid-pi-objednvn-platbu-pes-Apple-pay-rfqho
     tag: h2
@@ -42,7 +42,7 @@ Následně se vám budou se tyto platební metody zobrazovat v prodejních formu
 Jejich zobrazení ale vždy závisí také na zařízení, prohlížeči a nastavení zákazníka.
 
 :::caution
-Dostupnost Apple Pay a Google Pay si ověříte ve FAPI v **Nastavení → Propojení aplikací**, po kliknutí na **Detail** dané platební brány. Pokud máte tyto metody zpřístupněné, uvidíte je v tabulce dostupných plateb.
+Dostupnost Apple Pay a Google Pay si ověříte ve FAPI v **Nastavení → <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>**, po kliknutí na **Detail** dané platební brány. Pokud máte tyto metody zpřístupněné, uvidíte je v tabulce dostupných plateb.
 
 Toto však neplatí pro Stripe. Dostupnost je viditelná pouze přímo ve Stripe.
 
@@ -93,7 +93,7 @@ Například na iPhonu v Safari se typicky zobrazí Apple Pay, zatímco na Androi
 :::danger
 **POZOR!!!**
 
-**Platební brána STRIPE je jediná, která tyto platební metody Google a Apple Pay nabízí přímo v platbě kartou.** Jelikož z jejich pohledu jde o platbu kartou. Tedy se vám v prodejních formulářích nebudou nabízet jako samotný způsob platby. Ale zobrazí se vždy až při platbě kartou.
+U Stripe se Apple Pay a Google Pay nenastavují jako samostatné položky seznamu způsobů platby FAPI. Nabídka uvnitř platebního rozhraní Stripe je od tohoto seznamu oddělená. Podmínky a rozdíl mezi vloženým blokem a přesměrováním popisuje návod <a href="/article/334-stripe-a-pouzivani-apple-a-google-pay" target="_blank" rel="noopener">Stripe a používání Apple a Google Pay</a>.
 
 
 
