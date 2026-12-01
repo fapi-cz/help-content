@@ -15,7 +15,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/30-import-plateb-z-banky
 order: 0
-updatedAt: 2026-07-13T09:30:13Z
+updatedAt: 2026-12-01T08:37:20.915Z
 ---
 Sotva můžeme tvrdit, že je prodejní proces automatický, dokud prodejní systém neumí sám párovat přijaté platby s fakturami. Jak se zbavit rutinní práce, jako je kontrola plateb na účtu, jejich párování s fakturami a ruční potvrzení zaplacení, si popíšeme v tomto článku.
 
@@ -29,12 +29,14 @@ Funkce _Import plateb_ propojí váš bankovní účet s FAPI. Aplikace v pravid
 
 Pokud jde o způsob importu plateb, na výběr máte ze dvou možností:
 
--   **API** - informace o došlých platbách získává FAPI přímo skrze _API (Application Programming Interface)_ rozhraní. Pro přístup je potřeba zadat speciálně vygenerovaný _token_ (šifrovací klíč). Metoda je nejjednodušší a nespolehlivější, momentálně ji však podporujeme pouze u Fio banky.
+-   **API (Application Programming Interface, rozhraní pro propojení aplikací)** – informace o došlých platbách získává FAPI přímo přes rozhraní banky nebo platební služby. Způsob udělení přístupu se liší podle poskytovatele; postupujte podle příslušného návodu níže.
 -   **FAPI e-mailová schránka** - informace o došlých platbách jsou vaší bankou zasílány do e-mailové schránky FAPI, odkud si je FAPI stahuje. Pokud nemá banka API, pak doporučujeme použít tento způsob.
 
 :::tip
 Doporučujeme pro účely přijímání plateb ve FAPI používat samostatný bankovní účet. V opačném případě se při importu plateb budou z bankovního účtu do FAPI stahovat i údaje o platbách, které s FAPI nesouvisí.
 :::
+
+**Načtou se i starší platby?** Časový rozsah importu závisí na zvolené metodě. První spuštění ani obnovení propojení neznamená načtení celé historie účtu. U e-mailového importu FAPI zpracovává dostupná bankovní oznámení ve schránce, nikoli historii bankovního účtu. Samotné nastavení přeposílání proto nepotvrzuje, že se doplnily také starší platby.
 
 ## Z jakých bank lze platby stahovat?
 
@@ -52,7 +54,7 @@ FAPI aktuálně podporuje import plateb z následujících bank:
 -   Česká spořitelna (CZ)
 
 :::caution
-Nabídku bank, ze kterých FAPI dokáže importovat platby, rozšiřujeme postupně. Pokud vaše banka chybí, napište nám a my ji do FAPI přidáme. Bohužel ne všechny banky komunikují ve formátu, který FAPI vyžaduje, a propojení pak není možné. Z bank na českém trhu je to případ třeba mBank.
+Nabídku bank, ze kterých FAPI dokáže importovat platby, rozšiřujeme postupně. Pokud vaše banka chybí, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište nám</a>. Bohužel ne všechny banky komunikují ve formátu, který FAPI vyžaduje, a propojení pak není možné. Z bank na českém trhu je to případ třeba mBank.
 :::
 
 ## Jak se párují platby?
@@ -84,8 +86,8 @@ Informace o platbách došlých na účet se získávají u každé banky specif
 
 Při importu plateb přes API rozhraní si potřebné informace o platbách stahuje FAPI přímo z vaší banky. Na straně banky (v internetovém bankovnictví) je potřeba mu k tomu pouze udělit oprávnění, a to pomocí tzv. _API klíče_ neboli _tokenu_.
 
--   [Jak vytvořit token ve Fio bance](/article/31-jak-vytvorit-token-ve-fio-bance)
--   [Import plateb Česká Spořitelna](/article/174-import-plateb-ceska-sporitelna)
+-   <a href="/article/31-jak-vytvorit-token-ve-fio-bance" target="_blank" rel="noopener">Jak vytvořit token ve Fio bance</a>
+-   <a href="/article/174-import-plateb-ceska-sporitelna" target="_blank" rel="noopener">Import plateb Česká Spořitelna</a>
 
 #### Import přes e-mail
 
@@ -93,26 +95,26 @@ Princip importu plateb přes e-mail spočívá v tom, že v internetovém bankov
 
 Výsledkem nastavení je, že kdykoli je připsána platba na váš bankovní účet, odešle se e-mail s údaji o platbě do FAPI.
 
--   [Nastavení zasílání e-mailů o příchozích platbách z Fio banky](/article/32-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-fio-banky)
--   [Nastavení zasílání e-mailů o příchozích platbách z Komerční banky](/article/33-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-komercni-banky)
--   [Nastavení zasílání e-mailů o příchozích platbách z Raiffeisenbank](/article/35-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-raiffeisen-bank)
--   [Nastavení zasílání e-mailů o příchozích platbách z ČSOB](/article/36-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-csob)
--   [Nastavení zasílání e-mailů o příchozích platbách z MONETA Money Bank](/article/34-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-moneta-money-bank)
--   [Nastavení zasílání e-mailů o příchozích platbách z Air Bank](/article/40-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-air-bank)
--   [Nastavení zasílání e-mailů o příchozích platbách z Tatra banky](/article/37-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-tatra-banky)
--   [Nastavení zasílání e-mailů o příchozích platbách z UniCredit Bank](/article/38-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-unicredit-bank)
--   [Nastavení zasílání e-mailů o příchozích platbách z VÚB banky](/article/39-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-vub-banky)
+-   <a href="/article/32-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-fio-banky" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z Fio banky</a>
+-   <a href="/article/33-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-komercni-banky" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z Komerční banky</a>
+-   <a href="/article/35-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-raiffeisen-bank" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z Raiffeisenbank</a>
+-   <a href="/article/36-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-csob" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z ČSOB</a>
+-   <a href="/article/34-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-moneta-money-bank" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z MONETA Money Bank</a>
+-   <a href="/article/40-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-air-bank" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z Air Bank</a>
+-   <a href="/article/37-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-tatra-banky" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z Tatra banky</a>
+-   <a href="/article/38-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-unicredit-bank" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z UniCredit Bank</a>
+-   <a href="/article/39-nastaveni-zasilani-e-mailu-o-prichozich-platbach-z-vub-banky" target="_blank" rel="noopener">Nastavení zasílání e-mailů o příchozích platbách z VÚB banky</a>
 
 ### 2\. Nastavení importu plateb ve FAPI
 
-Na záložce **Nastavení - Způsoby platby** stiskněte tlačítko **Nový import plateb**.
+Na záložce **Nastavení → <a href="https://web.fapi.cz/settings/importers" target="_blank" rel="noopener">Způsoby platby</a>** stiskněte tlačítko **Nový import plateb**.
 
 ![Import plateb z banky](/assets/articles/1637466e13a0283d.png)
 
 #### API
 
 :::caution
-Způsob importu pomocí API podporuje pouze Fio banka a Česká spořitelna.
+Nastavení přístupu přes API se liší podle poskytovatele. Pro Fio banku pokračujte následujícími kroky; pro Českou spořitelnu použijte <a href="/article/174-import-plateb-ceska-sporitelna" target="_blank" rel="noopener">samostatný postup propojení</a> a pro Wise návod <a href="/article/323-propojeni-wise-ve-fapi" target="_blank" rel="noopener">Propojení Wise ve FAPI</a>.
 :::
 
 :::tip
@@ -144,7 +146,7 @@ Import přes API rozhraní je spolehlivější a přitom jednodušší na nastav
 
 **Alternativní způsob: Přeposílání přes vlastní e-mailovou schránku.**
 
-Potřeba kontaktovat podporu FAPI, ať tuto možnost povolíme.
+Pro povolení této možnosti <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">kontaktujte podporu FAPI</a>.
 
 Tento způsob je ideální v případech, kdy:
 
@@ -161,8 +163,8 @@ Tímto způsobem budete mít přehled o tom, co posílá banka, a zároveň bude
 
 ![Import plateb z banky](/assets/articles/3e3bc1ceccc2874d.png)
 
-[Preposilani emailu z fapi do e-mailove-schranky](/article/234-preposilani-emailu-do-fapi-e-mailove-schranky)
+<a href="/article/234-preposilani-emailu-do-fapi-e-mailove-schranky" target="_blank" rel="noopener">Přeposílání e-mailů do FAPI e-mailové schránky</a>
 
 :::tip
-Před ostrým provozem doporučujeme import plateb otestovat. Více informací najdete v návodu [Testování importu plateb z banky a jejich párování](/article/89-testovani-importu-plateb-z-banky-a-jejich-parovani).
+Před ostrým provozem doporučujeme import plateb otestovat. Více informací najdete v návodu <a href="/article/89-testovani-importu-plateb-z-banky-a-jejich-parovani" target="_blank" rel="noopener">Testování importu plateb z banky a jejich párování</a>.
 :::
