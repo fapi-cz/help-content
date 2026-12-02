@@ -11,9 +11,18 @@ keywords:
   - Fakturace
 sourceUrl: https://napoveda.fapi.cz/article/91-tiskova-verze-faktury
 order: 118
-updatedAt: 2026-07-13T10:51:36Z
+updatedAt: 2026-12-02T11:26:03.813Z
+redirects: []
 ---
 FAPI vystavuje a posílá faktury ve formátu PDF. Výměna prodejních dokladů v elektronické podobě šetří nejen náklady, ale také životní prostředí.
+
+:::info
+Vygenerované jednotlivé PDF faktur s alespoň jednou položkou automaticky obsahují vložený soubor **invoice.isdoc** se strukturovanými údaji ve formátu ISDOC pro elektronickou fakturaci. Údaje lze využít pro přenos do kompatibilního účetního softwaru. Platí to pro standardní i tiskovou verzi PDF.
+
+Dřívější PDF ještě tento formát nepodporovali a zůstávají uložená v mezipaměti. Tímto souborem se automaticky zpětně nedoplňují; rozhodující je nové vygenerování PDF, nikoli jeho opětovné stažení.
+
+Při <a href="/article/85-export-faktur" target="_blank" rel="noopener">exportu faktur do PDF</a> zvolte samostatný soubor pro každou fakturu. Sloučený export pro tisk nezachovává vložený ISDOC jednotlivých dokladů.
+:::
 
 Pokud přesto potřebujete faktury tisknout, doporučujeme využít _tiskovou verzi faktury_. Jde o specifickou šablonu faktury bez barevných ploch (obsahem a rozvržením se tisková verze nijak neliší od standardní faktury). Díky absenci podbarvení tak při tisku ušetříte náplň tiskárny.
 
@@ -21,12 +30,10 @@ Pokud přesto potřebujete faktury tisknout, doporučujeme využít _tiskovou ve
 
 S tiskovou verzí faktury se ve FAPI setkáte na několika místech:
 
--   **na stránce s detailem faktury** - fakturu si zde můžete zobrazit nebo stáhnout jak ve standardní verzi, tak i ve verzi pro tisk,
+- **na stránce s detailem faktury** - fakturu si zde můžete zobrazit nebo stáhnout jak ve standardní verzi, tak i ve verzi pro tisk,
 
-    ![Tisková verze faktury](/assets/articles/9e15b5c2f8f08e3c.png)
+  ![Tisková verze faktury](/assets/articles/9e15b5c2f8f08e3c.png)
+- **v exportu faktur** - při <a href="/article/85-export-faktur" target="_blank" rel="noopener">exportu do formátu PDF</a> můžete zvolit, zda se má pro export použít tisková verze faktury (volba je nastavena jako výchozí),
 
--   **v exportu faktur** - při [exportu do formátu PDF](/article/85-export-faktur) můžete zvolit, zda se má pro export použít tisková verze faktury (volba je nastavena jako výchozí),
-
-    ![Tisková verze faktury](/assets/articles/fc26275734b81487.png)
-
--   **v šablonách zpráv a upomínek** - chcete-li tisk faktur usnadnit také svým zákazníkům, můžete do zasílaného e-mailu vložit odkaz na tiskovou verzi faktury pomocí zástupného symbolu _\{pdfPrinterFriendly\}_.
+  ![Tisková verze faktury](/assets/articles/fc26275734b81487.png)
+- **v šablonách zpráv a upomínek** - chcete-li tisk faktur usnadnit také svým zákazníkům, můžete do zasílaného e-mailu vložit odkaz na tiskovou verzi faktury pomocí zástupného symbolu _\{pdfPrinterFriendly}_.
