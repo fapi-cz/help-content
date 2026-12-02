@@ -13,7 +13,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/73-opakovane-platby
 order: 14
-updatedAt: 2026-11-03T15:30:56.467Z
+updatedAt: 2026-12-01T08:27:35.126Z
 legacyAnchors:
   - id: Nejdleitj-pravidlo-T4zJn
     tag: h3
@@ -121,6 +121,10 @@ Opakované platby jsou přímo závislé na platební bráně – brána musí u
 - GoPay, ThePay, Comgate, GP Webpay: je potřeba požádat bránu o povolení plateb na vyžádání (schvalování je individuální).
 - Stripe: opakované platby jsou dostupné už v základu (žádat není potřeba).
 - V <a href="/article/59-zalozeni-a-integrace-platebni-brany-pays" target="_blank" rel="noopener">propojení Pays s FAPI</a> není dostupné automatické strhávání z karty. Toto omezení se týká propojení ve FAPI, nikoli celé nabídky služeb Pays.
+
+**GoPay, Apple Pay a Google Pay:** dostupnost peněženky a aktivace plateb na vyžádání (On Demand) jsou dvě různé podmínky. U GoPay lze opakovanou platbu založit i přes Apple Pay nebo Google Pay, pokud je příslušná metoda dostupná a máte splněné podmínky opakovaných plateb.
+
+Samotné zobrazení peněženky ani uhrazení objednávky nepotvrzuje, že je navázané automatické strhávání. Po první úhradě <a href="/article/263-jak-poznate-zda-ma-klient-napojenou-kartu-pro-automaticke-strhavani" target="_blank" rel="noopener">ověřte napojení karty pro automatické strhávání</a>.
 
 ## Nastavení opakovaných plateb v prodejním formuláři
 
