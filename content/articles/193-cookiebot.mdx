@@ -13,13 +13,25 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/193-cookiebot
 order: 190
-updatedAt: 2026-07-13T11:21:34Z
+updatedAt: 2026-12-02T08:32:54Z
 ---
-Pokud používáte správu cookies pomocí pluginu [Cookiebot](https://www.cookiebot.com/), můžete narazit na problém, kdy se prodejní formuláře nezobrazí, dokud zákazník nesouhlasí se všemi cookies.
+Pokud používáte správu cookies pomocí pluginu <a href="https://www.cookiebot.com/" target="_blank" rel="noopener">Cookiebot</a>, můžete narazit na problém, kdy se prodejní formuláře nezobrazí, dokud zákazník nesouhlasí se všemi cookies.
 
-Problém je v tom že Cookiebot kompletně blokuje načtení scriptu pro prodejní formulář.
+Příčinou může být to, že Cookiebot blokuje načtení skriptu prodejního formuláře. Než přidáte výjimku, ověřte, že blokuje právě tento skript.
 
-Aktuální řešení je upravit script, kterým vkládáte prodejní formulář do vaši stránek.
+## Co znamená výjimka z blokování
+
+Atribut `data-cookieconsent="ignore"` vyjme daný skript z automatického blokování Cookiebotem. **Sám ale neřídí souhlas s analytickým nebo reklamním měřením.**
+
+:::caution
+Prodejní formulář může při odeslání předat s objednávkou také reklamní identifikátory dostupné v cookies nebo adrese stránky. Samotné vypnutí podpory Google Analytics ve FAPI toto předávání nevypíná. Výjimku proto nepřidávejte automaticky jako obecné řešení souhlasů. Použijte ji pouze tehdy, pokud správce webu ověřil, že skript Cookiebot skutečně blokuje a že je samostatně zajištěno, aby se cookies vyžadující souhlas neukládaly bez jeho udělení. U předávání reklamních identifikátorů s objednávkou je potřeba samostatně ověřit, zda respektuje volbu zákazníka.
+:::
+
+Cookiebot vysvětluje účinek a omezení atributu v <a href="https://support.cookiebot.com/hc/en-us/articles/360009063660-Disable-automatic-cookie-blocking-for-a-specific-script" target="_blank" rel="noopener">návodu k vyjmutí konkrétního skriptu z automatického blokování</a>.
+
+## Jak vypadá úprava skriptu
+
+Následující příklad ukazuje pouze vyjmutí skriptu z automatického blokování, nikoli nastavení souhlasu s měřením.
 
 
 
@@ -29,7 +41,7 @@ Script prodejního formuláře vypadá nějak takto:
 <script type="text/javascript" src="https://form.fapi.cz/script.php?id=138f384d-0b93-11e9-90xb3-0a483fe6dc7e"></script>
 ```
 
-Pro správnou funkčnost prodejního formuláře s kombinací s Cookiebot je potřeba upravit script a přidat attribut:
+Pro vyjmutí skriptu z automatického blokování se do jeho značky přidává atribut:
 
 ```text
 data-cookieconsent="ignore"
@@ -41,7 +53,7 @@ Výsledný script potom bude vypadat takto:
 <script type="text/javascript" src="https://form.fapi.cz/script.php?id=138f384d-0b93-11e9-90xb3-0a483fe6dc7e" data-cookieconsent="ignore"></script>
 ```
 
-Po nasazení prodejního formuláře na vaše stránky s tímto atribudem se prodejní formulář na stránce zobrazí i v případě že zákazník neodsouhlasi všechny cookies.
+Cookiebot pak tento skript neblokuje podle souhlasu s cookies. Tím není potvrzené, že je samostatně řízené měření uvnitř formuláře nebo v dalších skriptech na stránce.
 
 
 
@@ -49,4 +61,4 @@ Vždy kopírujete script prodejního formuláře z náhledu prodejního formulá
 
 
 
-Více o tom jaké cookies používá prodejní formulář se dozvíte v naší nápovědě [Cookies prodejních formulářů](/article/137-cookies-prodejnich-formularu).
+Více o tom jaké cookies používá prodejní formulář se dozvíte v naší nápovědě <a href="/article/137-cookies-prodejnich-formularu" target="_blank" rel="noopener">Cookies prodejních formulářů</a>.
