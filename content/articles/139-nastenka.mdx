@@ -11,21 +11,21 @@ keywords:
   - Začínáme
 sourceUrl: https://napoveda.fapi.cz/article/139-nastenka
 order: 147
-updatedAt: 2026-07-13T11:00:07Z
+updatedAt: 2026-12-02T08:58:53Z
 ---
 FAPI Nástěnka je stránka, která se vám zobrazí přihlášení do FAPI účtu. Představuje zjednodušený náhled vystavených objednávek, které dále dělí na zaplacené, nezaplacené ve splatnosti a nezaplacené po splatnosti. Všechny částky přepočítáváme do jedné měny, kterou máte ve FAPI účtu jako hlavní (tuzemskou měnu), a jste-li plátce DPH, jsou to sumy bez DPH.
 
 :::danger
-**Nástěnka neslouží jako náhled do účetnictví.** Zobrazované výpočty v Nástěnce fungují jinak, než jak je běžné s nimi pracovat v účetnictví / daňové evidenci. Podklady pro účetnictví získáte přes [Exporty faktur](/article/85-export-faktur).
+**Nástěnka neslouží jako náhled do účetnictví.** Zobrazované výpočty v Nástěnce fungují jinak, než jak je běžné s nimi pracovat v účetnictví / daňové evidenci. Podklady pro účetnictví získáte přes <a href="/article/85-export-faktur" target="_blank" rel="noopener">Exporty faktur</a>.
 :::
 
-Údaje vypočítané v nástěnce se vztahují k **datu vystavení prvního dokladu** v objednávce. Tím může být zálohová faktura, faktura nebo zjednodušený daňový doklad. Do hodnot některých kvadrantů se tak mohou započítávat i platby a dobropisy, které vznikly s pozdějším datem, ale vztahují se k prvotnímu dokladu ve filtrovaném období.
+Údaje v horním přehledu objednávek se vztahují k **datu vystavení prvního dokladu** v objednávce. Tím může být zálohová faktura, faktura nebo zjednodušený daňový doklad. Do hodnot některých kvadrantů se tak mohou započítávat i platby a dobropisy, které vznikly s pozdějším datem, ale vztahují se k prvotnímu dokladu ve filtrovaném období.
 
 ### 
 
 ![Nástěnka](/assets/articles/a673b84794f1d2ad.png)
 
-Nástěnka se dále přepočítává vzhledem k jednotlivým [Projektům](/article/132-projekty), které ve FAPI účtu používáte. Data v nástěnce tak mohou být **celková** (za všechny projekty), nebo jen **dílčí** za jeden konkrétní projekt.
+Nástěnka se dále přepočítává vzhledem k jednotlivým <a href="/article/132-projekty" target="_blank" rel="noopener">Projektům</a>, které ve FAPI účtu používáte. Data v nástěnce tak mohou být **celková** (za všechny projekty), nebo jen **dílčí** za jeden konkrétní projekt.
 
 ### Modrý kvadrant OBJEDNÁNO
 
@@ -101,16 +101,24 @@ Zatímco Nástěnka pracuje s Objednávkami (které jsou jedním obchodním př�
 
 ## **Nástěnka u neplátců DPH**
 
-Neplátci DPH máte na stránce Nástěnky k dispozici souhrnný přehled o svém výdělku a obratu. Tento přehled najdete ve **spodní části stránky v sekci "Nástěnka"**.
+Ve spodní části <a href="https://web.fapi.cz/" target="_blank" rel="noopener">Nástěnky</a> najdete **Obrat pro povinnou registraci k DPH**. Tento ukazatel má vlastní výpočet a nemusí odpovídat částkám v horních kvadrantech.
 
 #### **Co zde pro vás počítáme?**
 
--   **Aktuální výdělek**
--   **Nezaplacené objednávky**
--   **Obrat pro povinnou registraci k DPH**
--   **Notifikace při blížícím se limitu**
--   Pokud se váš obrat začne blížit hranici **2 000 000 Kč**, obdržíte upozornění (notifikaci) do **zvonečku v horní části stránky**.
+- **Období:** aktuální kalendářní rok podle data platby jednotlivého dokladu, nikoli podle data jeho vystavení. Časový filtr horního přehledu ani vybraný projekt tento ukazatel neomezují.
+- **Zahrnuté doklady:** zaplacené faktury, zjednodušené daňové doklady a dobropisy. Nezapočítávají se zálohové faktury, neuhrazené, stornované a testovací doklady ani doklady v režimu přenesené daňové povinnosti (reverse charge).
+- **Částky:** hodnoty bez DPH přepočtené kurzem uloženým u jednotlivých dokladů. U dobropisu rozhodují stejné podmínky včetně data jeho platby; samotné vystavení neuhrazeného dobropisu nestačí.
+- **Země odběratele:** rozhoduje země ve fakturační adrese:
+  - Při nastaveném fakturování v <a href="/article/101-prodej-zbozi-na-dalku-a-rezim-oss" target="_blank" rel="noopener">režimu OSS</a> se zahrnují odběratelé z tuzemské země.
+  - Při nastavení fakturace s místem plnění v tuzemsku se zahrnují odběratelé ze zemí EU.
+  - Zahrnují se také doklady s existující fakturační adresou bez vyplněné země.
 
-Tento přehled umožňuje neplátcům snadno sledovat svůj obrat a včas se připravit na případnou povinnost registrace k DPH.
+Například faktura vystavená v prosinci a zaplacená až v lednu vstoupí do ukazatele za rok lednové platby. Proto se tento údaj může lišit od přehledu objednávek za prosinec.
+
+:::caution
+Ukazatel vychází z dokladů evidovaných ve FAPI. Nenahrazuje posouzení vašich daňových a registračních povinností s účetní nebo daňovým poradcem. Nejde ani o samostatný přehled obratu pro registraci k OSS.
+:::
 
 ![Nástěnka](/assets/articles/e0a62d9c98f601fb.png)
+
+<a href="/assets/articles/e0a62d9c98f601fb.png" target="_blank" rel="noopener">Zobrazit přehled v plném rozlišení</a>
