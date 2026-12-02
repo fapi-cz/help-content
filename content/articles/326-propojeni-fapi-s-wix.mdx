@@ -17,7 +17,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/326-propojeni-fapi-s-wix
 order: 287
-updatedAt: 2026-07-27T13:15:01Z
+updatedAt: 2026-12-02T10:53:07.773Z
 legacyAnchors:
   - id: Videonpovda-ZUFpL
     tag: h2
@@ -89,6 +89,7 @@ legacyAnchors:
     text: Shrnutí
     occurrence: 0
     headingIndex: 13
+redirects: []
 ---
 Propojení FAPI s platformou **Wix** umožňuje předávat zákazníky z objednávek ve FAPI do Wix. Díky tomu můžete ve Wix automaticky vytvářet nebo aktualizovat kontakty, pracovat se štítky, členy webu a odznaky.
 
@@ -102,22 +103,18 @@ Celý postup najdete také ve videonápovědě.
 <Video src="https://www.youtube.com/embed/Yz0xxc6AbJU" />
 :::
 
-
-
 ## Co budete potřebovat
 
 Pro propojení potřebujete:
 
--   aktivní účet ve FAPI,
--   aktivní účet ve [**Wix**](https://www.wix.com/),
--   API klíč z Wix,
--   ID Wix stránky.
+- aktivní účet ve FAPI,
+- aktivní účet ve [**Wix**](https://www.wix.com/),
+- API klíč z Wix,
+- ID Wix stránky.
 
 ID stránky je potřeba pro propojení API klíče s konkrétním webem. Wix ve své dokumentaci uvádí, že Site ID najdete v URL adrese dashboardu webu, konkrétně za částí `/dashboard/`  .
 
-
-
-## 1\. Získání ID stránky ve Wix
+## 1. Získání ID stránky ve Wix
 
 Přihlaste se do Wix, v každé stránce pak v url adrese je schovaný vaše tzv. Site ID.
 
@@ -127,47 +124,39 @@ Jde o část adresy za dashboard/  a před dalším lomítkem /setup.
 
 **Toto ID si zkopírujte.** Budete ho vkládat do FAPI.
 
-
-
 ![Propojení FAPI s Wix](/assets/articles/a61bee0618e805c4.png)
 
-
-
-## 2\. Vytvoření API klíče ve Wix
+## 2. Vytvoření API klíče ve Wix
 
 Ve Wix přejděte do nastavení účtu a otevřete správu API klíčů.
 
 Postup:
 
-1.  Klikněte na svůj uživatelský účet vpravo nahoře.
+1. Klikněte na svůj uživatelský účet vpravo nahoře.
 
 ![Propojení FAPI s Wix](/assets/articles/41285e3e7e5ebd6c.png)
 
-2.  Otevřete nastavení účtu.
+1. Otevřete nastavení účtu.
 
 ![Propojení FAPI s Wix](/assets/articles/14ab227f5bd944eb.png)
 
-3.  Přejděte do části **API Keys**.
-
-
+1. Přejděte do části **API Keys**.
 
 ![Propojení FAPI s Wix](/assets/articles/252c10e7e64476c0.png)
 
-4.  Klikněte na vpravo nahoře na vytvoření nového API klíče "+ Generate API Key"
+1. Klikněte na vpravo nahoře na vytvoření nového API klíče "+ Generate API Key"
 
 ![Propojení FAPI s Wix](/assets/articles/cec1de5a14fa5ff7.png)
 
 API klíč si pojmenujte, například **FAPI**.
 
-3.  Vyberte, pro které stránky (Sites) má být klíč dostupný.
-4.  Nastavte oprávnění (Permissions), na **All permissions**.
-5.  Vygenerujte API klíč.
-
-
+1. Vyberte, pro které stránky (Sites) má být klíč dostupný.
+2. Nastavte oprávnění (Permissions), na **All permissions**.
+3. Vygenerujte API klíč.
 
 ![Propojení FAPI s Wix](/assets/articles/467ac5f4fc08fc77.png)
 
-6.  Následně budete vyzvání k vygenerování **ověřovacího kódu**, který přijde na **váš email**. Kód je platný po 10 min a můžete jej upravit 20x za den
+1. Následně budete vyzvání k vygenerování **ověřovacího kódu**, který přijde na **váš email**. Kód je platný po 10 min a můžete jej upravit 20x za den
 
 ![Propojení FAPI s Wix](/assets/articles/efbe9ed32a1c3363.png)
 
@@ -181,9 +170,7 @@ Po vygenerování **API klíč zkopírujte**. Budete je vkládat do FAPI.
 
 API klíče je potřeba uchovávat bezpečně a používat je pouze tam, kde je to nezbytné.
 
-
-
-## 3\. Propojení Wix s FAPI
+## 3. Propojení Wix s FAPI
 
 Ve FAPI přejděte tradičně do karty Nastavení a Propojení aplikací:
 
@@ -197,9 +184,9 @@ Najděte propojení **Wix** a klikněte na **Připojit**.
 
 Vyplňte:
 
--   **API klíč** z Wix,
--   **ID Wix stránky**.
--   Nastavení uložte.
+- **API klíč** z Wix,
+- **ID Wix stránky**.
+- Nastavení uložte.
 
 ![Propojení FAPI s Wix](/assets/articles/2baf27efc42c347b.png)
 
@@ -211,21 +198,17 @@ Pokud by se při ukládání zobrazila chyba **"zadané údaje nejsou správné"
 Nově vytvořený API klíč může chvíli trvat, než se ve Wix autorizuje.
 :::
 
-
-
-## 4\. Vložení prodejního formuláře FAPI do Wix
+## 4. Vložení prodejního formuláře FAPI do Wix
 
 Chcete na Wix stránku vložit přímo prodejní formulář FAPI, použijte samostatnou nápovědu:
 
 [**Jak vložit prodejní formulář FAPI do WIX**](/article/151-jak-vlozit-prodejni-formular-do-stranek-wixu)
 
-
-
-## 5\. Akce v prodejním formuláři
+## 5. Akce v prodejním formuláři
 
 Po propojení Wix s FAPI můžete ve FAPI nastavit akce, které se spustí například po vytvoření nebo zaplacení objednávky.
 
-Akce nastavíte v prodejním formuláři v části ve **4\. krok Akce**
+Akce nastavíte v prodejním formuláři v části ve **4. krok Akce**
 
 Můžete pracovat například s těmito akcemi:
 
@@ -233,9 +216,7 @@ Můžete pracovat například s těmito akcemi:
 
 Konkrétní akci zvolte podle toho, co chcete, aby se po objednávce stalo.
 
-
-
-## 6\. Kontakty a členové ve Wix
+## 6. Kontakty a členové ve Wix
 
 Zákazníci z objednávek ve FAPI se do Wix předávají jako kontakty, což si nastavíte přímo v akcích prodejního formuláře, dle předchozího bodu.
 
@@ -251,9 +232,7 @@ Rovněž v této sekci můžete vytvářet i **členy webu**. Doporučujeme proj
 
 ![Propojení FAPI s Wix](/assets/articles/780f7b6b5b9e3984.png)
 
-
-
-## 7\. Štítky ve Wix
+## 7. Štítky ve Wix
 
 Štítky se ve Wix používají pro organizaci a segmentaci kontaktů. A jsou volitelné, nikoliv povinné.
 
@@ -261,22 +240,22 @@ Wix štítky popisuje jako statické značky, pomocí kterých můžete kontakty
 
 Štítky jsou:
 
--   interní,
--   viditelné pouze v administraci Wix,
--   určené pro správu kontaktů,
--   vhodné pro segmentaci, filtrování a automatizace.
+- interní,
+- viditelné pouze v administraci Wix,
+- určené pro správu kontaktů,
+- vhodné pro segmentaci, filtrování a automatizace.
 
 Příklady štítků:
 
--   VIP klient,
--   B2B,
--   Z newsletteru,
--   FAPI,
--   Kurz zakoupen.
+- VIP klient,
+- B2B,
+- Z newsletteru,
+- FAPI,
+- Kurz zakoupen.
 
 Jeden kontakt může mít přiřazený jeden nebo více štítků.
 
-## 8\. Odznaky ve Wix
+## 8. Odznaky ve Wix
 
 Odznaky se týkají členů webu a členské části Wix.
 
@@ -284,19 +263,19 @@ Wix uvádí, že odznaky slouží k vizuálnímu označení členů, pomáhají 
 
 Odznaky jsou:
 
--   veřejné,
--   viditelné u člena webu,
--   spojené s Wix Members Area,
--   vhodné pro označení rolí nebo úrovní členství,
--   použitelné i pro řízení přístupu k vybranému obsahu.
+- veřejné,
+- viditelné u člena webu,
+- spojené s Wix Members Area,
+- vhodné pro označení rolí nebo úrovní členství,
+- použitelné i pro řízení přístupu k vybranému obsahu.
 
 Příklady odznaků:
 
--   Administrátor,
--   Expert,
--   Premium člen,
--   VIP,
--   Absolvent kurzu.
+- Administrátor,
+- Expert,
+- Premium člen,
+- VIP,
+- Absolvent kurzu.
 
 Jeden člen může mít přiřazený jeden nebo více odznaků.
 
@@ -306,14 +285,14 @@ Jeden člen může mít přiřazený jeden nebo více odznaků.
 Zjednodušeně: **štítky slouží hlavně pro interní práci s kontakty**, zatímco **odznaky slouží pro práci se členy webu a mohou být viditelné i navenek**.
 :::
 
-| Funkce | Štítky / Labels | Odznaky / Badges |
-| --- | --- | --- |
-| Viditelnost | Skryté, pouze v administraci | Veřejné, viditelné u člena |
-| Použití | Kontakty a CRM | Členové webu a komunita |
-| Hlavní účel | Segmentace, filtrování, marketing | Role, status, přístup, ocenění |
-| Příklad | B2B, VIP klient, Z newsletteru | Expert, Premium člen, Administrátor |
+| Funkce      | Štítky / Labels                   | Odznaky / Badges                    |
+| ----------- | --------------------------------- | ----------------------------------- |
+| Viditelnost | Skryté, pouze v administraci      | Veřejné, viditelné u člena          |
+| Použití     | Kontakty a CRM                    | Členové webu a komunita             |
+| Hlavní účel | Segmentace, filtrování, marketing | Role, status, přístup, ocenění      |
+| Příklad     | B2B, VIP klient, Z newsletteru    | Expert, Premium člen, Administrátor |
 
-## 9\. Ověření správného nastavení
+## 9. Ověření správného nastavení
 
 Po testovací objednávce si můžete ve FAPI ověřit, zda se akce do Wix správně spustily.
 
@@ -321,18 +300,16 @@ Zápisy najdete v tzv. [**historii změn.**](/article/283-jak-zjistit-jake-akce-
 
 V historii uvidíte například informaci, že byl do Wix přidán kontakt, štítek, člen nebo odznak.
 
-
-
 ## Shrnutí
 
 Propojení FAPI s Wixem umožňuje předávat zákazníky z FAPI do Wix a pracovat s nimi jako s kontakty nebo členy webu.
 
 Ve FAPI můžete automaticky spouštět akce, které ve Wix:
 
--   vytvoří nebo aktualizují kontakt se štítky,
--   nebo kontakt a štítky odeberou,
--   vytvoří člena webu a odznaky,
--   nebo odeberou člena a odznaky,
--   případně odeberou člena.
+- vytvoří nebo aktualizují kontakt se štítky,
+- nebo kontakt a štítky odeberou,
+- vytvoří člena webu a odznaky,
+- nebo odeberou člena a odznaky,
+- případně odeberou člena.
 
 Díky tomu můžete propojit prodej přes FAPI s webem, členskou sekcí nebo komunitní částí ve Wix.
