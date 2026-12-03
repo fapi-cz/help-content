@@ -13,7 +13,7 @@ keywords:
   - Fakturace
 sourceUrl: https://napoveda.fapi.cz/article/147-jak-na-vraceni-penez-klientovi
 order: 41
-updatedAt: 2026-11-23T10:54:16.326Z
+updatedAt: 2026-12-03T08:17:00Z
 redirects: []
 ---
 Dostali jste se do situace, kdy si váš zákazník sice objednal a zaplatil vícero položek, ale některou nebo všechny chce vrátit?
@@ -81,9 +81,11 @@ Dohledání konkrétní platby přímo z detailu dokladu
 - Vrátit platbu a vystavit dobropis: Pouze plná refundace, tedy odeslání celé částky. Po výběru této možnosti dojde k přesměrování do okna s vytvořením nového ODD, kde budou předvyplněny datumy, důvod refundace a údaje nakupujícího. Během úpravy nového ODD můžete provádět dílčí změny.
 
 :::caution
-Zrychlená refundace platby provedené platební kartou je k dispozici jen u platebních bran GoPay, Stripe, Comgate a ThePay.
+Zrychlená refundace platby provedené platební kartou je k dispozici jen u platebních bran GoPay, Stripe, Comgate a **ThePay přes Novou platební bránu (API v2)**.
 
-U plateb zprostředkovaných jinými branami nabídku tlačítek pro refundaci neuvidíte.
+U ThePay rozhoduje verze propojení, přes které byla původní platba přijata. Platbu přijatou přes **Starou platební bránu (API v1)** nelze refundovat přímo z FAPI; vrácení vyřiďte v administraci ThePay. Přehled obou verzí najdete v návodu <a href="/article/57-zalozeni-a-integrace-platebni-brany-thepay" target="_blank" rel="noopener">Propojení ThePay s FAPI</a>.
+
+U jiných nepodporovaných bran proveďte refundaci v administraci příslušné platební brány.
 :::
 
 ## 2. Refundace plateb přijatých na bankovní účet:
