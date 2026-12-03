@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-02T08:36:09Z
+updatedAt: 2026-12-03T08:17:00Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -148,7 +148,7 @@ Pokud už máte produkční propojení připravené a vidíte pole **Ověřovac�
 **Krok 1 – připravte propojení ve FAPI**
 
 1. V poli **Režim** vyberte **Produkce**.
-2. V poli **Odesílání dokladů** vyberte požadovaný způsob: **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**.
+2. V poli **Odesílání dokladů** vyberte požadovaný způsob: **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. **Samostatný režim pouze pro ruční odesílání zde není k dispozici.**
 3. Klikněte na **Připravit propojení**. FAPI založí organizaci u eFaktúry. **Ověřovací token v tomto kroku ještě nepotřebujete.**
 4. Po úspěšné přípravě uvidíte zprávu **Produkční propojení je připravené. Dokončete ho ověřovacím tokenem z Finanční správy.** Samotná příprava ještě není aktivací propojení.
 
@@ -198,7 +198,7 @@ Samotný výběr jiného režimu bez uložení uložené propojení nezmění.
 
 1. Otevřete <a href="https://web.fapi.cz/invoice/" target="_blank" rel="noopener">Faktury</a> a detail konkrétní vystavené běžné faktury v EUR se slovenským dodavatelem. Postup jejího vytvoření najdete v návodu <a href="https://napoveda1.fapi.cz/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">Jak vystavit fakturu ručně ve FAPI</a>.
 2. Zkontrolujte údaje uložené **přímo na faktuře**: u obou stran název, IČO, DIČ, IČ DPH a úplnou adresu; u položek název, množství, cenu a sazbu DPH. Dodavatel na faktuře musí odpovídat firmě připojené k eFaktúře. Změna účtu nebo klienta sama neopraví údaje na již vystaveném dokladu.
-3. V řádku **Peppol** před testem ověřte označení **Sandbox (testovací)**. Prostředí určuje uložený **Režim** propojení, nikoli označení faktury **Testovací**. Pak klikněte na **Odeslat přes Peppol** a potvrďte požadavek. V sandboxu jde o testovací odeslání, ne o ostré doručení odběrateli.
+3. V řádku **Peppol** před testem ověřte označení **Sandbox (testovací)**. Prostředí určuje uložený **Režim** propojení, nikoli označení faktury **Testovací**. Nejprve zkontrolujte stav odeslání, protože doklad se může odeslat automaticky podle nastavení propojení. Pokud je k dispozici tlačítko **Odeslat přes Peppol** a chcete odeslání vyvolat ručně, klikněte na něj a potvrďte požadavek. V sandboxu jde o testovací odeslání, ne o ostré doručení odběrateli.
 4. FAPI vytvoří XML a nechá je před odesláním zkontrolovat včetně příjemce. Při chybě se XML neodešle; opravte konkrétní uvedené údaje nebo nepodporovaný parametr faktury. Údaje se při odesílání automaticky neopravují. Aktuální omezení najdete níže.
 5. V **Historii změn** faktury se po přijetí požadavku objeví záznam **Požadavek na odeslání přes Peppol byl přijat.**
 6. Při změně stavu přenosu najdete v **Historii změn** záznam **Stav přenosu přes Peppol byl změněn.**
