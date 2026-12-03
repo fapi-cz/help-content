@@ -17,7 +17,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/251-automaticke-parovani-plateb
 order: 138
-updatedAt: 2026-07-13T11:21:09Z
+updatedAt: 2026-12-03T08:17:00Z
 legacyAnchors:
   - id: Provn-plateb--kdy-dojde-k-automatickmu-sprovn-31F5l
     tag: h2
@@ -59,7 +59,7 @@ FAPI umí platby automaticky párovat s vystavenými objednávkami, **pokud jsou
 
 1.  **Správně nastavené napojení na vaši banku**
 
-    Postup najdete v této nápovědě: 👉 [Jak napojit FAPI na banku pro automatické párování](/article/30-import-plateb-z-banky)
+    Postup najdete v této nápovědě: 👉 <a href="/article/30-import-plateb-z-banky" target="_blank" rel="noopener">Jak napojit FAPI na banku pro automatické párování</a>
 
 
 
@@ -70,20 +70,21 @@ FAPI umí platby automaticky párovat s vystavenými objednávkami, **pokud jsou
 
 
 
-3.  **Shoda částky a měny**
+3.  **Shoda měny**
 
--   – Částka na platbě se musí přesně rovnat částce objednávky.
-
-    – Měna musí odpovídat měně nastavené na faktuře.
+-   Měna platby musí odpovídat měně faktury.
 
 
-Pokud **některý z těchto údajů nesouhlasí**, nebo je např. platba rozdělená, případně přišla bez VS, **platba se nespáruje automaticky**.
+**Přiřazení platby není totéž jako úplné zaplacení faktury.** Pokud FAPI najde odpovídající neuhrazenou fakturu se shodným variabilním symbolem a měnou, přiřadí k ní i platbu s jinou částkou.
 
-V takovém případě se zobrazí v sekci **Nespárované platby**, kde s ní můžete dále pracovat ručně.
+- Při **nedoplatku** zůstává faktura neuhrazená. Sčítají se platby přiřazené ke stejné faktuře se stejným variabilním symbolem a měnou; po dosažení plné úhrady FAPI fakturu označí jako zaplacenou.
+- Při **přeplatku** se faktura označí jako zaplacená, ale přeplatek může zůstat mezi platbami k vyřešení.
+
+Pokud chybí variabilní symbol, nesouhlasí měna nebo nelze jednoznačně určit vhodnou fakturu, platba se automaticky nepřiřadí. V **Platby → <a href="https://web.fapi.cz/payment/unresolved?projectId=all" target="_blank" rel="noopener">Platby k vyřešení</a>** najdete jak nepřiřazené platby, tak přiřazené platby s nedoplatkem či přeplatkem.
 
 👉 Podrobný návod, jak pracovat s nespárovanými platbami, najdete zde:
 
-[🔗 Jak pracovat s nespárovanými platbami](/article/158-jak-pracovat-s-nesparovanymi-platbami)
+<a href="/article/158-jak-pracovat-s-nesparovanymi-platbami" target="_blank" rel="noopener">Jak pracovat s nespárovanými platbami</a>
 
 
 
@@ -104,7 +105,7 @@ Pokud zákazník uhradí objednávku **platební kartou přes integrovanou plate
 
 Na vaší platbě **souhlasí variabilní symbol, částka i měna**, a přesto se platba **nespárovala s objednávkou**?
 
-V takovém případě nám prosím napište na podpora@fapi.cz – rádi to prověříme.
+V takovém případě nám prosím <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podpora@fapi.cz</a> – rádi to prověříme.
 
 Pro urychlení řešení nám prosím zašlete:
 
