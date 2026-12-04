@@ -17,7 +17,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/351-jak-nastavit-a-pouzivat-qr-kody-ve-fapi
 order: 306
-updatedAt: 2026-11-03T14:34:59.795Z
+updatedAt: 2026-12-03T08:17:00Z
 legacyAnchors:
   - id: Jak-QR-platba-funguje-6frG8
     tag: h2
@@ -121,7 +121,7 @@ Zákazník musí po načtení QR kódu:
 
 Úhrada potom proběhne jako běžný bankovní převod. FAPI označí objednávku jako zaplacenou až po přijetí a spárování platby.
 
-Pro automatické spárování musí být FAPI napojené na banku a u přijaté platby musí souhlasit variabilní symbol, částka a měna.
+Pro automatické přiřazení musí být FAPI napojené na banku a u přijaté platby musí souhlasit variabilní symbol a měna. Přiřazení platby samo ještě neznamená úplné zaplacení objednávky.
 
 ## Jaký formát platebního QR kódu FAPI vytvoří
 
@@ -170,7 +170,7 @@ Před nastavením si připravte:
 
 Pro platební QR kód není bankovní účet omezen pouze na český nebo slovenský IBAN. U SEPA QR kódu ale musí IBAN patřit do podporované země SEPA; samotný zahraniční IBAN vznik QR kódu nezaručuje.
 
-Pokud používáte jeden účet pro více měn, přidejte jej do FAPI pro každou měnu samostatně. Banka však může platbu v jiné měně před připsáním převést. Připsaná částka nebo měna potom nemusí odpovídat objednávce a platba se nemusí automaticky spárovat.
+Pokud používáte jeden účet pro více měn, přidejte jej do FAPI pro každou měnu samostatně. Banka však může platbu v jiné měně před připsáním převést. Pokud připsaná měna neodpovídá měně faktury, platba se automaticky nepřiřadí. Rozdíl v částce sám přiřazení nebrání, může ale vést k nedoplatku nebo přeplatku.
 
 Bankovní účet může obsahovat pouze čísla, lomítko, svislou čáru a pomlčku. Mezera není povolený znak.
 
@@ -312,11 +312,12 @@ Podrobnosti najdete v nápovědě <a href="/article/102-prehled-objednavky" targ
 Platba provedená **načtením QR kódu je bankovní převod**. Aby ji FAPI mohlo automaticky přiřadit k objednávce, musí:
 
 - být nastavené napojení FAPI na banku,
-- souhlasit variabilní symbol,
-- souhlasit částka,
-- souhlasit měna.
+- být podle variabilního symbolu jednoznačně dohledatelná odpovídající neuhrazená a nestornovaná faktura,
+- souhlasit měna platby a faktury.
 
-Bankovní převody FAPI páruje přibližně jednou za hodinu, obvykle mezi 20. a 40. minutou dané hodiny. Pokud se údaje neshodují, platba zůstane mezi nespárovanými platbami a je potřeba ji vyřešit ručně.
+Bankovní převody FAPI páruje přibližně jednou za hodinu, obvykle mezi 20. a 40. minutou dané hodiny. Rozdílná částka sama přiřazení nebrání: při nedoplatku zůstává faktura neuhrazená. Sčítají se platby přiřazené ke stejné faktuře se stejným variabilním symbolem a měnou. Po dosažení plné úhrady ji FAPI označí jako zaplacenou. Přeplatek může zůstat k vyřešení i u zaplacené faktury.
+
+Chybějící nebo chybný variabilní symbol, jinou měnu a nedoplatky či přeplatky řešte podle návodu <a href="/article/158-jak-pracovat-s-nesparovanymi-platbami" target="_blank" rel="noopener">Jak pracovat s nespárovanými platbami</a>.
 
 :::caution
 Podrobnosti najdete v nápovědě <a href="/article/251-automaticke-parovani-plateb" target="_blank" rel="noopener">Automatické párování plateb ve FAPI</a>.
