@@ -1,7 +1,7 @@
 ---
 title: "E-Invoice: propojení s eFaktúrou a odesílání přes Peppol"
 url: /article/e-invoice-propojeni-s-efakturou-a-odesilani-faktur-pres-peppol
-description: Jak propojit FAPI s eFaktúrou ve dvou krocích v produkci, připojit sandbox bez zadávání tokenu a otestovat odeslání faktury přes Peppol.
+description: Jak propojit FAPI s vlastním účtem eFaktúry pomocí API klíče, nastavit odesílání přes Peppol a zkontrolovat stav přenosu i účtování služby.
 category: Fakturace
 categorySlug: 6-fakturace
 categorySlugs:
@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-03T08:17:00Z
+updatedAt: 2026-12-07T12:13:58Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -31,57 +31,59 @@ legacyAnchors:
     tag: h2
     text: 2. Odešlete fakturu
     occurrence: 0
-    headingIndex: 6
+    headingIndex: 4
   - id: kontrola-stavu
     tag: h2
     text: 3. Zkontrolujte stav odeslání
     occurrence: 0
-    headingIndex: 7
+    headingIndex: 5
   - id: soucasna-omezeni
     tag: h2
     text: Současná omezení
     occurrence: 0
-    headingIndex: 9
+    headingIndex: 7
   - id: potize
     tag: h2
     text: Když se připojení nebo odeslání nedaří
     occurrence: 0
-    headingIndex: 10
+    headingIndex: 8
+  - id: produkce-propojeni-ve-dvou-krocich
+    tag: h2
+    text: 1. Připojte eFaktúru
+    occurrence: 0
+    headingIndex: 3
+  - id: sandbox-ulozeni-bez-zadavani-tokenu
+    tag: h2
+    text: 1. Připojte eFaktúru
+    occurrence: 0
+    headingIndex: 3
 redirects: []
 ---
 Od **1. ledna 2027** se na Slovensku zavádí povinná elektronická fakturace pro zákonem stanovené tuzemské transakce mezi podnikateli a organizacemi. Slovenští plátci DPH budou muset eFaktury vystavovat, odesílat a přijímat. Na jejich přijímání musí být připravené také firmy a podnikatelé, kteří nejsou plátci DPH. **Běžných faktur vystavených spotřebitelům se tato povinnost netýká.**
 
 eFaktura není PDF zaslané e-mailem. Jde o strukturovaný elektronický dokument ve formátu XML, který mohou informační systémy automaticky načíst a zpracovat. FAPI vytvoří potřebné UBL XML a předá je službě eFaktúra k doručení prostřednictvím sítě Peppol. XML proto nemusíte vytvářet ani přenášet ručně.
 
-Tato nápověda vás provede připojením služby v produkčním nebo testovacím režimu. Produkční propojení dokončíte ve dvou krocích. Následující testovací odeslání faktury probíhá v sandboxu a nepředstavuje ostré doručení odběrateli.
-
 :::caution
-**Funkce E-Invoice je zatím v rozsáhlém testovacím režimu.**&#x20;
-
-**Můžete využit jak testovací prostředí (sandbox) a nebo také ostrý režim.**
+**Funkci E-Invoice průběžně testujeme a rozvíjíme.** Propojení používá váš vlastní účet v eFaktúře a odesílání se účtuje vám podle podmínek této služby.
 :::
-
-E-Invoice propojuje FAPI se službou **eFaktúra** pro přenos přes síť **Peppol**. **XML faktury vytváří přímo FAPI** ve formátu UBL. Před odesláním proběhne kontrola údajů, XML a dostupnosti příjemce v Peppolu. EFaktúra zajišťuje navazující přenos. XML nemusíte ručně vytvářet ani nahrávat do jiné aplikace.
-
-Tento návod vás provede testem **běžné faktury v EUR mezi dvěma slovenskými plátci DPH (toto se ale týká i neplátců DPH, kteří fakturují jiné firmě, také klidně neplátci DPH)**, s vyplněným DIČ i IČ DPH na obou stranách. Nejde o odeslání PDF e-mailem. Testujte v účtu určeném pro testování, kvůli testu nepřepisujte údaje používané pro své skutečné faktury.
 
 **V návodu najdete:**
 
 - [Co připravit](#nez-zacnete)
 - [Připojení eFaktúry](#pripojeni)
-- [Testovací odeslání faktury](#odeslani)
+- [Odeslání faktury](#odeslani)
 - [Kontrolu stavu](#kontrola-stavu)
+- [Náklady na službu](#jake-naklady-se-sluzbou-efaktury-souvisi)
 - [Současná omezení](#soucasna-omezeni)
 - [Řešení potíží](#potize)
 
 ## Než začnete
 
-Připravte si:
+Propojení používá **váš vlastní účet v eFaktúře s balíčkem alespoň Pro** a váš vlastní API klíč. Připravte si také:
 
-- Úplné firemní údaje v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>: název firmy, IČO, **DIČ i IČ DPH**, ulici, město, PSČ a stát **Slovenská republika**. Údaje uložte tlačítkem **Uložit fakturační údaje**.
-- Vlastní účet nastavený jako **Plátce DPH** v **Nastavení →** <a href="https://web.fapi.cz/settings/" target="_blank" rel="noopener">Nastavení fakturace</a> **→ Nastavení DPH**. Zkontrolujte vyplněné **DIČ** a **IČ DPH** a změny uložte tlačítkem **Uložit nastavení**.
-- Pro testovací režim **Sandbox (testovací)** ověřovací token nepotřebujete; FAPI ho odešle automaticky. V produkci získáte vlastní token až po přípravě propojení, jak popisuje [postup níže](#pripojeni). Token ani přístupové údaje neposílejte e-mailem či na snímcích obrazovky.
-- Fakturu a odběratele odpovídající [současným omezením](#soucasna-omezeni).
+- Úplné firemní údaje v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>: název firmy, osmimístné **IČO**, desetimístné **DIČ**, ulici, město, PSČ a stát **Slovenská republika**. IČO a DIČ musí odpovídat firmě, ke které má váš klíč v eFaktúře přístup. Údaje uložte tlačítkem **Uložit fakturační údaje**.
+- Pro níže popsané odeslání běžné faktury v EUR mezi slovenskými plátci DPH také vyplněné **IČ DPH** a správně nastavený režim **Plátce DPH** v **Nastavení →** <a href="https://web.fapi.cz/settings/" target="_blank" rel="noopener">Nastavení fakturace</a> **→ Nastavení DPH**.
+- Fakturu a odběratele odpovídající [současným omezením](#soucasna-omezeni). Údaje zkontrolujte přímo na dokladu.
 
 **Nastavení dodavatele:**
 
@@ -98,38 +100,19 @@ Připravte si:
 :::note
 ### Co je potřeba vyřídit mimo FAPI
 
-Pro produkční provoz počítejte také s kroky na straně [**slovenské Finanční správy**](https://www.financnasprava.sk/sk/podnikatelia/dane/dan-z-pridanej-hodnoty/e-faktura)**.**
+1. Na [portálu slovenské Finanční správy pro výběr poskytovatele doručovací služby](https://vpds.financnasprava.sk/) si vyberte **eFaktúru jako digitálního pošťáka**.
+2. Od eFaktúry obdržíte **aktivační e-mail**. Jeho prostřednictvím potvrďte propojení se svým vlastním účtem v eFaktúře.
+3. V eFaktúře aktivujte **balíček alespoň Pro**.
+4. Ve svém účtu v eFaktúře vytvořte **vlastní API klíč** s oprávněním **číst a odesílat faktury a číst nastavení**. Tento klíč pak vložíte do FAPI podle [postupu níže](#pripojeni).
+5. FAPI bude přes **REST API eFaktúry** odesílat vaše podporované faktury do sítě **Peppol** a sledovat stav jejich přenosu.
+6. **Přijaté e-faktury uvidíte v eFaktúře**, pokud nemáte pro přijímání určeného jiného digitálního pošťáka. Odeslání se účtují vám jako klientovi eFaktúry, nikoli FAPI.
 
-Pro přijímání eFaktur musí mít každý dotčený podnikatel nebo organizace pro své DIČ vybraného digitálního pošťáka. Výběr provedete v [aplikaci Finanční správy pro výběr poskytovatele doručovací služby](https://vpds.financnasprava.sk/).
-
-Pro jedno DIČ si na portálu slovenské Finanční správy vyberete **jednoho digitálního pošťáka pro přijímání eFaktur**. Přes stejného poskytovatele můžete faktury také odesílat.
-
-Pro odesílání lze případně využívat i více poskytovatelů, ale pro příjem může být k jednomu DIČ určen pouze jeden digitální pošťák. S vybraným poskytovatelem je ještě potřeba dokončit smlouvu a aktivaci služby. [Finanční správa SR](https://www.financnasprava.sk/sk/pre-media/novinky/archiv-noviniek/detail-novinky/_efaktura-pravidla-ts)
-
-**K provedení výběru potřebujete:**
-
-- registraci na portálu Finanční správy,
-- přístup ke konkrétnímu daňovému subjektu,
-- přidělené DIČ,
-- oprávnění jednat za daný subjekt.
-
-Digitálního pošťáka může vybrat podnikatel, statutární zástupce nebo jiná oprávněná osoba, například externí účetní s odpovídající autorizací.
-
-**Důležité:** Výběr digitálního pošťáka na portálu Finanční správy ještě neaktivuje jeho služby. Po výběru je potřeba s poskytovatelem dokončit registraci nebo uzavřít smlouvu a ověřit, že je firma skutečně připravená eFaktury přijímat a odesílat.
-
-Při propojení FAPI nejprve připravte produkční propojení ve FAPI a teprve poté na portálu Finanční správy zvolte **eFaktúru** jako poskytovatele. Podrobný postup najdete v části [Připojte eFaktúru](#pripojeni).
-
-V sandboxu odešle testovací token automaticky FAPI. **Testovací propojení nenahrazuje výběr digitálního pošťáka, smlouvu s poskytovatelem ani produkční aktivaci na portálu Finanční správy.**
+Pro výběr na portálu Finanční správy potřebujete registraci, přístup ke konkrétnímu daňovému subjektu, přidělené DIČ a oprávnění za subjekt jednat. Podrobnosti k elektronické fakturaci najdete na [webu Finanční správy SR](https://www.financnasprava.sk/sk/podnikatelia/dane/dan-z-pridanej-hodnoty/e-faktura).
 :::
 
-**FAPI má přímou integraci na digitálního epoštára** [**eFaktúra.sk**](https://efaktura.sk/)**, která slouží k odesílání podporovaných faktur vystavených ve FAPI. Přijímání dokladů je potřeba zajistit vlastní cestou.**
+FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktura.sk/). Přijaté doklady kontrolujte v eFaktúře, případně u svého poskytovatele pro příjem, nikoli v seznamu vystavených faktur ve FAPI.
 
-eFaktúra.sk je certifikovaný digitální pošťák, FAPI tak vystupuje jako **zprostředkovatel pod službou eFaktúry**.
-
-:::info
 ### Co je potřeba vyřídit ve FAPI
-
-Vyberte si postup pro **Produkci**, nebo pro **Sandbox (testovací)**. Oba režimy mají odlišný způsob aktivace.
 
 ## 1. Připojte eFaktúru
 
@@ -139,109 +122,60 @@ Vyberte si postup pro **Produkci**, nebo pro **Sandbox (testovací)**. Oba reži
    ![Řádek Peppol s tlačítkem Připojit v přehledu propojení aplikací](/assets/uploads/14176893b9f47ffe099f6565.webp)
 
    <a href="/assets/uploads/14176893b9f47ffe099f6565.webp" target="_blank" rel="noopener">Zobrazit řádek propojení v plné velikosti</a>
-3. Na stránce **Propojení se službou eFaktúra** zkontrolujte zobrazené firemní údaje. Jejich opravy proveďte v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>.
+3. Na stránce **Propojení se službou eFaktúra** vložte svůj klíč do pole **API klíč eFaktúry**.
+4. V poli **Odesílání dokladů** vyberte **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. Samostatný režim pouze pro ruční odesílání zde není k dispozici.
+5. Klikněte na **Uložit propojení**. FAPI při uložení ověří přístup k odpovídající firmě podle IČO a DIČ.
 
-### Produkce: propojení ve dvou krocích
+   ![Aktuální propojení s eFaktúrou: prázdné pole API klíč eFaktúry, dvě volby odesílání a tlačítko Uložit propojení](/assets/releases/2026-12-07/peppol-api-klic.png)
 
-Pokud už máte produkční propojení připravené a vidíte pole **Ověřovací token**, pokračujte rovnou **krokem 2**. Již aktivní produkční propojení nemusíte znovu aktivovat.
+   <a href="/assets/releases/2026-12-07/peppol-api-klic.png" target="_blank" rel="noopener">Zobrazit nastavení propojení v plné velikosti</a>
+6. Po úspěšném uložení zkontrolujte potvrzení **Propojení s eFaktúrou bylo uloženo.** a stav v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Při opětovné úpravě již připojené služby nemusíte uložený klíč zadávat znovu; nový vložte pouze při výměně.
 
-**Krok 1 – připravte propojení ve FAPI**
-
-1. V poli **Režim** vyberte **Produkce**.
-2. V poli **Odesílání dokladů** vyberte požadovaný způsob: **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. **Samostatný režim pouze pro ruční odesílání zde není k dispozici.**
-3. Klikněte na **Připravit propojení**. FAPI založí organizaci u eFaktúry. **Ověřovací token v tomto kroku ještě nepotřebujete.**
-4. Po úspěšné přípravě uvidíte zprávu **Produkční propojení je připravené. Dokončete ho ověřovacím tokenem z Finanční správy.** Samotná příprava ještě není aktivací propojení.
-
-![Produkční režim v propojení se službou eFaktúra](/assets/releases/2026-12-02/peppol-produkce-rezim.png)
-
-<a href="/assets/releases/2026-12-02/peppol-produkce-rezim.png" target="_blank" rel="noopener">Zobrazit produkční režim v plné velikosti</a>
-
-![Tlačítko Připravit propojení v produkčním režimu](/assets/releases/2026-12-02/peppol-pripravit.png)
-
-<a href="/assets/releases/2026-12-02/peppol-pripravit.png" target="_blank" rel="noopener">Zobrazit tlačítko přípravy v plné velikosti</a>
-
-![Volba způsobu automatického odesílání dokladů v propojení Peppol](/assets/releases/2026-12-02/peppol-odesilani-volba.png)
-
-<a href="/assets/releases/2026-12-02/peppol-odesilani-volba.png" target="_blank" rel="noopener">Zobrazit volbu odesílání v plné velikosti</a>
-
-**Krok 2 – získejte ověřovací údaj a aktivujte propojení**
-
-1. Až bude propojení připravené, otevřete odkaz **Vybrat poskytovatele na portálu Finanční správy**, který FAPI zobrazí. Vede do [výběru poskytovatele doručovací služby](https://vpds.financnasprava.sk/vyber-certifikovaneho-poskytovatela?id=29).
-2. Přihlaste se na portál slovenské Finanční správy za příslušný daňový subjekt a vyberte **eFaktúru** jako poskytovatele.
-3. Ve schránce zpráv vyhledejte **Verifikačný údaj**.
-4. Vraťte se do <a href="https://web.fapi.cz/settings/update-e-invoice-connection?projectId=all" target="_blank" rel="noopener">propojení s eFaktúrou ve FAPI</a>, ponechte **Režim: Produkce** a vložte získaný údaj do pole **Ověřovací token**.
-5. Klikněte na **Aktivovat propojení**. Poté v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a> zkontrolujte v řádku **Peppol** produkční režim, označení **Aktivní** a stav **Připojeno**.
-
-Token používejte jen pro produkční aktivaci. Neposílejte ho podpoře ani ho nezveřejňujte na snímcích obrazovky.
-
-### Sandbox: uložení bez zadávání tokenu
-
-Tento postup použijte při prvním připojení v sandboxu nebo při obnovení již sandboxového propojení.
-
-1. V poli **Režim** vyberte **Sandbox (testovací)**.
-2. V poli **Odesílání dokladů** vyberte požadovaný způsob odesílání.
-3. Klikněte na **Uložit propojení**. **Testovací token odešle automaticky FAPI**, ručně ho nezadáváte. Stejný postup použijte při opětovné aktivaci sandboxového propojení.
-
-![Režim Sandbox (testovací) v propojení se službou eFaktúra](/assets/releases/2026-12-02/peppol-sandbox-rezim.png)
-
-<a href="/assets/releases/2026-12-02/peppol-sandbox-rezim.png" target="_blank" rel="noopener">Zobrazit testovací režim v plné velikosti</a>
-
-![Tlačítko Uložit propojení a aktivní stav sandboxového propojení bez pole pro token](/assets/releases/2026-12-02/peppol-sandbox-ulozit.png)
-
-<a href="/assets/releases/2026-12-02/peppol-sandbox-ulozit.png" target="_blank" rel="noopener">Zobrazit uložení testovacího propojení v plné velikosti</a>
-
-4. Po uložení se vraťte do **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Zkontrolujte v řádku **Peppol** označení **Sandbox (testovací) · Aktivní** a stav **Připojeno**. Pole **Stav Peppol** na úpravě propojení zobrazuje při aktivním propojení hodnotu **active**.
-
-Samotný výběr jiného režimu bez uložení uložené propojení nezmění.
+:::caution
+**API klíč je přístupový údaj.** Neposílejte ho podpoře ani ho nezveřejňujte na snímcích obrazovky. Použijte klíč z vlastního účtu eFaktúry, nikoli API klíč FAPI.
+:::
 
 ## 2. Odešlete fakturu
 
-1. Otevřete <a href="https://web.fapi.cz/invoice/" target="_blank" rel="noopener">Faktury</a> a detail konkrétní vystavené běžné faktury v EUR se slovenským dodavatelem. Postup jejího vytvoření najdete v návodu <a href="https://napoveda1.fapi.cz/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">Jak vystavit fakturu ručně ve FAPI</a>.
+1. Otevřete <a href="https://web.fapi.cz/invoice/" target="_blank" rel="noopener">Faktury</a> a detail konkrétní vystavené běžné faktury v EUR se slovenským dodavatelem. Postup jejího vytvoření najdete v návodu <a href="https://napoveda.fapi.cz/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">Jak vystavit fakturu ručně ve FAPI</a>.
 2. Zkontrolujte údaje uložené **přímo na faktuře**: u obou stran název, IČO, DIČ, IČ DPH a úplnou adresu; u položek název, množství, cenu a sazbu DPH. Dodavatel na faktuře musí odpovídat firmě připojené k eFaktúře. Změna účtu nebo klienta sama neopraví údaje na již vystaveném dokladu.
-3. V řádku **Peppol** před testem ověřte označení **Sandbox (testovací)**. Prostředí určuje uložený **Režim** propojení, nikoli označení faktury **Testovací**. Nejprve zkontrolujte stav odeslání, protože doklad se může odeslat automaticky podle nastavení propojení. Pokud je k dispozici tlačítko **Odeslat přes Peppol** a chcete odeslání vyvolat ručně, klikněte na něj a potvrďte požadavek. V sandboxu jde o testovací odeslání, ne o ostré doručení odběrateli.
-4. FAPI vytvoří XML a nechá je před odesláním zkontrolovat včetně příjemce. Při chybě se XML neodešle; opravte konkrétní uvedené údaje nebo nepodporovaný parametr faktury. Údaje se při odesílání automaticky neopravují. Aktuální omezení najdete níže.
+3. V řádku **Peppol** nejprve zkontrolujte stav odeslání. Doklad se může odeslat automaticky podle nastavení propojení. Pokud je k dispozici tlačítko **Odeslat přes Peppol** a chcete odeslání vyvolat ručně, klikněte na něj a potvrďte požadavek. **Jde o skutečné odeslání odběrateli**, které se řídí podmínkami vašeho účtu eFaktúry.
+
+   ![Tlačítko Odeslat přes Peppol v detailu faktury](/assets/releases/2026-12-07/peppol-odeslat-vyrez.png)
+
+   <a href="/assets/releases/2026-12-07/peppol-odeslat-vyrez.png" target="_blank" rel="noopener">Zobrazit tlačítko odeslání v plné velikosti</a>
+4. FAPI vytvoří XML a nechá je před odesláním zkontrolovat včetně příjemce. Při chybě opravte konkrétní uvedené údaje nebo nepodporovaný parametr faktury. Údaje se při odesílání automaticky neopravují. Aktuální omezení najdete níže.
 5. V **Historii změn** faktury se po přijetí požadavku objeví záznam **Požadavek na odeslání přes Peppol byl přijat.**
 6. Při změně stavu přenosu najdete v **Historii změn** záznam **Stav přenosu přes Peppol byl změněn.**
 7. Po zpracování požadavku znovu otevřete detail faktury nebo obnovte jeho stránku a zkontrolujte stav v řádku **Peppol**. Samotné potvrzení požadavku ještě nedokládá odeslání do sítě.
-
-![Detail faktury s řádkem Peppol, označením Sandbox (testovací) a tlačítkem Odeslat přes Peppol](/assets/releases/2026-11-27/peppol-odeslat.png)
-
-<a href="/assets/releases/2026-11-27/peppol-odeslat.png" target="_blank" rel="noopener">Zobrazit detail odeslání v plné velikosti</a>
 
 Pokud místo odesílání vidíte **Pro odeslání faktury nejprve připojte eFaktúru**, zvolte <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">**Nastavit propojení**</a> a dokončete připojení.
 
 ## 3. Zkontrolujte stav odeslání
 
-Znovu otevřete detail faktury nebo obnovte jeho stránku. U dosud nedokončeného přenosu FAPI při načtení detailu ověří aktuální stav u poskytovatele. V řádku **Peppol** zkontrolujte také **Sandbox (testovací)**. Rozlišujte hlavně tyto výsledky:
+Znovu otevřete detail faktury nebo obnovte jeho stránku. U dosud nedokončeného přenosu FAPI při načtení detailu ověří aktuální stav u poskytovatele. Rozlišujte hlavně tyto výsledky:
 
 - **Doklad vytvořen, zatím neodesláno** — uložený přenos ještě není odeslaný; tento stav se může zobrazit i u dříve vytvořených dokladů.
 - **Zařazeno k odeslání** nebo **Probíhá odesílání** — odeslání ještě není dokončené.
 - **Odeslání odloženo, eFaktúra ho automaticky zopakuje** — požadavek zůstává u eFaktúry k dalšímu pokusu.
-- **Odesláno do sítě Peppol** — služba hlásí dokončené odeslání. V tomto testování jde o sandbox, nikoli produkční síť. Stav sám nepotvrzuje přijetí ani zaúčtování odběratelem.
+- **Odesláno do sítě Peppol** — služba hlásí dokončené odeslání. Stav sám nepotvrzuje přijetí ani zaúčtování odběratelem.
 - **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.
 
-![Detail faktury se stavem Odesláno do sítě Peppol a označením Sandbox (testovací)](/assets/releases/2026-11-27/peppol-stav.png)
+![Stav Odesláno do sítě Peppol v detailu faktury](/assets/releases/2026-12-07/peppol-stav-vyrez.png)
 
-<a href="/assets/releases/2026-11-27/peppol-stav.png" target="_blank" rel="noopener">Zobrazit kontrolu stavu v plné velikosti</a>
-:::
+<a href="/assets/releases/2026-12-07/peppol-stav-vyrez.png" target="_blank" rel="noopener">Zobrazit stav odeslání v plné velikosti</a>
 
 :::tip
 ## Jaké náklady se službou efaktury souvisí?
 
-Zatím uvažujeme o řešení vystavování doplatkových faktury na konci měsíce, podle skutečného stavu odeslaných faktur.&#x20;
-
-Aktuální ceník podle efaktura.sk činí **0,055 € za odeslanou fakturu,** včetně případného opravného daňového dokladu.&#x20;
-
-Daňový doklad >> 0,055 €
-
-Daňový doklad + Opravný daňový doklad >> 0,055 €
+Pro propojení potřebujete v eFaktúře **balíček alespoň Pro**. **Odeslání se účtují vám jako klientovi eFaktúry, nikoli FAPI.** Cenu a podmínky si ověřte ve svém účtu eFaktúry.
 :::
 
 ## Současná omezení
 
 Před prvním odesláním zkontrolujte zejména:
 
-- **Doklad:** musí jít o vystavenou, očíslovanou a nestornovanou běžnou fakturu v EUR. Samostatnou zálohovou fakturu takto neodešlete.
+- **Doklad pro tento postup:** vystavená, očíslovaná a nestornovaná běžná faktura v EUR. Samostatnou zálohovou fakturu takto neodešlete.
 - **Dodavatel pro tento postup:** plátce DPH, úplná slovenská adresa, IČO, DIČ a IČ DPH. Jeho identifikační údaje musí odpovídat připojené organizaci.
 - **Odběratel pro tento postup:** slovenský plátce DPH s názvem, úplnou adresou, IČO, DIČ a IČ DPH. **DIČ zadávejte jako deset číslic, IČ DPH jako SK a stejných deset číslic.** U IČO se kontroluje osm číslic. Samotné IČO nestačí pro určení Peppol adresy; příjemce musí být v příslušné síti dostupný.
 - **Měna:** zatím umí FAPI odesílat pouze faktury v EUR. Plánujeme postupně doimplentovat všechny měny.
@@ -250,19 +184,20 @@ Před prvním odesláním zkontrolujte zejména:
 - **Platba:** podporovaný je bankovní převod, hotovost, platba kartou včetně Apple Pay, Google Pay a Click to Pay a vybrané online platby přes PayPal a GoPay. Pro bankovní převod musí být přímo na faktuře vyplněný platný IBAN dodavatele; vyplněný BIC musí být také platný. Jiné způsoby platby mohou být odmítnuté.
 - **Data:** datum splatnosti nesmí předcházet datu vystavení.
 - **Archivace dokladů:** aktuálně není archivace součástí. Do budoucna plánujeme přidat možnost stažení či exportu souboru XML.
-- **Odesílání dokladů:** v propojení vyberete **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. Před testem zkontrolujte, že je propojení uložené v sandboxu.
-- **Navázaná záloha:** musí být uhrazená, nestornovaná, ve stejné měně a bez splátkové vazby. Její kladná částka nesmí převýšit částku konečné faktury. Vyúčtování přes doklad k přijaté platbě zatím není podporované.
+- **Odesílání dokladů:** v propojení vyberete **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**.
+- **Navázaná záloha:** musí být uhrazená, nestornovaná, ve stejné měně a bez splátkové vazby. Její kladná částka nesmí převýšit částku konečné faktury.
 - **Jiní epoštári:** FAPI zatím nelze použít s jinými poštári jako eDoklado, Seyfor, QASIDA/PEPPOL, DOKLADO či jinou službou. Postupně, je můžeme dle preferencí přidávat. Zatím chceme mít hotovou kompletně jednu službu.
 
 I při splnění těchto podmínek může kontrola XML nebo příjemce požadavek odmítnout. Řiďte se konkrétní zobrazenou chybou.
 
 ## Když se připojení nebo odeslání nedaří
 
-- **Aktivace nebyla dokončena:** otevřete <a href="https://web.fapi.cz/settings/update-e-invoice-connection?projectId=all" target="_blank" rel="noopener">úpravu propojení</a> a zkontrolujte **Režim**. V produkci po přípravě propojení doplňte **Verifikačný údaj** z Finanční správy do pole **Ověřovací token** a klikněte na **Aktivovat propojení**. V sandboxu token nezadávejte, použijte **Uložit propojení**.
+- **Propojení se neuložilo:** otevřete <a href="https://web.fapi.cz/settings/update-e-invoice-connection?projectId=all" target="_blank" rel="noopener">úpravu propojení</a> a zkontrolujte, že používáte vlastní **API klíč eFaktúry** a balíček alespoň **Pro**. Klíč musí umožňovat číst a odesílat faktury a číst nastavení.
+- **Pod klíčem se nenašla odpovídající firma:** porovnejte IČO a DIČ ve FAPI s firmou v eFaktúře a ověřte přístup klíče k této firmě. Opravu údajů proveďte v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>.
 - **Chybí údaj nebo kontrola XML našla chybu:** opravte uvedené pole přímo na faktuře. Například hlášení **V adrese odběratele chybí ulice.** znamená, že je potřeba doplnit ulici odběratele; samotné město a PSČ nestačí.
-- **Příjemce nebyl nalezen nebo kontrola není dostupná:** ověřte DIČ odběratele a jeho dostupnost v příslušném prostředí Peppol. Při nedostupnosti kontroly odeslání neproběhne; nepovažujte jej za dokončené.
+- **Příjemce nebyl nalezen nebo kontrola není dostupná:** ověřte DIČ odběratele a jeho dostupnost v síti Peppol. Při nedostupnosti kontroly nepovažujte odeslání za dokončené.
 - **Nepodařilo se komunikovat s eFaktúrou:** zkontrolujte nejprve aktuální stav faktury. Požadavek mohl být u poskytovatele zpracovaný i při přerušené komunikaci.
 
-Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> a uveďte číslo faktury a přesné znění chyby. Ověřovací token ani přístupové údaje neposílejte.
+Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> a uveďte číslo faktury a přesné znění chyby. API klíč ani přístupové údaje neposílejte.
 
-**Úspěšný test:** propojení je aktivní v režimu **Sandbox (testovací)** a po znovuotevření detailu faktury nebo obnovení jeho stránky vidíte v řádku **Peppol** stav **Odesláno do sítě Peppol** a označení **Sandbox (testovací)**. Stav sám nepotvrzuje přijetí ani zaúčtování odběratelem.
+**Výsledek:** FAPI je propojené s vaším účtem v eFaktúře. Odesílání a jeho stav kontrolujete u vystavené faktury ve FAPI; přijaté e-faktury najdete u svého digitálního pošťáka pro příjem.
