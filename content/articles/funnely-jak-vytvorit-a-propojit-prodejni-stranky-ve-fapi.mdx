@@ -1,0 +1,224 @@
+---
+title: "Funnely: jak vytvořit a propojit prodejní stránky ve FAPI"
+url: "/article/funnely-jak-vytvorit-a-propojit-prodejni-stranky-ve-fapi"
+description: "Co je funnel, kdy ho využít a jak ve FAPI vytvořit stránky, propojit je s formulářem, nastavit společné hodnoty a ověřit prodejní cestu."
+category: "Online prodej"
+categorySlug: "9-online-prodej"
+categorySlugs: ["9-online-prodej"]
+keywords: ["funnel", "funnely", "prodejní trychtýř", "prodejní cesta", "prodejní stránky", "děkovací stránka", "společné nastavení", "archivace funnelu"]
+order: 314
+updatedAt: "2026-12-07T14:22:22Z"
+---
+
+**Funnel neboli prodejní trychtýř je cesta, kterou vedete zájemce od seznámení s nabídkou k dalšímu kroku — například k přihlášení nebo objednávce.** Každá její část má jasný úkol: vysvětlit nabídku, umožnit objednání nebo po odeslání formuláře říct, co bude následovat.
+
+Ve FAPI funkce **Funnely** sdružuje prodejní stránky do jednoho celku. Stránky mohou sdílet doménu, společnou část adresy, nastavení pro vyhledávače i měření. V tomto návodu si připravíte vlastní funnel, přidáte stránky, propojíte je a zkontrolujete jejich fungování.
+
+:::note
+**Samotné přidání stránek je nepropojí.** Ve funnelu nenastavujete automatické pořadí kroků. Přechody určují odkazy na stránkách a nastavení prodejního formuláře.
+:::
+
+## Kdy funnel využít
+
+Funnel se hodí, když chcete mít pohromadě stránky k jedné nabídce nebo kampani. Například:
+
+- **Prodej kurzu:** představíte kurz, vložíte objednávkový formulář a připravíte navazující poděkování.
+- **Ukázka zdarma:** vysvětlíte, co zájemce získá, a po odeslání formuláře ho nasměrujete k dalšímu kroku.
+- **Workshop nebo webinář:** oddělíte informace o akci od objednávky a organizačních pokynů.
+
+Pro začátek stačí jednoduchá cesta se dvěma stránkami: **nabídka s formulářem → poděkování**. Objednávku můžete mít také na samostatné stránce. Další stránky přidávejte tehdy, když mají pro návštěvníka konkrétní účel.
+
+Funnel nenahrazuje produkt ani prodejní formulář. Cenu, platební metody, zprávy, automatické akce a navazující poděkování nadále nastavujete ve formuláři. Podobně ani další stránka ve funnelu sama nevytvoří <a href="https://napoveda1.fapi.cz/article/76-upsell" target="_blank" rel="noopener">upsellovou nabídku</a>.
+
+## 1. Připravte si obsah a formulář
+
+Než začnete, ujasněte si, co má návštěvník na každé stránce udělat. Připravte si název nabídky, krátké vysvětlení jejího přínosu, text tlačítka a případné obrázky.
+
+Pokud má funnel přijímat objednávky, připravte si také <a href="https://napoveda1.fapi.cz/article/43-produkty" target="_blank" rel="noopener">produkt</a> a <a href="https://napoveda1.fapi.cz/article/44-prodejni-formular" target="_blank" rel="noopener">prodejní formulář</a>. Pro stránku potom vyberete již existující formulář; cenu ani platební metody nevytváříte v nastavení funnelu.
+
+**Vlastní doménu nepotřebujete.** Začít můžete na výchozí adrese FAPI. Pokud chcete vlastní doménu, připravte ji podle <a href="https://napoveda1.fapi.cz/article/152-vlozeni-prodejniho-formulare-do-prodejnich-stranek-fapi#vlastni-domena-pro-ai-stranky" target="_blank" rel="noopener">návodu k připojení domény pro stránky FAPI</a>.
+
+## 2. Vytvořte funnel a zvolte jeho adresu
+
+1. Otevřete **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a>**.
+2. Klikněte na **Vytvořit funnel**.
+3. Vyplňte **Interní název**, podle kterého funnel poznáte v účtu, například „Kurz tvořivého psaní“.
+4. V poli **Doména nebo subdoména** ponechte **Výchozí adresa FAPI**, nebo vyberte svou připojenou doménu.
+5. Zadejte **Základní cestu**, například `/kurz-psani`. Používejte znaky bez diakritiky a mezer; slova můžete oddělit pomlčkou. Hodnota `/` znamená, že funnel nepřidá vlastní podadresář.
+6. Doplňte potřebná společná nastavení popsaná níže a dole klikněte na **Uložit funnel**. Otevře se seznam jeho stránek.
+
+![Přehled funnelů v části Prodej s tlačítkem Vytvořit funnel.](/assets/funnely/prehled-funnelu.png)
+
+<a href="/assets/funnely/prehled-funnelu.png" target="_blank" rel="noopener">Zvětšit přehled funnelů</a>
+
+![Základní nastavení funnelu: interní název, výchozí adresa FAPI a základní cesta.](/assets/funnely/nastaveni-funnelu.png)
+
+<a href="/assets/funnely/nastaveni-funnelu.png" target="_blank" rel="noopener">Zvětšit základní nastavení</a>
+
+### Jak se skládá adresa stránky
+
+Každá stránka má ještě vlastní cestu. Ta se připojí za základní cestu funnelu:
+
+- základní cesta `/kurz-psani` + cesta stránky `/` = úvodní stránka na konci adresy `/kurz-psani`;
+- základní cesta `/kurz-psani` + cesta stránky `/objednavka` = konec adresy `/kurz-psani/objednavka`;
+- základní cesta `/kurz-psani` + cesta stránky `/dekujeme` = konec adresy `/kurz-psani/dekujeme`.
+
+**Úvodní stránku vytvoříte nastavením její cesty na `/`.** Prázdný funnel ji sám nevytvoří ani nepřesměruje návštěvníka na první přidanou stránku. Úplnou veřejnou adresu vždy zkopírujte ze seznamu stránek.
+
+## 3. Přidejte stránky a jejich obsah
+
+1. V **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a>** otevřete vybraný funnel tlačítkem **Otevřít**.
+2. Klikněte na **Vytvořit stránku**, zadejte **Název stránky** a potvrďte její vytvoření.
+3. V editoru upravte obsah nabídky. K dispozici jsou sekce, nadpisy, texty, obrázky, video, tlačítka, prodejní formulář, časté otázky a linie.
+4. Přes **Nastavení stránky** upravte její cestu a případné vlastní hodnoty. Tlačítko **Hotovo** panel zavře; změny zapíše až **Uložit koncept** v horní liště.
+5. Na objednávkové stránce vyberte v bloku **Prodejní formulář** připravený formulář.
+6. Stejným způsobem vytvořte navazující stránky, například poděkování.
+
+Podrobnou práci v editoru a výběr formuláře najdete v návodu <a href="https://napoveda1.fapi.cz/article/152-vlozeni-prodejniho-formulare-do-prodejnich-stranek-fapi#jak-vlozit-formular-do-nove-stranky-ve-funnelu" target="_blank" rel="noopener">Jak vložit prodejní formulář FAPI do prodejní stránky ve FAPI</a>. Nastavení celého funnelu nemusíte opakovat na každé stránce — vlastní hodnoty stránky vyplňujte jen tam, kde potřebujete odlišné nastavení.
+
+![Nastavení jednotlivé stránky: titulek se dědí z funnelu a cesta / označuje úvodní stránku funnelu.](/assets/funnely/nastaveni-stranky.png)
+
+<a href="/assets/funnely/nastaveni-stranky.png" target="_blank" rel="noopener">Zvětšit nastavení cesty stránky</a>
+
+![Seznam stránek otevřeného funnelu s tlačítkem Vytvořit stránku, veřejnými adresami a statistikami.](/assets/funnely/stranky-a-statistiky.png)
+
+<a href="/assets/funnely/stranky-a-statistiky.png" target="_blank" rel="noopener">Zvětšit seznam stránek</a>
+
+## 4. Propojte stránky a nastavte poděkování
+
+### Přechod pomocí tlačítka
+
+Nejprve připravte a zveřejněte cílovou stránku, aby ji bylo možné vybrat.
+
+1. V editoru výchozí stránky klikněte na tlačítko, které má návštěvníka vést dál.
+2. V jeho nastavení najděte **Odkaz celého tlačítka → Po kliknutí**.
+3. Zvolte odpovídající cíl:
+   - **Přejít na prvek na stránce** — například k formuláři níže na téže stránce;
+   - **Jiná stránka ve FAPI** — vyberte již zveřejněnou cílovou stránku;
+   - **Vlastní URL** — vložte úplnou adresu jiného cíle.
+4. Klikněte na **Uložit koncept**. Až budete chtít změnu zpřístupnit návštěvníkům, klikněte na **Zveřejnit stránku**.
+
+![Nastavení tlačítka s volbou Jiná stránka ve FAPI a vybranou cílovou stránkou.](/assets/funnely/propojeni-stranek.png)
+
+<a href="/assets/funnely/propojeni-stranek.png" target="_blank" rel="noopener">Zvětšit nastavení odkazu tlačítka</a>
+
+![Horní lišta editoru s tlačítky Uložit koncept a Zveřejnit stránku.](/assets/funnely/propojeni-stranek-ulozeni.png)
+
+<a href="/assets/funnely/propojeni-stranek-ulozeni.png" target="_blank" rel="noopener">Zvětšit ovládání uložení a zveřejnění</a>
+
+### Co zobrazit po odeslání formuláře
+
+Děkovací stránka není automaticky posledním krokem funnelu. Pokud chcete použít vlastní stránku vytvořenou ve funnelu:
+
+1. Připravte ji, uložte koncept a zveřejněte ji. Ze seznamu stránek zkopírujte její veřejnou adresu.
+2. V **Prodej → <a href="https://web.fapi.cz/forms/" target="_blank" rel="noopener">Prodejní formuláře</a>** otevřete **Upravit** u formuláře, který jste vložili do stránky.
+3. V části **5 Děkovací stránka** zapněte **Použít vlastní děkovací stránku** a vložte její adresu.
+4. Klikněte na **Uložit formulář** a vyzkoušejte celý průchod.
+
+:::caution
+**Zobrazené poděkování samo neznamená zaplacenou objednávku.** Další průběh závisí na platební metodě a nastavení formuláře. Platební a upsellovou návaznost proto ověřte samostatně, nejen otevřením děkovací stránky.
+:::
+
+## 5. Nastavte společné hodnoty funnelu
+
+Společné nastavení změníte přes **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a> → Nastavení funnelu** u příslušného řádku.
+
+### SEO, jazyk a náhledy
+
+- **SEO titulek a SEO popisek** slouží jako výchozí údaje stránek pro vyhledávače.
+- **Jazyk stránky** určuje jazykové označení stránky; nepřekládá její text ani nastavení vloženého formuláře.
+- **URL favicon** je adresa ikony stránky.
+- **Povolit indexaci** a **Povolit sledování odkazů roboty** určují pokyny pro vyhledávače.
+- V části **Náhledy** nastavíte titulek, popisek a URL obrázku pro sdílení stránky.
+
+Nenastavené hodnoty stránky se převezmou z funnelu. Pokud stránka potřebuje jiný titulek nebo náhled, upravte její vlastní nastavení. U přepínačů můžete zvolit **Dědit z funnelu**, **Povoleno** nebo **Zakázáno**.
+
+### Analytika a vlastní skripty
+
+V části **Analytika** můžete zapnout **Povolit měření** a doplnit identifikátory používaných služeb: Meta Pixel, Google Tag Manager, Google Analytics 4, Google Ads, TikTok Pixel, Pinterest Tag, Sklik nebo ChatGPT Ads. K dispozici je také volba **FAPI Rewards**. Vyplňujte jen služby, které skutečně používáte; pro vytvoření funnelu je nepotřebujete.
+
+**Měření stránky a vloženého formuláře mají samostatné nastavení.** Při kombinování obou zkontrolujte, odkud konverze odesíláte, abyste je nevyhodnocovali dvakrát. Událost vytvoření objednávky nepovažujte za potvrzení její úhrady.
+
+Do **Vlastních skriptů** lze vložit kód pro hlavičku, začátek nebo konec těla stránky. Na veřejné stránce se v každé pozici nejprve použije kód stránky a potom kód funnelu. Skripty proto nejsou běžnou hodnotou, kterou by vlastní nastavení stránky automaticky nahradilo. V soukromém náhledu jejich spuštění neověříte.
+
+Do veřejných kódů nevkládejte hesla ani tajné přístupové údaje. Zapnutí měření samo nenastavuje získání souhlasu návštěvníka s měřením.
+
+![Pole analytiky, vlastních skriptů a tlačítko Uložit funnel na konci nastavení.](/assets/funnely/ulozeni-a-analytika.png)
+
+<a href="/assets/funnely/ulozeni-a-analytika.png" target="_blank" rel="noopener">Zvětšit analytiku a uložení nastavení</a>
+
+:::caution
+**Uložené změny funnelu se projeví i na jeho již zveřejněných stránkách**, pokud stránky nemají vlastní odlišnou hodnotu. Změny obsahu a běžných vlastních nastavení stránky naopak zpřístupníte až jejím dalším zveřejněním. Výjimkou je změna adresy: ta platí už po uložení.
+:::
+
+## 6. Zveřejněte stránky a vyzkoušejte celou cestu
+
+Každou stránku zveřejňujete zvlášť. **Uložit koncept** uloží rozpracovanou verzi, zatímco **Zveřejnit stránku** zpřístupní uloženou verzi návštěvníkům. Nezveřejněná stránka není veřejně dostupná. Další úpravy konceptu již zveřejněné stránky ponechají dosavadní veřejný obsah beze změny, dokud stránku nezveřejníte znovu.
+
+U dosud nezveřejněné stránky můžete použít také **Publikovat** v seznamu stránek. Pozdější změny již zveřejněné stránky publikujte z editoru.
+
+Před sdílením vstupního odkazu zkontrolujte:
+
+1. **Veřejné adresy:** otevřete skutečné veřejné stránky, nejen náhled konceptu.
+2. **Přechody:** projděte tlačítka a odkazy, včetně návratu nebo pokračování tam, kde je nabízíte.
+3. **Formulář:** ověřte správný produkt, cenu, dostupné platby a <a href="https://napoveda1.fapi.cz/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">režim formuláře</a>.
+4. **Objednávku a návaznosti:** proveďte test a zkontrolujte správné poděkování, doklad, zprávy, platbu a případné automatické akce nebo doručení podle návodu <a href="https://napoveda1.fapi.cz/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">Testování celého online prodejního procesu</a>.
+5. **Mobilní zobrazení:** projděte cestu i na telefonu a ověřte čitelnost, tlačítka a formulář.
+
+## Kde sledovat výsledky
+
+V **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a>** uvidíte počet stránek a souhrnné statistiky. Po otevření funnelu se zobrazí výsledky jednotlivých stránek označené **Statistiky za posledních 7 dní**.
+
+- **Ikona oka** označuje návštěvy stránky.
+- **Objednávky** představují vytvořené objednávky, ne počet zaplacených faktur.
+- **Procenta** vyjadřují poměr příslušného počtu k návštěvám. Nejde o přechod mezi dvěma sousedními stránkami.
+- **Souhrn funnelu sčítá stránky.** Jeden člověk může navštívit více z nich, proto součet není počtem jedinečných zájemců celého funnelu.
+
+V přehledu je také sloupec **Kontakty**. U nových stránek ve funnelu se do něj kontakty z odeslaného formuláře automaticky nepřičítají. Pro skutečný přehled uložených kontaktů použijte **<a href="https://web.fapi.cz/client/" target="_blank" rel="noopener">Klienti</a>**, nikoli tento sloupec.
+
+## Jak změnit adresu nebo přesunout stránku
+
+### Změna adresy
+
+Doménu a základní cestu upravíte v nastavení funnelu. Vlastní cestu stránky měníte přes **Nastavení stránky** v editoru.
+
+**Změna začne platit po uložení a nevytvoří přesměrování ze staré adresy.** Podporované odkazy mezi stránkami ve funnelech téhož účtu FAPI upraví, ale další návaznosti musíte zkontrolovat sami — zejména děkovací a upsellové adresy ve formulářích, odkazy v e-mailech, reklamách a na jiných webech.
+
+Pokud je adresa obsazená, zkontrolujte také koncepty a archivované funnely. Archivací se rezervovaná adresa neuvolní.
+
+### Přesun do jiného funnelu
+
+1. V **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a>** otevřete dosavadní funnel a u stránky klikněte na **Přesunout**.
+2. Vyberte cílový aktivní funnel. V nabídce uvidíte novou adresu.
+3. Zkontrolujte ji, potvrďte **Rozumím změně adresy a zděděných nastavení** a klikněte na **Přesunout stránku**.
+4. Ověřte novou veřejnou adresu a navazující odkazy.
+
+Přesun není kopie: stránka přejde do jiného funnelu se svým obsahem, vlastními nastaveními, stavem zveřejnění a statistikami. Doménu, základní cestu a děděné hodnoty převezme z cílového funnelu. Ani zde nevzniká přesměrování.
+
+![Potvrzení přesunu stránky s výběrem cílového funnelu a novou adresou.](/assets/funnely/presun-stranky.png)
+
+<a href="/assets/funnely/presun-stranky.png" target="_blank" rel="noopener">Zvětšit přesun stránky</a>
+
+## Jak funnel dočasně vypnout nebo smazat
+
+Chcete-li cestu jen dočasně stáhnout z webu, použijte v **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a>** u příslušného funnelu **Archivovat** a potvrďte upozornění. Jeho veřejné stránky přestanou být dostupné, ale obsah, statistiky, stav zveřejnění i rezervace adres zůstanou zachované.
+
+Vrátíte ho přes **<a href="https://web.fapi.cz/funnels/?archived=1" target="_blank" rel="noopener">Archivované funnely</a> → Obnovit**. Dříve zveřejněné stránky se znovu zpřístupní; koncepty se tím nezveřejní.
+
+![Archivovaný funnel se zachovaným počtem stránek a tlačítkem Obnovit.](/assets/funnely/obnova-funnelu.png)
+
+<a href="/assets/funnely/obnova-funnelu.png" target="_blank" rel="noopener">Zvětšit obnovení funnelu</a>
+
+**Smazat** použijte pouze tehdy, když chcete odstranit funnel včetně jeho stránek a statistik. Potvrzení uvádí jeho název a počet stránek. Nejde o zrušení již vytvořených objednávek. Jednotlivou stránku můžete smazat samostatně v jejím seznamu; potom zkontrolujte odkazy, které na ni vedly.
+
+## Když se něco nedaří
+
+- **Veřejná stránka se neotevře:** ověřte, že je zveřejněná, funnel není archivovaný a používáte aktuální adresu. U vlastní domény zkontrolujte také její připojení.
+- **Cílovou stránku nevidíte při nastavení odkazu:** nejprve ji uložte a zveřejněte.
+- **Změna obsahu není na webu vidět:** po uložení konceptu stránku ještě znovu zveřejněte. U děděných hodnot ověřte, zda stránka nemá vlastní odlišné nastavení.
+- **Po objednávce se zobrazí jiná stránka:** zkontrolujte děkovací adresu v tom prodejním formuláři, který je skutečně vložený do stránky.
+- **Hledáte stránky z původního editoru:** v **Prodej → <a href="https://web.fapi.cz/funnels/" target="_blank" rel="noopener">Funnely</a>** použijte **Zobrazit původní prodejní stránky**. Nejde o automatický převod do nového editoru.
+
+Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište nám na podpora@fapi.cz</a>. Připojte adresu dotčené stránky a popis kroku, na kterém se problém projeví; neposílejte hesla ani přístupové klíče.
+
+**Hotová cesta má jasný vstup, funkční přechody a ověřené pokračování po formuláři.** Nejprve dokončete tuto jednoduchou variantu a teprve potom přidávejte další nabídky nebo měření.
