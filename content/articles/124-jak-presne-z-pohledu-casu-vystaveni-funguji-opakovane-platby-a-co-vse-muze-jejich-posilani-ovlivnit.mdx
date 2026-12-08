@@ -15,7 +15,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/124-jak-presne-z-pohledu-casu-vystaveni-funguji-opakovane-platby-a-co-vse-muze-jejich-posilani-ovlivnit
 order: 156
-updatedAt: 2026-10-15T07:48:59Z
+updatedAt: 2026-12-08T08:31:17Z
 ---
 Opakované platby v rámci pravidelné fakturace je velmi mocný nástroj ve FAPI, který umí být velmi dobrý sluha. Jejich nastavení však nemusí být úplně jednoduché. Pojďme si na praktickém příkladu vysvětlit, jak funguje jejich nastavení s ohledem na datum vystavení.
 
@@ -39,18 +39,16 @@ Faktury lze vystavovat **s předstihem 1 - 30 dnů.** V případě navázané ka
 
 
 
-V případě opakované fakturace při platbě kartou a tedy při automatickým strháváním je pro nás důležitá ještě jedna věc - kdy dojde ke stržení z karty. A toto datum určuje **splatnost faktury.** A toto datum ovlivňuje [**Nastavení -\> Nastavení fakturace**](https://web.fapi.cz/settings/?projectId=all).
+Při pravidelné fakturaci s automatickým strháváním rozlišujte **datum splatnosti** a **datum automatického stržení platby**. Jde o dvě samostatná data. Samotná změna splatnosti datum automatického stržení neposune.
 
-Pokud tedy chceme, aby se u Lídy peníze z karty strhnuly vždy v den výročí jejích předplatného, tedy 15.2,15.3 tak při nastavení uvedeného výše musíme mít nastavenu splatnost na 7 dní, protože:
+U dalších faktur v pravidelné fakturaci se stržení standardně plánuje **7 dní po datu vystavení**. Rozhodující je ale datum automatického stržení uvedené na konkrétní faktuře; nejde o záruku úspěšného zaplacení v daný den. Podrobnosti najdete v návodu <a href="/article/73-opakovane-platby" target="_blank" rel="noopener">Opakované platby při pravidelné fakturaci</a>.
 
-datum vystavení - 8.2.
-
-splatnost +7 dní - 15.2
+V uvedeném příkladu se faktura vystaví 8. 2. a standardní plánované stržení vychází na 15. 2. Při splatnosti 7 dní se s tímto datem shoduje také splatnost faktury. Shoda obou dat však neznamená, že splatnost řídí stržení z karty.
 
 :::caution
 **Důležité**
 
 Aby se další platby strhávaly automaticky, musí být v prodejním formuláři **automatické strhávání z karty zapnuté už u první kartové platby**. Pokud zákaznice první objednávku zaplatila kartou ještě bez této volby, karta se pro opakované platby neuložila a automatické strhávání se začne používat až ve chvíli, kdy zákaznice znovu zaplatí kartou v době, kdy už je automatické strhávání aktivní. Jak poznáte, že má klient napojenou kartu pro automatické strhávání, najdete zde:
 
-[Jak poznáte, zda má klient napojenou kartu pro automatické strhávání](/article/263-jak-poznate-zda-ma-klient-napojenou-kartu-pro-automaticke-strhavani?utm_source=chatgpt.com)
+<a href="/article/263-jak-poznate-zda-ma-klient-napojenou-kartu-pro-automaticke-strhavani?utm_source=chatgpt.com" target="_blank" rel="noopener">Jak poznáte, zda má klient napojenou kartu pro automatické strhávání</a>
 :::

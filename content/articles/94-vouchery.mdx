@@ -11,7 +11,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/94-vouchery
 order: 20
-updatedAt: 2026-07-13T09:39:44Z
+updatedAt: 2026-12-08T08:31:17Z
 legacyAnchors:
   - id: Nastaven-voucheru-3ZVq6
     tag: h2
@@ -49,7 +49,7 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 7
 ---
-_Voucher_ (poukaz) obecně chápeme jako potvrzení nároku zákazníka na čerpání služby nebo odběr zboží. Prodej se realizuje prostřednictvím standardního [prodejního formuláře](/article/44-prodejni-formular), jediný rozdíl je právě v nastavení produktu.
+_Voucher_ (poukaz) obecně chápeme jako potvrzení nároku zákazníka na čerpání služby nebo odběr zboží. Prodej se realizuje prostřednictvím standardního <a href="/article/44-prodejni-formular" target="_blank" rel="noopener">prodejního formuláře</a>, jediný rozdíl je právě v nastavení produktu.
 
 Vouchery se obvykle používají v situacích, kdy k čerpání služby nebo odběru zboží nedochází bezprostředně po prodeji, ale až s časovým odstupem, popř. když produkt využívá jiná osoba, než která jej zakoupila.
 
@@ -63,7 +63,7 @@ Vouchery se skvěle hodí pro prodej osobních služeb (např. masáže, kadeřn
 
 ## Nastavení voucheru
 
-Voucher je ve FAPI vázán na produkt. Proto chcete-li při prodeji konkrétního produktu vystavit současně voucher, je toto chování potřeba nastavit v nastavení produktu (nabídka **PRODEJ - Produkty** - tlačítko **Upravit**), a to zaškrtnutím volby **Prodávat jako voucher**.
+Voucher je ve FAPI vázán na produkt. Proto chcete-li při prodeji konkrétního produktu vystavit současně voucher, je toto chování potřeba nastavit v nastavení produktu (nabídka **PRODEJ –** <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a> - tlačítko **Upravit**), a to zaškrtnutím volby **Prodávat jako voucher**.
 
 ![Vouchery](/assets/articles/765be09785778eef.png)
 
@@ -82,13 +82,13 @@ Na úrovni produktu si též nastavuje rovnou AKCE, které se mají stát **po u
 
 Tyto akce jsou funkčně shodné s Akcemi v nastavení prodejního formuláře s tím rozdílem, že tyto akce nastávají až ve chvíli, kdy je voucher uplatněn.
 
-Více informací naleznete v [nápovědě k prodejnímu formuláři](/article/44-prodejni-formular) - část Akce.
+Více informací naleznete v <a href="/article/44-prodejni-formular" target="_blank" rel="noopener">nápovědě k prodejnímu formuláři</a> - část Akce.
 
 FAPI umožňuje zpracování těchto akcí:
 
 -   spustit programový skript,
--   přidat do členské sekce [FAPI Member](/article/98-fapi-member-nastaveni-clenske-sekce),
--   přidat kontakt do [SmartEmailingu](/article/52-propojeni-fapi-se-smartemailingem).
+-   přidat do členské sekce <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">FAPI Member</a>,
+-   přidat kontakt do <a href="/article/52-propojeni-fapi-se-smartemailingem" target="_blank" rel="noopener">SmartEmailingu</a>.
 
 ![Vouchery](/assets/articles/a160ed54c426e3e4.png)
 
@@ -96,7 +96,9 @@ FAPI umožňuje zpracování těchto akcí:
 
 Voucher se automaticky vystaví zaplacením objednávky produktu, v jehož nastavení je zaškrtnuta volba **Prodávat jako voucher**.
 
-Vystavené vouchery najdete v nabídce **FAKTURY - Vouchery**.
+**Kód voucheru má 6 znaků a skládá se z velkých písmen a číslic.** FAPI jej generuje automaticky i při ručním vytvoření voucheru. V běžném formuláři pro vytvoření ani úpravu voucheru si vlastní kód nebo jeho délku nenastavíte.
+
+Vystavené vouchery najdete v nabídce **FAKTURY –** <a href="https://web.fapi.cz/voucher/?projectId=all" target="_blank" rel="noopener">Vouchery</a>.
 
 ![Vouchery](/assets/articles/811e66c2927b1e7a.png)
 
@@ -116,7 +118,7 @@ Více informací o voucheru najdete v jeho detailu (tlačítko **Detail**). P�
 :::tip
 Nový voucher je možné vytvořit také ručně, bez vazby na produkt v objednávce. Slouží k tomu tlačítko **Vytvořit voucher**.
 
-[**Vouchery lze vytvořit také hromadně.**](https://page.fapi.cz/10559/hromadne-vytvoreni-voucheru)
+<a href="https://page.fapi.cz/10559/hromadne-vytvoreni-voucheru" target="_blank" rel="noopener"><strong>Vouchery lze vytvořit také hromadně.</strong></a>
 :::
 
 ## Stav voucheru
@@ -134,7 +136,7 @@ Stav voucheru je možné změnit pomocí tlačítek v jeho detailu, popř. v p
 
 ## Doručení voucheru
 
-Vygenerovaný kód voucheru doručíte zákazníkovi pomocí zástupného symbolu vloženého do [šablony zpráv](/article/17-sablony-zprav) (např. do zprávy zasílané po zaplacení objednávky, popř. položky).
+Vygenerovaný kód voucheru doručíte zákazníkovi pomocí zástupného symbolu vloženého do <a href="/article/17-sablony-zprav" target="_blank" rel="noopener">šablony zpráv</a> (např. do zprávy zasílané po zaplacení objednávky, popř. položky).
 
 Pro vložení údajů o zakoupeném voucheru můžete použít následující zástupné symboly:
 
@@ -156,7 +158,7 @@ Zaslaný e-mail pak může vypadat například takto:
 
 Při uplatnění voucheru zákazník předá kód voucheru obchodníkovi, u kterého produkt či službu zakoupil. Ten ověří, že je voucher platný a zakoupený produkt či službu zákazníkovi poskytne.
 
-K ověření, resp. uplatnění voucheru slouží speciální stránka, do které obchodník (popř. jeho obsluhující personál) zadá kód voucheru. Odkaz na tuto stránku najdete v nabídce **FAKTURY - Vouchery**.
+K ověření, resp. uplatnění voucheru slouží speciální stránka, do které obchodník (popř. jeho obsluhující personál) zadá kód voucheru. Odkaz na tuto stránku najdete v nabídce **FAKTURY –** <a href="https://web.fapi.cz/voucher/?projectId=all" target="_blank" rel="noopener">Vouchery</a>.
 
 ![Vouchery](/assets/articles/06b87d0b285faaa0.png)
 
@@ -176,19 +178,19 @@ Stránka pro ověření a uplatnění voucheru je unikátní pro každý účet
 V těchto akcích je možné:
 
 -   spustit programový skript
--   přidat člena přes [FAPI member](/article/98-fapi-member-nastaveni-clenske-sekce)
+-   přidat člena přes <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">FAPI member</a>
 -   přidání kontaktu do SmartEmailingu
 
 
 
 ## Voucher formuláře
 
-Zde si můžete vytvořit vlastní formulář pro uplatňování voucherů. V praxi tedy buď operujete se stavem voucheru (např. zneplatnění) ručně přes administraci FAPI v záložce [Faktury - vouchery](https://web.fapi.cz/voucher/?projectId=all) nebo si [vytvoříte formulář](https://web.fapi.cz/voucher-form/?projectId=all), přes který mohou toto dělat přímo vaši zákazníci.
+Zde si můžete vytvořit vlastní formulář pro uplatňování voucherů. V praxi tedy buď operujete se stavem voucheru (např. zneplatnění) ručně přes administraci FAPI v záložce <a href="https://web.fapi.cz/voucher/?projectId=all" target="_blank" rel="noopener">Faktury - vouchery</a> nebo si <a href="https://web.fapi.cz/voucher-form/?projectId=all" target="_blank" rel="noopener">vytvoříte formulář</a>, přes který mohou toto dělat přímo vaši zákazníci.
 
-Tento formulář si pak můžete vložit do webové stránky stejně jako [prodejní formulář](/article/44-prodejni-formular).
+Tento formulář si pak můžete vložit do webové stránky stejně jako <a href="/article/44-prodejni-formular" target="_blank" rel="noopener">prodejní formulář</a>.
 
 
 
 :::danger
-Vouchery prodávané na [splátky](/article/47-prodej-na-splatky) se generují jen jednou, a to ihned po úhradě první splátky. Všechny ostatní platby u zbývajících splátek už se ignorují a další vouchery nevzniknou.
+Vouchery prodávané na <a href="/article/47-prodej-na-splatky" target="_blank" rel="noopener">splátky</a> se generují jen jednou, a to ihned po úhradě první splátky. Všechny ostatní platby u zbývajících splátek už se ignorují a další vouchery nevzniknou.
 :::

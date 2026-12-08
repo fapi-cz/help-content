@@ -19,7 +19,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/74-pristup-k-platebni-brane-z-e-mailu
 order: 78
-updatedAt: 2026-07-13T10:35:45Z
+updatedAt: 2026-12-08T08:31:17Z
 legacyAnchors:
   - id: Vloen-odkazu-na-platebn-brnu-do-e-mailu-RIP2F
     tag: h2
@@ -32,28 +32,28 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 1
 ---
-Kromě přesměrování na platební bránu v okamžiku vytvoření objednávky na webové stránce po potvrzení objednávky klientem, umožňuje FAPI přístup k on-line platbě i pomocí odkazu na platební bránu v zaslaném e-mailu s vystavenou fakturou z FAPI.
+Kromě přesměrování na platební bránu v okamžiku vytvoření objednávky na webové stránce po potvrzení objednávky klientem, umožňuje FAPI přístup k on-line platbě i pomocí odkazu na přehled objednávky v zaslaném e-mailu s vystavenou fakturou z FAPI.
 
 Tato možnost usnadňuje vašim zákazníkům zaplacení objednávky, pokud tak hned neučinili.
 
 ## Vložení odkazu na platební bránu do e-mailu
 
-Aby odesílaný e-mail obsahoval odkaz na platební bránu, je třeba upravit šablonu zprávy, která se používá při vystavení objednávky (a jejíž součástí je vystavená faktura). To provedete v nabídce **Prodej - Šablony zpráv** (tlačítko **Upravit** u konkrétní šablony zprávy).
+Aby odesílaný e-mail obsahoval odkaz na přehled objednávky, je třeba upravit šablonu zprávy, která se používá při vystavení objednávky (a jejíž součástí je vystavená faktura). To provedete v nabídce **Prodej –** <a href="https://web.fapi.cz/message-template-sets/?projectId=all" target="_blank" rel="noopener">Šablony zpráv</a> (tlačítko **Upravit** u konkrétní šablony zprávy).
 
 ![Přístup k platební bráně z e-mailu](/assets/articles/c1032f343f031ac3.png)
 
-Odkaz na platební bránu vložte do e-mailové šablony pomocí zástupného symbolu **\{OrderStatusPage\}**.
+Odkaz na přehled objednávky vložte do e-mailové šablony pomocí zástupného symbolu **\{orderStatusPage\}**.
 
 ![Přístup k platební bráně z e-mailu](/assets/articles/3fca1470bad1d259.png)
 
 :::danger
-Pro funkčnost zástupného symbolu **\{OrderStatusPage\}** je nezbytné mít nastaven přístup k platební bráně v prodejním formuláři.
+Zástupný symbol **\{orderStatusPage\}** odkazuje na přehled objednávky, nikoli přímo na platební bránu. Pro následnou on-line platbu musí být platební brána nastavená v přiřazeném prodejním formuláři.
 
 
 
 Zajímá vás více k přehledové stránce objednávky?
 
-Čtěte zde: [Přehledová stránka objednávky](/article/102-prehled-objednavky)
+Čtěte zde: <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">Přehledová stránka objednávky</a>
 
 
 
@@ -61,13 +61,13 @@ U ruční fakturace je třeba vystavované faktuře přiřadit prodejní formul�
 :::
 
 :::caution
-Obdobným způsobem můžete vložit odkaz na platební bránu i do [upomínky](/article/19-upominky) (nabídka **Prodej - Šablony upomínek**).
+Obdobným způsobem můžete vložit odkaz na platební bránu i do <a href="/article/19-upominky" target="_blank" rel="noopener">upomínky</a> (nabídka **Prodej –** <a href="https://web.fapi.cz/reminder-sets/?projectId=all" target="_blank" rel="noopener">Šablony upomínek</a>).
 :::
 
 ## Přístup k platební bráně
 
-Zástupný symbol **\{OrderStatusPage\}** je v zaslaném e-mailu nahrazen odkazem, který po kliknutí na něj přesměruje zákazníka na platební bránu s vyplněnou částkou a variabilním symbolem.
+Zástupný symbol **\{orderStatusPage\}** je v zaslaném e-mailu nahrazen odkazem na <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">přehled objednávky</a>. U nezaplacené objednávky zákazník klikne na **Zvolit platební metodu a zaplatit…**. Teprve poté si vybere z dostupných způsobů úhrady; při volbě platební brány pokračuje na její platební stránku.
 
-![Přístup k platební bráně z e-mailu](/assets/articles/43c792d1dfeb999f.png)
+![Tlačítko pro výběr platební metody na přehledu objednávky](/assets/releases/2026-12-03/prehled-zaplatit.png)
 
 Následná platba probíhá obdobně jako při on-line platbě bezprostředně po odeslání objednávky.
