@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-09T10:45:34.274Z
+updatedAt: 2026-12-09T12:50:06.738Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -77,9 +77,23 @@ eFaktura není PDF zaslané e-mailem. Jde o strukturovaný elektronický dokumen
 - [Současná omezení](#soucasna-omezeni)
 - [Řešení potíží](#potize)
 
+
+
+:::tip
+**Videonávod přikládáme zde:**
+
+<Video src="https://youtu.be/lm9ZomA0Fgw" title="Videonávod" />
+
+
+:::
+
+
+
 ## Než začnete
 
-Propojení používá **váš vlastní účet v portálu eFaktura alespoň s balíčkem Pro** (náklady jsou cca 5 €/měs.), ve verzi Pro jsou dostupné API klíče. Připravte si také:
+Propojení používá **váš vlastní účet v portálu eFaktura alespoň s balíčkem Pro** (náklady jsou cca 5 €/měs.), ve verzi Pro jsou dostupné API klíče.&#x20;
+
+**Ve FAPI si připravte:**
 
 - Úplné firemní údaje v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>: název firmy, osmimístné **IČ**, desetimístné **DIČ**, ulici, město, PSČ a stát **Slovenská republika**.&#x20;
 
@@ -89,20 +103,17 @@ IČ a DIČ musí odpovídat firmě, ke které má váš klíč v eFaktúře př�
 
 [portálu slovenské Finanční správy pro výběr poskytovatele doručovací služby](https://vpds.financnasprava.sk/vyber-certifikovaneho-poskytovatela?id=29)
 
+![](/assets/uploads/c6f1283a7c347f2381bf4b11.webp)
+
+![Úprava klienta s vyplněným DIČ a IČ DPH, zaškrtnutým Plátce DPH, úplnou adresou a označeným tlačítkem Uložit](https://napoveda.fapi.cz/assets/e-invoice/e-invoice-odberatel.png)
+
 - Pro níže popsané odeslání běžné faktury v EUR mezi slovenskými plátci DPH také vyplněné **IČ DPH** a správně nastavený režim **Plátce DPH** v **Nastavení →** <a href="https://web.fapi.cz/settings/" target="_blank" rel="noopener">Nastavení fakturace</a> **→ Nastavení DPH**.
+
+![](/assets/uploads/5090adf1ea5bcb818dada072.webp)
+
 - Fakturu a odběratele odpovídající [současným omezením](#soucasna-omezeni). Údaje zkontrolujte přímo na dokladu.
 
-**Nastavení dodavatele:**
 
-![Nastavení fakturace s vybraným režimem Plátce DPH a vyplněnými poli DIČ a IČ DPH](/assets/e-invoice/e-invoice-dph.png)
-
-<a href="/assets/e-invoice/e-invoice-dph.png" target="_blank" rel="noopener">Zobrazit nastavení DPH v plné velikosti</a>
-
-**Údaje odběratele:**
-
-![Úprava klienta s vyplněným DIČ a IČ DPH, zaškrtnutým Plátce DPH, úplnou adresou a označeným tlačítkem Uložit](/assets/e-invoice/e-invoice-odberatel.png)
-
-<a href="/assets/e-invoice/e-invoice-odberatel.png" target="_blank" rel="noopener">Zobrazit údaje odběratele v plné velikosti</a>
 
 :::note
 ### Co je potřeba vyřídit mimo FAPI
@@ -111,7 +122,11 @@ IČ a DIČ musí odpovídat firmě, ke které má váš klíč v eFaktúře př�
 2. Od eFaktúry obdržíte **aktivační e-mail**. Jeho prostřednictvím potvrďte propojení se svým vlastním účtem v eFaktúře.
 3. V eFaktúře aktivujte **balíček alespoň Pro**.&#x20;
    ![](/assets/uploads/a140c418081782acc86774d8.webp)
-4. Ve svém účtu v eFaktúře v nabídce **Nastavení → Integrace → API klíče** vytvořte klíč s oprávněními **Faktury: Číst a odesílat** a **Nastavení: Číst a upravovat**. Klíč se zobrazí jen jednou, proto si ho hned zkopírujte. Tento klíč pak vložíte do FAPI podle [postupu níže](#pripojeni).
+4. Ve svém účtu v eFaktúře v nabídce **Nastavení → Integrace → API klíče** vytvořte klíč s oprávněními **Faktury: Číst a odesílat** a **Nastavení: Číst a upravovat**.&#x20;
+
+![](/assets/uploads/4f11b4297da97ac2611d48d5.webp)
+
+Klíč se zobrazí jen jednou, proto si ho hned zkopírujte. Tento klíč pak vložíte do FAPI podle [postupu níže](#pripojeni).
 
 <img height="695" width="422" src="/assets/uploads/c2c2a954bebb094a76b15b03.webp" />
 
@@ -123,7 +138,7 @@ Pro výběr na portálu Finanční správy potřebujete registraci, přístup ke
 
 FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktura.sk/). Přijaté doklady kontrolujte v eFaktúře, případně u svého poskytovatele pro příjem, nikoli v seznamu vystavených faktur ve FAPI.
 
-### Co je potřeba vyřídit ve FAPI
+### Co je potřeba dále vyřídit ve FAPI
 
 ## 1. Připojte eFaktúru
 
@@ -134,12 +149,21 @@ FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktu
    <a href="/assets/uploads/14176893b9f47ffe099f6565.webp" target="_blank" rel="noopener">Zobrazit řádek propojení v plné velikosti</a>
 3. Na stránce **Propojení se službou Efaktura** vložte svůj klíč do pole **API klíč Efaktury**.
 4. V poli **Odesílání dokladů** vyberte **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. Samostatný režim pouze pro ruční odesílání zde není k dispozici.
-5. Klikněte na **Uložit propojení**. FAPI při uložení ověří přístup k odpovídající firmě podle IČ a DIČ.
+
+:::danger
+**Automaticky ihned po vystavení -** odesílá doklad do Peppol ihned po vystavení, tento doklad již není možné upravovat. Resp. jeho úprava je možná jen ve FAPI, do Peppol již není možné znovu odeslat.
+
+**Automaticky za 4 dny po vystavení -** tyto 4 dny máte ještě možnost doklad v případě potřeby upravit. Po odeslání již není možné doklad upravit. Resp. jeho úprava je možná jen ve FAPI, do Peppol již není možné znovu odeslat.
+
+Vždy můžete doklad v průběhu těchto 4 dnů odeslat do Peppol ručně přímo z administrace faktury.
+:::
+
+1. Klikněte na **Uložit propojení**. FAPI při uložení ověří přístup k odpovídající firmě podle IČ a DIČ.
 
    ![Propojení se službou Efaktura: pole API klíč Efaktury, dvě volby odesílání a tlačítko Uložit propojení](/assets/releases/2026-12-08/peppol-api-klic.png)
 
    <a href="/assets/releases/2026-12-08/peppol-api-klic.png" target="_blank" rel="noopener">Zobrazit nastavení propojení v plné velikosti</a>
-6. Po úspěšném uložení zkontrolujte potvrzení **Propojení s Efakturou bylo uloženo.** a stav v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Při opětovné úpravě již připojené služby nemusíte uložený klíč zadávat znovu; nový vložte pouze při výměně.
+2. Po úspěšném uložení zkontrolujte potvrzení **Propojení s Efakturou bylo uloženo** a a stav v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Při opětovné úpravě již připojené služby nemusíte uložený klíč zadávat znovu; nový vložte pouze při výměně.
 
 :::caution
 **API klíč je přístupový údaj.** Neposílejte ho podpoře ani ho nezveřejňujte na snímcích obrazovky. Použijte klíč z vlastního účtu eFaktúry, nikoli API klíč FAPI.
@@ -154,8 +178,9 @@ FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktu
 5. V **Historii změn** faktury se po přijetí požadavku objeví záznam **Požadavek na odeslání přes Peppol byl přijat.**
 6. Při změně stavu přenosu najdete v **Historii změn** záznam **Stav přenosu přes Peppol byl změněn**<img height="270" width="583" src="/assets/uploads/a3f7a7d3cea976c1f860f051.webp" />
 7. Po zpracování požadavku znovu otevřete detail faktury nebo obnovte jeho stránku a zkontrolujte stav v řádku **Peppol**.<img height="83" width="487" src="/assets/uploads/240a4227d4ff9ca3dc3b446e.webp" />
+8. Pokud místo odesílání vidíte **Pro odeslání faktury nejprve připojte Efakturu**, zvolte <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">**Nastavit propojení**</a> a dokončete připojení.
 
-Pokud místo odesílání vidíte **Pro odeslání faktury nejprve připojte Efakturu**, zvolte <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">**Nastavit propojení**</a> a dokončete připojení.
+
 
 ## 3. Zkontrolujte stav odeslání
 
@@ -169,6 +194,12 @@ Znovu otevřete detail faktury nebo obnovte jeho stránku. U dosud nedokončené
 - **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.<img height="334" width="721" src="/assets/uploads/a3f7a7d3cea976c1f860f051.webp" />
 
 Při potvrzeném doručení přibude v <a href="https://napoveda.fapi.cz/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">**Historii změn**</a> záznam **Efaktura potvrdila doručení přes Peppol.**
+
+V případě, že se odeslání do Peppol nezdaří budete mít informaci přímo u faktury, také v historii změn a nahoře ve zvonečku. Případně si též můžete nastavit upozornění na email přes Nastavení **→** <a href="https://web.fapi.cz/settings/emails?projectId=all" target="_blank" rel="noopener">Notifikace a reporty</a>.
+
+![](/assets/uploads/92b996db16e6aa3cecfb6356.webp)
+
+![](/assets/uploads/53612727130f9e6454bb0d2d.webp)
 
 :::caution
 **Úprava už odeslané faktury ve FAPI nezmění doklad v Peppolu.** Při aktivním propojení na to FAPI upozorní při úpravě faktury ve stavu **Odesláno do sítě Peppol** nebo **Doručeno přes Peppol**.
