@@ -15,7 +15,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/44-prodejni-formular
 order: 5
-updatedAt: 2026-11-26T07:33:24Z
+updatedAt: 2026-12-09T08:19:55Z
 legacyAnchors:
   - id: 2-Poloky-a-ceny-LBcZB
     tag: h3
@@ -275,6 +275,21 @@ Na poslední záložce nastavíte, jak se objednávkový formulář bude zobrazo
 <a href="/assets/releases/2026-11-25/form-appearance.webp" target="_blank" rel="noopener">Zobrazit záložku Vzhled v plné velikosti</a>
 
 Kromě přítomnosti jednotlivých polí v objednávkovém formuláři zde můžete nastavit i způsob zobrazení cen (ceny mohou být uvedené včetně DPH, nebo zvlášť základ a částka DPH).
+
+#### Minimální hodnota objednávky
+
+Chcete-li přijímat objednávky až od určité částky, nastavte u formuláře minimální celkovou částku **včetně DPH**. Následující postup je určený pro formulář ve stejné měně, jakou máte v základním <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">nastavení fakturace</a>.
+
+1. V nabídce **Prodej →** <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">**Prodejní formuláře**</a> klikněte u vybraného formuláře na **Upravit** a otevřete záložku **Vzhled**.
+2. Zapněte **Nastavit minimální a maximální částku objednávky**. Do pole **Minimální celková částka objednávky (včetně DPH)** zadejte požadované minimum. Pole pro maximální částku nechte prázdné, pokud horní limit nepotřebujete.
+
+![Zapnuté omezení hodnoty objednávky na záložce Vzhled, vyplněné minimum a prázdná maximální částka.](/assets/docs-gap/minimum-order-amount.png)
+
+<a href="/assets/docs-gap/minimum-order-amount.png" target="_blank" rel="noopener">Zobrazit nastavení minimální částky v plné velikosti</a>
+
+3. Klikněte na **Uložit formulář**. V náhledu ověřte objednávku pod nastaveným minimem i objednávku, která ho dosahuje. Pro zkoušku použijte <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovací režim</a> a vlastní kontaktní údaje.
+
+Při odeslání objednávky pod minimem formulář zobrazí upozornění na minimální hodnotu a nepustí zákazníka dál. Limit se týká celkové částky objednávky, nikoli počtu kusů jednotlivého produktu.
 
 V části **Zobrazená pole** nastavíte **Jméno** a **Příjmení** samostatně. Můžete sbírat jen jméno, jen příjmení, obojí, nebo ani jeden údaj. Zvolené jmenné pole je při běžném nákupu povinné. Při nákupu na firmu nebo při požadavku na doručovací údaje produktu se mohou zobrazit obě pole bez ohledu na tyto volby. Po změně klikněte na **Uložit formulář** a zkontrolujte náhled.
 
