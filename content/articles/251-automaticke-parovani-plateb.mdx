@@ -17,7 +17,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/251-automaticke-parovani-plateb
 order: 138
-updatedAt: 2026-12-03T08:17:00Z
+updatedAt: 2026-12-09T14:38:21.336Z
 legacyAnchors:
   - id: Provn-plateb--kdy-dojde-k-automatickmu-sprovn-31F5l
     tag: h2
@@ -44,12 +44,11 @@ legacyAnchors:
     text: 🔍 Platba odpovídá, ale přesto se nespárovala?
     occurrence: 0
     headingIndex: 4
+redirects: []
 ---
-## Párování plateb – kdy dojde k automatickému spárování?
+## Párování plateb, a kdy dojde k automatickému spárování?
 
 Platby, které jsou realizované přes platební bránu jsou párovány automaticky.
-
-
 
 ### Platby provedené přes bankovní spojení
 
@@ -57,36 +56,29 @@ FAPI umí platby automaticky párovat s vystavenými objednávkami, **pokud jsou
 
 ### ✅ Co je potřeba pro správné párování:
 
-1.  **Správně nastavené napojení na vaši banku**
+1. **Správně nastavené napojení na vaši banku**
 
-    Postup najdete v této nápovědě: 👉 <a href="/article/30-import-plateb-z-banky" target="_blank" rel="noopener">Jak napojit FAPI na banku pro automatické párování</a>
+   &#x20;Postup najdete v této nápovědě: 👉 <a href="/article/30-import-plateb-z-banky" target="_blank" rel="noopener">Jak napojit FAPI na banku pro automatické párování</a>
+2. **Shoda variabilního symbolu (VS)**
 
+VS v přijaté platbě se musí **shodovat s VS objednávky** ve FAPI.
 
+1. **Shoda měny**
 
+&#x20;       Měna platby musí odpovídat měně faktury.
 
-2.  **Shoda variabilního symbolu (VS)**
-
--   – VS v přijaté platbě se musí **shodovat s VS objednávky** ve FAPI.
-
-
-
-3.  **Shoda měny**
-
--   Měna platby musí odpovídat měně faktury.
-
-
+:::info
 **Přiřazení platby není totéž jako úplné zaplacení faktury.** Pokud FAPI najde odpovídající neuhrazenou fakturu se shodným variabilním symbolem a měnou, přiřadí k ní i platbu s jinou částkou.
 
 - Při **nedoplatku** zůstává faktura neuhrazená. Sčítají se platby přiřazené ke stejné faktuře se stejným variabilním symbolem a měnou; po dosažení plné úhrady FAPI fakturu označí jako zaplacenou.
 - Při **přeplatku** se faktura označí jako zaplacená, ale přeplatek může zůstat mezi platbami k vyřešení.
+:::
 
-Pokud chybí variabilní symbol, nesouhlasí měna nebo nelze jednoznačně určit vhodnou fakturu, platba se automaticky nepřiřadí. V **Platby → <a href="https://web.fapi.cz/payment/unresolved?projectId=all" target="_blank" rel="noopener">Platby k vyřešení</a>** najdete jak nepřiřazené platby, tak přiřazené platby s nedoplatkem či přeplatkem.
+Pokud chybí variabilní symbol, nesouhlasí měna nebo nelze jednoznačně určit vhodnou fakturu, platba se automaticky nepřiřadí. V **Platby →** <a href="https://web.fapi.cz/payment/unresolved?projectId=all" target="_blank" rel="noopener">Platby k vyřešení</a> najdete jak nepřiřazené platby, tak přiřazené platby s nedoplatkem či přeplatkem.
 
 👉 Podrobný návod, jak pracovat s nespárovanými platbami, najdete zde:
 
 <a href="/article/158-jak-pracovat-s-nesparovanymi-platbami" target="_blank" rel="noopener">Jak pracovat s nespárovanými platbami</a>
-
-
 
 :::danger
 Všechny bankovní převody párujeme 1x za hodinu, vždy cca od 20. do 40. minuty.
@@ -95,7 +87,7 @@ Platba QR kódem je rovněž bankovní převod.
 :::
 
 :::caution
-### 💳 Platby kartou = automatické párování bez starostí
+### 💳 Platby kartou \= automatické párování bez starostí
 
 Pokud zákazník uhradí objednávku **platební kartou přes integrovanou platební bránu**, k automatickému spárování dochází vždy – **není třeba žádné další nastavení**. Platební brána totiž automaticky předává všechny potřebné informace (variabilní symbol, částku i měnu), takže spárování proběhne hladce a ihned.
 :::
@@ -109,6 +101,6 @@ V takovém případě nám prosím <a href="mailto:podpora@fapi.cz" target="_bla
 
 Pro urychlení řešení nám prosím zašlete:
 
--   potvrzení o provedené platbě z banky (s viditelným VS, částkou a datem),
--   informaci, **které konkrétní faktury nebo objednávky** se problém týká.
+- potvrzení o provedené platbě z banky (s viditelným VS, částkou a datem),
+- informaci, **které konkrétní faktury nebo objednávky** se problém týká.
 :::
