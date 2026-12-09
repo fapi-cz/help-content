@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-09T07:25:55Z
+updatedAt: 2026-12-09T07:53:56Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -100,14 +100,14 @@ Propojení používá **váš vlastní účet v eFaktúře s balíčkem alespoň
 :::note
 ### Co je potřeba vyřídit mimo FAPI
 
-1. Na [portálu slovenské Finanční správy pro výběr poskytovatele doručovací služby](https://vpds.financnasprava.sk/) si vyberte **eFaktúru jako digitálního pošťáka**.
+1. Na [portálu slovenské Finanční správy pro výběr poskytovatele doručovací služby](https://vpds.financnasprava.sk/vyber-certifikovaneho-poskytovatela?id=29) si vyberte **eFaktúru jako digitálního pošťáka**.
 2. Od eFaktúry obdržíte **aktivační e-mail**. Jeho prostřednictvím potvrďte propojení se svým vlastním účtem v eFaktúře.
 3. V eFaktúře aktivujte **balíček alespoň Pro**.
 4. Ve svém účtu v eFaktúře vytvořte **vlastní API klíč** s oprávněním **číst a odesílat faktury a číst nastavení**. Tento klíč pak vložíte do FAPI podle [postupu níže](#pripojeni).
 5. FAPI bude přes **REST API eFaktúry** odesílat vaše podporované faktury do sítě **Peppol** a sledovat stav jejich přenosu.
 6. **Přijaté e-faktury uvidíte v eFaktúře**, pokud nemáte pro přijímání určeného jiného digitálního pošťáka. Odeslání se účtují vám jako klientovi eFaktúry, nikoli FAPI.
 
-Pro výběr na portálu Finanční správy potřebujete registraci, přístup ke konkrétnímu daňovému subjektu, přidělené DIČ a oprávnění za subjekt jednat. Podrobnosti k elektronické fakturaci najdete na [webu Finanční správy SR](https://www.financnasprava.sk/sk/podnikatelia/dane/dan-z-pridanej-hodnoty/e-faktura).
+Pro výběr na portálu Finanční správy potřebujete registraci, přístup ke konkrétnímu daňovému subjektu, přidělené DIČ a oprávnění za subjekt jednat. K výběru eFaktúry přejděte na [portál Finanční správy SR](https://vpds.financnasprava.sk/vyber-certifikovaneho-poskytovatela?id=29).
 :::
 
 FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktura.sk/). Přijaté doklady kontrolujte v eFaktúře, případně u svého poskytovatele pro příjem, nikoli v seznamu vystavených faktur ve FAPI.
