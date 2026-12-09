@@ -1,7 +1,7 @@
 ---
 title: Jak přemigrovat plugin SimpleShop na FAPI Member
 url: /article/216-jak-premigrovat-plugin-simpleshop-na-fapi-member
-description: "Od FAPI Member verze 2.2.3. máte možnost na jedno kliknutí převést členskou sekci z pluginu SimpleShop na FAPI Member. Jak na migraci? Nainstalujte plugin FAPI "
+description: Jak na kopii WordPress webu převést vybraná členství ze SimpleShopu do FAPI Member, vyřešit označené záznamy a ověřit ochranu obsahu před přepnutím.
 category: FAPI Member
 categorySlug: 129-fapi-member
 categorySlugs:
@@ -15,7 +15,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/216-jak-premigrovat-plugin-simpleshop-na-fapi-member
 order: 163
-updatedAt: 2026-07-13T11:11:07Z
+updatedAt: 2026-12-09T07:25:55Z
 legacyAnchors:
   - id: Jak-na-migraci--u8Dto
     tag: h2
@@ -23,18 +23,14 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 0
 ---
-Od [**FAPI Member verze 2.2.3**](https://wordpress.org/plugins/fapi-member/). máte možnost na jedno kliknutí převést členskou sekci z pluginu SimpleShop na FAPI Member.
+Migrace do [**FAPI Member**](https://wordpress.org/plugins/fapi-member/) převede vybraná členství ze SimpleShopu a přiřadí podporovaný chráněný obsah. Postup je určen pro web, kde už máte nainstalované oba pluginy. **Nejprve jej proveďte na kopii webu**, vyřešte záznamy označené ke kontrole a ověřte přístupy členů i anonymních návštěvníků.
 
-# Jak na migraci?
+## Jak na migraci?
 
-1.  **Nainstalujte plugin FAPI Member** do vašeho WordPressu.
+1.  **Připravte zálohu a kopii webu.** Na kopii ponechte aktivní plugin SimpleShop i FAPI Member. Připravte si také testovacího člena bez administrátorských oprávnění.
 2.  **Ověřte verzi FAPI Member:**
-    1.  Ujistěte se, že máte nainstalovanou verzi **2.2.4 nebo vyšší**.
-    2.  Verzi pluginu oveříte v administraci WordPressu -\> Pluginy - **FAPI Member**
-
-        ![Jak přemigrovat plugin SimpleShop na FAPI Member](/assets/articles/2ca35c637a84eef7.png)
-
-        Verze FAPI Member 2.2.4 nebo vyšší
+    1.  Pro tento postup použijte verzi **2.3.5 nebo vyšší**.
+    2.  Verzi pluginu ověříte v administraci WordPressu → Pluginy → **FAPI Member**.
 
 
 3.  Přejděte do pluginu FAPI Member - Propojení - **Přechod SimpleShop -\> FAPI Member**
@@ -46,7 +42,7 @@ Od [**FAPI Member verze 2.2.3**](https://wordpress.org/plugins/fapi-member/). m�
 4.  **Pozorně si prostudujte**, co vše lze převést a co je potřeba doladit po migraci.
 5.  **Nastavení převodu členských sekcí:**
     1.  Zvolte, které členské sekce z pluginu SimpleShop chcete převést do FAPI Member. Máte následující možnosti:
-        1.  ***— žádná členské sekce —*** - tato sekce se nepřevede (vhodné pro již zrušené sekce).
+        1.  **— Žádná sekce —** - tato sekce se nepřevede (vhodné pro již zrušené sekce).
         2.  ***Vytvořit novou sekci podle SimpleShop pluginu*** - systém vezme název sekce ze SimpleShopu a vytvoří stejnou sekci ve FAPI Member, přiřadí stránky a převede členy.
         3.  ***Vybrat existující sekci ve FAPI Member*** - pokud již máte ve FAPI Member vytvořenou sekci, můžete ji zde vybrat a převést do ní data ze SimpleShopu.
 
@@ -60,10 +56,13 @@ Od [**FAPI Member verze 2.2.3**](https://wordpress.org/plugins/fapi-member/). m�
     1.  Klikněte na **Spustit migraci** a nechte okno otevřené.
     2.  Na obrazovce uvidíte aktuální kroky migrace, jako je vytváření členských sekcí, převod členů a přiřazování stránek.
     3.  **Zavřením okna s migrací se migrace přeruší! Okno tedy nezavírejte!**
+    4.  Zkontrolujte výsledky u členství. **Přeneseno** znamená vytvořené členství, **Shodné členství už existuje** již uložené členství se stejnými daty. **Vypršelé členství přeskočeno** se nepřenáší. Hlášení o chybějícím zdroji, neplatných datech nebo odlišných datech cílového členství nejprve vyřešte; existující členství s odlišnými daty zůstává zachované.
+    5.  Převod přiřazuje publikované chráněné stránky, příspěvky a podporované typy obsahu. **Úvodní stránku a obsah s časovými pravidly může označit k ruční kontrole místo automatického přiřazení.** Ochranu bloků, přesměrování a postupné uvolňování obsahu zkontrolujte a nastavte zvlášť.
+    6.  Pokud se převod zastaví nebo vypíše záznamy ke kontrole, nepovažujte jej za dokončený. Před opakováním zkontrolujte poslední krok a přiřazení cílových sekcí.
 
-7.  Po dokončení migrace otestujte přístupy do členských sekcí, abyste ověřili, že vše funguje správně.
-8.  **Deaktivujte plugin SimpleShop:**
-    1.  Doporučujeme plugin SimpleShop deaktivovat, ale pro jistotu jej ihned nemažte. Může se hodit v případě potřeby obnovy nebo při řešení problémů s migrací.
+7.  **Na kopii webu deaktivujte SimpleShop a otestujte ochranu obsahu.** Ověřte přihlášení běžného člena, přístup jen do správných sekcí a nepřístupnost chráněného obsahu pro anonymního návštěvníka i uživatele s vypršelým členstvím. Kontrolu neprovádějte pouze jako administrátor. Než budete pokračovat na živém webu, vyřešte všechny označené záznamy.
+8.  **Na živém webu SimpleShop deaktivujte až po úspěšně ověřeném převodu:**
+    1.  Zopakujte ověřený postup a kontrolu přístupů. Plugin SimpleShop pro jistotu ihned nemažte; ponechte si zálohu pro případ obnovy.
 
 
 **Využijte naplno funkce FAPI Member!**
