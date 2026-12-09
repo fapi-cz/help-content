@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-09T07:53:56Z
+updatedAt: 2026-12-09T08:52:30.399Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -101,9 +101,12 @@ Propojení používá **váš vlastní účet v eFaktúře s balíčkem alespoň
 ### Co je potřeba vyřídit mimo FAPI
 
 1. Na [portálu slovenské Finanční správy pro výběr poskytovatele doručovací služby](https://vpds.financnasprava.sk/vyber-certifikovaneho-poskytovatela?id=29) si vyberte **eFaktúru jako digitálního pošťáka**.
+   <img height="424" width="462" src="/assets/uploads/056efdef5384907597f8fdf8.webp" />
 2. Od eFaktúry obdržíte **aktivační e-mail**. Jeho prostřednictvím potvrďte propojení se svým vlastním účtem v eFaktúře.
-3. V eFaktúře aktivujte **balíček alespoň Pro**.
-4. Ve svém účtu v eFaktúře vytvořte **vlastní API klíč** s oprávněním **číst a odesílat faktury a číst nastavení**. Tento klíč pak vložíte do FAPI podle [postupu níže](#pripojeni).
+3. V eFaktúře aktivujte **balíček alespoň Pro**.&#x20;
+   ![](/assets/uploads/a140c418081782acc86774d8.webp)
+4. Ve svém účtu v eFaktúře v nabídce **Nastavení → Integrace → API klíče** vytvořte klíč s oprávněními **Faktury: Číst a odesílat** a **Nastavení: Číst a upravovat**. Klíč se zobrazí jen jednou, proto si ho hned zkopírujte. Tento klíč pak vložíte do FAPI podle [postupu níže](#pripojeni).
+   <img height="695" width="422" src="/assets/uploads/c2c2a954bebb094a76b15b03.webp" />
 5. FAPI bude přes **REST API eFaktúry** odesílat vaše podporované faktury do sítě **Peppol** a sledovat stav jejich přenosu.
 6. **Přijaté e-faktury uvidíte v eFaktúře**, pokud nemáte pro přijímání určeného jiného digitálního pošťáka. Odeslání se účtují vám jako klientovi eFaktúry, nikoli FAPI.
 
@@ -139,15 +142,13 @@ FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktu
 
 1. Otevřete <a href="https://web.fapi.cz/invoice/" target="_blank" rel="noopener">Faktury</a> a detail konkrétní vystavené běžné faktury v EUR se slovenským dodavatelem. Postup jejího vytvoření najdete v návodu <a href="https://napoveda.fapi.cz/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">Jak vystavit fakturu ručně ve FAPI</a>.
 2. Zkontrolujte údaje uložené **přímo na faktuře**: u obou stran název, IČO, DIČ, IČ DPH a úplnou adresu; u položek název, množství, cenu a sazbu DPH. Dodavatel na faktuře musí odpovídat firmě připojené k eFaktúře. Změna účtu nebo klienta sama neopraví údaje na již vystaveném dokladu.
-3. V řádku **Peppol** nejprve zkontrolujte stav odeslání. Doklad se může odeslat automaticky podle nastavení propojení. Pokud je k dispozici tlačítko **Odeslat přes Peppol** a chcete odeslání vyvolat ručně, klikněte na něj a potvrďte požadavek. **Jde o skutečné odeslání odběrateli**, které se řídí podmínkami vašeho účtu eFaktúry.
-
-   ![Tlačítko Odeslat přes Peppol v detailu faktury](/assets/releases/2026-12-07/peppol-odeslat-vyrez.png)
-
-   <a href="/assets/releases/2026-12-07/peppol-odeslat-vyrez.png" target="_blank" rel="noopener">Zobrazit tlačítko odeslání v plné velikosti</a>
+3. V řádku **Peppol** nejprve zkontrolujte stav odeslání. Doklad se může odeslat automaticky podle nastavení propojení. Pokud je k dispozici tlačítko **Odeslat přes Peppol** a chcete odeslání vyvolat ručně, klikněte na něj a potvrďte požadavek. **Jde o skutečné odeslání odběrateli**, které se řídí podmínkami vašeho účtu eFaktúry.<img height="82" width="602" src="/assets/uploads/f199a811ff3b7dd9a75afaea.webp" />
 4. FAPI vytvoří XML a nechá je před odesláním zkontrolovat včetně příjemce. Při chybě opravte konkrétní uvedené údaje nebo nepodporovaný parametr faktury. Údaje se při odesílání automaticky neopravují. Aktuální omezení najdete níže.
 5. V **Historii změn** faktury se po přijetí požadavku objeví záznam **Požadavek na odeslání přes Peppol byl přijat.**
-6. Při změně stavu přenosu najdete v **Historii změn** záznam **Stav přenosu přes Peppol byl změněn.**
-7. Po zpracování požadavku znovu otevřete detail faktury nebo obnovte jeho stránku a zkontrolujte stav v řádku **Peppol**. Samotné potvrzení požadavku ještě nedokládá odeslání do sítě.
+6. Při změně stavu přenosu najdete v **Historii změn** záznam **Stav přenosu přes Peppol byl změněn**
+   <img height="270" width="583" src="/assets/uploads/a3f7a7d3cea976c1f860f051.webp" />
+7. Po zpracování požadavku znovu otevřete detail faktury nebo obnovte jeho stránku a zkontrolujte stav v řádku **Peppol**.
+   <img height="83" width="487" src="/assets/uploads/240a4227d4ff9ca3dc3b446e.webp" />
 
 Pokud místo odesílání vidíte **Pro odeslání faktury nejprve připojte Efakturu**, zvolte <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">**Nastavit propojení**</a> a dokončete připojení.
 
@@ -160,16 +161,13 @@ Znovu otevřete detail faktury nebo obnovte jeho stránku. U dosud nedokončené
 - **Odeslání odloženo, Efaktura ho automaticky zopakuje** — požadavek zůstává u eFaktúry k dalšímu pokusu.
 - **Odesláno do sítě Peppol** — služba hlásí dokončené odeslání. Stav sám nepotvrzuje přijetí ani zaúčtování odběratelem.
 - **Doručeno přes Peppol** — Efaktura potvrdila doručení přes Peppol. Pokud poskytne také čas doručení, zobrazí se pod stavem. Nejde o potvrzení zaúčtování ani zaplacení faktury.
-- **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.
-
-![Stav Odesláno do sítě Peppol v detailu faktury](/assets/releases/2026-12-07/peppol-stav-vyrez.png)
-
-<a href="/assets/releases/2026-12-07/peppol-stav-vyrez.png" target="_blank" rel="noopener">Zobrazit stav odeslání v plné velikosti</a>
+- **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.<img height="334" width="721" src="/assets/uploads/a3f7a7d3cea976c1f860f051.webp" />
 
 Při potvrzeném doručení přibude v **Historii změn** záznam **Efaktura potvrdila doručení přes Peppol.**
 
 :::caution
 **Úprava už odeslané faktury ve FAPI nezmění doklad v Peppolu.** Při aktivním propojení na to FAPI upozorní při úpravě faktury ve stavu **Odesláno do sítě Peppol** nebo **Doručeno přes Peppol**.
+![](/assets/uploads/a35355404ecb3b4385bcc178.webp)
 :::
 
 :::tip
