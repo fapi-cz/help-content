@@ -15,7 +15,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/43-produkty
 order: 37
-updatedAt: 2026-11-26T12:18:57.970230+00:00
+updatedAt: 2026-12-09T14:14:49.616Z
 legacyAnchors:
   - id: Nastaven-produktu-20Qz-
     tag: h2
@@ -84,13 +84,26 @@ Zobrazená pole a jejich popisky se mohou lišit v závislosti na nastavení 
 
 **Popis v prodejním formuláři je** - veřejný popis se zobrazuje i v náhledu prodejního formuláře
 
+**Odkaz na ukázku produktu** – umožní zákazníkovi prohlédnout nebo přehrát krátkou ukázku ještě před nákupem. Ukázka se zobrazuje u hlavní položky v prodejním formuláři.
+
+1. V nabídce **PRODEJ –** <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a> otevřete produkt tlačítkem **Upravit**.
+2. Do pole **Odkaz na ukázku produktu** vložte přímý veřejně dostupný HTTPS odkaz na soubor **MP3, MP4 nebo PDF**. Použijte odkaz na samotný soubor, ne na stránku s videem či přihlašovací stránku.
+
+   ![Pole Odkaz na ukázku produktu v nastavení produktu](/assets/releases/2026-12-03/produkt-ukazka.png)
+
+   <a href="/assets/releases/2026-12-03/produkt-ukazka.png" target="_blank" rel="noopener">Zobrazit pole pro ukázku v plném rozlišení</a>
+3. Klikněte na hlavní tlačítko **Uložit**. Znovu otevřete produkt a zkontrolujte uložený odkaz.
+4. Otevřete prodejní formulář, do kterého je produkt vložený, a ukázku vyzkoušejte. Zvuk a video mají vlastní ovládání přehrávání; u PDF zákazník klikne na **Otevřít PDF** a dokument se otevře v nové kartě.
+
+Chcete-li ukázku odebrat, pole vyprázdněte a produkt uložte. Ukázka před nákupem je jiná možnost než [soubory zakoupeného produktu](#soubory-ke-stazeni-u-produktu), které zákazník získá až po zaplacení.
+
 **Obrázek** - volitelná možnost pro náhledový obrázek v prodejním formuláři. Zobrazení funguje pouze pro hlavní položky a <a href="/article/77-miniupsell-order-bump" target="_blank" rel="noopener">miniupselly</a>. Podporované formáty JPG, JPEG, PNG, AVIF a WEBP.
 
 **Měna** - výběr měny, pro kterou se nastavují dané ceny
 
 **Cena** - cena za kterou si klient produkt pořizuje při jednorázovém prodeji a při splátkách (pokud není extra uvedena jiná, splátková cena)
 
-**Akční cena** - speciální akční cena, která se zobrazuje jako aktuální cena ve srovnání s původní Cenou.
+**Akční cena** - speciální akční cena, která se zobrazuje jako aktuální cena ve srovnání s původní Cenou. Původní cena zůstává přeškrtnutá. Při použití období je akční cena platná vždy od půlnoci do půlnoci.
 
 **Splátkové ceny** - pokud prodáváte produkt na splátky, můžete zadat jinou cenu, než je běžná cena. Například cenu zvednout o nějakou poměrnou část. Pokud cena není zadaná, ale i tak prodáváte na splátky, použije se výchozí **Cena** Pro každou splátkovou cenu je nutno nastavit minimální počet splátek, pro který tato cena platí.
 
@@ -114,7 +127,9 @@ _Funkce nefunguje při ruční fakturaci nebo při vytváření objednávek skrz
 _Funkce nefunguje při ruční fakturaci nebo při vytváření objednávek skrze API._
 :::
 
-**Omezit dostupné množství** - zatržítko pro volitelné omezení maximálního počtu položek, které lze pořídit.
+**Omezit dostupné množství** - zatržítko pro volitelné omezení maximálního počtu položek, které lze pořídit. Pokud necháte aktivní checkbox "Zobrazit dostupné množství v prodejním formuláři" bude se zobrazovat, kolik ks je ještě k dispozici, včetně slova vyprodáno
+
+![](/assets/uploads/b2d75ba02ca5130653bd4c8b.webp)
 
 **Typ produktu** - je jedna z nejdůležitějších části nastavení. Podle typu produktu se totiž ve FAPI řídí různé účetní náležitosti. FAPI disponuje několika typy produktů:
 
@@ -137,6 +152,8 @@ _Funkce nefunguje při ruční fakturaci nebo při vytváření objednávek skrz
 **Hmotnost** - pole pro zadání hmotnosti produktu se zobrazí pouze u typů, kdy jde o fyzické zboží (tištěná publikace nebo zboží). Zadaná hmotnost produktu slouží pro výpočet hmotnosti zásilky v exportu dat do Zásilkovny. Odpadá tím nutnost hmotnost dopočítávat ručně a vyplňovat v administraci Zásilkovny.
 
 ![Produkty](/assets/articles/07f8316044b68ce4.png)
+
+<a id="soubory-ke-stazeni-u-produktu" />
 
 **Soubory ke stažení u produktu**
 
@@ -212,7 +229,7 @@ V nastavení produktu se pro nastavení akční ceny vyplňují tyto položky:
 - akční cena - tedy částka, která má být ve formuláři viditelná jako nová, akční cena s barevným zvýrazněním
 - platnost akční ceny - volitelná část, lze nastavit:
   - neomezenou platnost
-  - omezenou platnost od - do
+  - omezenou platnost od - do (od půlnoci do půlnoci)
 
 ![nastavení akční ceny bez omezení data platnosti OD - DO](/assets/articles/cf96ab64e800e402.png)
 
