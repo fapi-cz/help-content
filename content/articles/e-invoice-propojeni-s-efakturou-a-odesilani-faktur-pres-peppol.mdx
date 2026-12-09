@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-07T12:13:58Z
+updatedAt: 2026-12-09T07:25:55Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -122,14 +122,14 @@ FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktu
    ![Řádek Peppol s tlačítkem Připojit v přehledu propojení aplikací](/assets/uploads/14176893b9f47ffe099f6565.webp)
 
    <a href="/assets/uploads/14176893b9f47ffe099f6565.webp" target="_blank" rel="noopener">Zobrazit řádek propojení v plné velikosti</a>
-3. Na stránce **Propojení se službou eFaktúra** vložte svůj klíč do pole **API klíč eFaktúry**.
+3. Na stránce **Propojení se službou Efaktura** vložte svůj klíč do pole **API klíč Efaktury**.
 4. V poli **Odesílání dokladů** vyberte **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. Samostatný režim pouze pro ruční odesílání zde není k dispozici.
 5. Klikněte na **Uložit propojení**. FAPI při uložení ověří přístup k odpovídající firmě podle IČO a DIČ.
 
-   ![Aktuální propojení s eFaktúrou: prázdné pole API klíč eFaktúry, dvě volby odesílání a tlačítko Uložit propojení](/assets/releases/2026-12-07/peppol-api-klic.png)
+   ![Propojení se službou Efaktura: pole API klíč Efaktury, dvě volby odesílání a tlačítko Uložit propojení](/assets/releases/2026-12-08/peppol-api-klic.png)
 
-   <a href="/assets/releases/2026-12-07/peppol-api-klic.png" target="_blank" rel="noopener">Zobrazit nastavení propojení v plné velikosti</a>
-6. Po úspěšném uložení zkontrolujte potvrzení **Propojení s eFaktúrou bylo uloženo.** a stav v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Při opětovné úpravě již připojené služby nemusíte uložený klíč zadávat znovu; nový vložte pouze při výměně.
+   <a href="/assets/releases/2026-12-08/peppol-api-klic.png" target="_blank" rel="noopener">Zobrazit nastavení propojení v plné velikosti</a>
+6. Po úspěšném uložení zkontrolujte potvrzení **Propojení s Efakturou bylo uloženo.** a stav v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Při opětovné úpravě již připojené služby nemusíte uložený klíč zadávat znovu; nový vložte pouze při výměně.
 
 :::caution
 **API klíč je přístupový údaj.** Neposílejte ho podpoře ani ho nezveřejňujte na snímcích obrazovky. Použijte klíč z vlastního účtu eFaktúry, nikoli API klíč FAPI.
@@ -149,7 +149,7 @@ FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktu
 6. Při změně stavu přenosu najdete v **Historii změn** záznam **Stav přenosu přes Peppol byl změněn.**
 7. Po zpracování požadavku znovu otevřete detail faktury nebo obnovte jeho stránku a zkontrolujte stav v řádku **Peppol**. Samotné potvrzení požadavku ještě nedokládá odeslání do sítě.
 
-Pokud místo odesílání vidíte **Pro odeslání faktury nejprve připojte eFaktúru**, zvolte <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">**Nastavit propojení**</a> a dokončete připojení.
+Pokud místo odesílání vidíte **Pro odeslání faktury nejprve připojte Efakturu**, zvolte <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">**Nastavit propojení**</a> a dokončete připojení.
 
 ## 3. Zkontrolujte stav odeslání
 
@@ -157,13 +157,20 @@ Znovu otevřete detail faktury nebo obnovte jeho stránku. U dosud nedokončené
 
 - **Doklad vytvořen, zatím neodesláno** — uložený přenos ještě není odeslaný; tento stav se může zobrazit i u dříve vytvořených dokladů.
 - **Zařazeno k odeslání** nebo **Probíhá odesílání** — odeslání ještě není dokončené.
-- **Odeslání odloženo, eFaktúra ho automaticky zopakuje** — požadavek zůstává u eFaktúry k dalšímu pokusu.
+- **Odeslání odloženo, Efaktura ho automaticky zopakuje** — požadavek zůstává u eFaktúry k dalšímu pokusu.
 - **Odesláno do sítě Peppol** — služba hlásí dokončené odeslání. Stav sám nepotvrzuje přijetí ani zaúčtování odběratelem.
+- **Doručeno přes Peppol** — Efaktura potvrdila doručení přes Peppol. Pokud poskytne také čas doručení, zobrazí se pod stavem. Nejde o potvrzení zaúčtování ani zaplacení faktury.
 - **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.
 
 ![Stav Odesláno do sítě Peppol v detailu faktury](/assets/releases/2026-12-07/peppol-stav-vyrez.png)
 
 <a href="/assets/releases/2026-12-07/peppol-stav-vyrez.png" target="_blank" rel="noopener">Zobrazit stav odeslání v plné velikosti</a>
+
+Při potvrzeném doručení přibude v **Historii změn** záznam **Efaktura potvrdila doručení přes Peppol.**
+
+:::caution
+**Úprava už odeslané faktury ve FAPI nezmění doklad v Peppolu.** Při aktivním propojení na to FAPI upozorní při úpravě faktury ve stavu **Odesláno do sítě Peppol** nebo **Doručeno přes Peppol**.
+:::
 
 :::tip
 ## Jaké náklady se službou efaktury souvisí?
@@ -192,11 +199,11 @@ I při splnění těchto podmínek může kontrola XML nebo příjemce požadave
 
 ## Když se připojení nebo odeslání nedaří
 
-- **Propojení se neuložilo:** otevřete <a href="https://web.fapi.cz/settings/update-e-invoice-connection?projectId=all" target="_blank" rel="noopener">úpravu propojení</a> a zkontrolujte, že používáte vlastní **API klíč eFaktúry** a balíček alespoň **Pro**. Klíč musí umožňovat číst a odesílat faktury a číst nastavení.
+- **Propojení se neuložilo:** otevřete <a href="https://web.fapi.cz/settings/update-e-invoice-connection?projectId=all" target="_blank" rel="noopener">úpravu propojení</a> a zkontrolujte, že používáte vlastní **API klíč Efaktury** a balíček alespoň **Pro**. Klíč musí umožňovat číst a odesílat faktury a číst nastavení.
 - **Pod klíčem se nenašla odpovídající firma:** porovnejte IČO a DIČ ve FAPI s firmou v eFaktúře a ověřte přístup klíče k této firmě. Opravu údajů proveďte v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>.
 - **Chybí údaj nebo kontrola XML našla chybu:** opravte uvedené pole přímo na faktuře. Například hlášení **V adrese odběratele chybí ulice.** znamená, že je potřeba doplnit ulici odběratele; samotné město a PSČ nestačí.
 - **Příjemce nebyl nalezen nebo kontrola není dostupná:** ověřte DIČ odběratele a jeho dostupnost v síti Peppol. Při nedostupnosti kontroly nepovažujte odeslání za dokončené.
-- **Nepodařilo se komunikovat s eFaktúrou:** zkontrolujte nejprve aktuální stav faktury. Požadavek mohl být u poskytovatele zpracovaný i při přerušené komunikaci.
+- **Nepodařilo se komunikovat s Efakturou:** zkontrolujte nejprve aktuální stav faktury. Požadavek mohl být u poskytovatele zpracovaný i při přerušené komunikaci.
 
 Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> a uveďte číslo faktury a přesné znění chyby. API klíč ani přístupové údaje neposílejte.
 
