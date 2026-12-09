@@ -15,7 +15,7 @@ keywords:
   - Fakturace
 sourceUrl: https://napoveda.fapi.cz/article/115-zruseni-automatickych-opakovanych-plateb
 order: 103
-updatedAt: 2026-07-13T10:51:27Z
+updatedAt: 2026-12-08T08:31:17Z
 legacyAnchors:
   - id: Zruen-za-zkaznka-v-Administraci-FAPI-M7_JZ
     tag: h2
@@ -26,19 +26,19 @@ legacyAnchors:
     tag: h2
     text: Zastavení pravidelné fakturace si může provést i konečný zákazník sám
     occurrence: 0
-    headingIndex: 1
+    headingIndex: 2
   - id: -Co-se-stane-s-automatickm-strhvnm-plateb-pi-zruen-pravideln-HxtVA
     tag: h3
     text: 🔁 Co se stane s automatickým strháváním plateb při zrušení pravidelné fakturace?
     occurrence: 0
-    headingIndex: 2
+    headingIndex: 3
 ---
 1.  ## **Zrušení za zákazníka (v Administraci FAPI)**
 
 
 Zastavení pravidelně opakované fakturace je možné přes administraci FAPI.
 
-V nabídce Klienti vyhledejte zákazníka, otevřete jeho detail nastavení a v sekci Šablony pravidelných faktur klikněte na nabídku Upravit a Zastavit (dle dalšího postupu), nebo přímo z rozšířené nabídky vyberte Zastavit.
+V nabídce <a href="https://web.fapi.cz/client/?projectId=all" target="_blank" rel="noopener">Klienti</a> vyhledejte zákazníka, otevřete jeho detail nastavení a v sekci Šablony pravidelných faktur klikněte na nabídku Upravit a Zastavit (dle dalšího postupu), nebo přímo z rozšířené nabídky vyberte Zastavit.
 
 ![Zastavení pravidelné fakturace](/assets/articles/bd2ee4904939b748.png)
 
@@ -51,10 +51,21 @@ V nabídce STAV přepněte na možnost "zastavená" a úpravu uložte.
 ![Zastavení pravidelné fakturace](/assets/articles/9157f47779d16908.png)
 
 :::caution
-**TIP:** Šablony pravidelných faktur můžete také **zastavovat automaticky** při stornování posledního zálohového dokladu, který z této šablony vzniknul. Stačí jen tuto možnost **zapnout v Nastavení \> Nastavení fakturace \> Storno faktur**
+**TIP:** Šablony pravidelných faktur můžete také **zastavovat automaticky** při stornování posledního zálohového dokladu, který z této šablony vzniknul. Stačí jen tuto možnost **zapnout v Nastavení –** <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">Nastavení fakturace</a> **– Storno faktur**
 :::
 
 ![Zastavení pravidelné fakturace](/assets/articles/c57be3923ad2af06.png)
+
+### Hromadné zastavení šablon
+
+1. Otevřete **Faktury –** <a href="https://web.fapi.cz/invoice/periodic?projectId=all" target="_blank" rel="noopener">Šablony pravidelných faktur</a>.
+2. Zaškrtněte konkrétní šablony, které chcete zastavit. Před potvrzením zkontrolujte výběr; nespoléhejte na to, že označení zahrnuje i další stránky přehledu.
+3. V nabídce **Akce** vyberte **Zastavit** a klikněte na **Provést**.
+4. Zkontrolujte, že mají vybrané šablony stav **Zastavená**.
+
+![Volba Zastavit a tlačítko Provést pro vybrané šablony](/assets/docs-gap/2026-12-08/hromadne-zastaveni.png)
+
+Zastavení zabrání dalšímu automatickému vystavování faktur z těchto šablon. Již vystavené doklady zkontrolujte samostatně, jak je vysvětleno níže. Při zastavení se mohou spustit nastavené akce pro tuto událost.
 
 2.  ## **Zastavení pravidelné fakturace si může provést i konečný zákazník sám**
 
@@ -72,23 +83,23 @@ Následně, jakmile zákazník tento váš odkaz rozklikne uvidí možnosti plat
 ![Zastavení pravidelné fakturace](/assets/articles/b052aac2d17677e1.png)
 
 :::caution
-**TIP:** Pokud chcete být informování o tom, že si váš klient zastavil předplatné. Můžete si nastavit notifikaci přímo v prodejním formuláři v kroku 4. [Akce](/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla).
+**TIP:** Pokud chcete být informování o tom, že si váš klient zastavil předplatné. Můžete si nastavit notifikaci přímo v prodejním formuláři v kroku 4. <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">Akce</a>.
 :::
 
 :::danger
 ### 🔁 Co se stane s automatickým strháváním plateb při zrušení pravidelné fakturace?
 
-Ve chvíli, kdy je **pravidelná fakturace zastavena**, je **automaticky ukončeno i strhávání plateb z karty**.
+Zastavením pravidelné fakturace zabráníte vystavování dalších pravidelných faktur. **Nezaplacená faktura, která již byla vystavena a má naplánované automatické stržení, ale může být nadále uhrazena z karty.**
 
-🔒 Stržení částky je totiž ve FAPI vždy vázáno na **vystavení nové faktury** – pokud žádná nevznikne, není co strhávat.
+Zkontrolujte proto také již vystavené doklady. Zastavení šablony samo neznamená jejich storno.
 
-💳 Důležité ale je, že **napojení platební karty zákazníka zůstává na pozadí zachováno**. Pokud se tedy klient v budoucnu – např. za 3 měsíce – rozhodne do předplatného vrátit a vy **obnovíte jeho šablonu pravidelné fakturace**, **automatické strhávání se opět spustí bez nutnosti zadávat kartu znovu**.
+**Samotné zastavení šablony nemaže napojení platební karty.** Nezaměňujte proto zastavení pravidelné fakturace se zrušením napojené karty.
 :::
 
 :::danger
 🛑 **Ukončení předplatného a poslední vystavená faktura**
 
-Pokud zákazník ukončí předplatné, znamená to, že **se již nevystaví žádné další faktury**. Ukončením se však **automaticky nestornuje poslední již vystavená zálohová faktura** – ta zůstává aktivní.
+Pokud zákazník ukončí předplatné, znamená to, že **se již nevystaví žádné další faktury**. Případné storno poslední vystavené zálohové faktury závisí na samostatném nastavení popsaném níže.
 
 
 
@@ -96,7 +107,7 @@ Pokud má zákazník stále napojenou platební kartu, **FAPI se pokusí částk
 
 
 
-Toto můžete ve FAPI ošetřit novou funkcí přímo v Nastavení \> Nastavení fakturace, sekce Výchozí nastavení "Stornovat poslední fakturu při zastavení pravidelné fakturace"
+V nabídce **Nastavení –** <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">Nastavení fakturace</a> lze zapnout **Stornovat poslední fakturu při zastavení pravidelné fakturace**. Tato volba stornuje poslední způsobilou nezaplacenou zálohovou fakturu, nikoli všechny dřívější doklady. Při stornu se mohou spustit nastavené akce a oznámení.
 
 
 
