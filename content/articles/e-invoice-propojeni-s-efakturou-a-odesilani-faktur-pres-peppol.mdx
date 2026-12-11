@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-10T09:14:19.346Z
+updatedAt: 2026-12-11T07:11:46Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -107,7 +107,7 @@ IČ a DIČ musí odpovídat firmě, ke které má váš klíč v eFaktúře př�
 
 ![Úprava klienta s vyplněným DIČ a IČ DPH, zaškrtnutým Plátce DPH, úplnou adresou a označeným tlačítkem Uložit](https://napoveda.fapi.cz/assets/e-invoice/e-invoice-odberatel.png)
 
-- U dodavatele pro níže popsané odeslání běžné faktury v EUR také vyplněné **IČ DPH** a správně nastavený režim **Plátce DPH** v **Nastavení →** <a href="https://web.fapi.cz/settings/" target="_blank" rel="noopener">Nastavení fakturace</a> **→ Nastavení DPH**.
+- Pokud fakturujete jako plátce DPH, připravte si také vyplněné **IČ DPH** a správně nastavený režim **Plátce DPH** v **Nastavení →** <a href="https://web.fapi.cz/settings/" target="_blank" rel="noopener">Nastavení fakturace</a> **→ Nastavení DPH**.
 
 ![](/assets/uploads/5090adf1ea5bcb818dada072.webp)
 
@@ -172,7 +172,7 @@ Vždy můžete doklad v průběhu těchto 4 dnů odeslat do Peppol ručně pří
 ## 2. Odešlete fakturu
 
 1. Otevřete <a href="https://web.fapi.cz/invoice/" target="_blank" rel="noopener">Faktury</a> a detail konkrétní vystavené běžné faktury v EUR se slovenským dodavatelem. Postup jejího vytvoření najdete v návodu <a href="https://napoveda.fapi.cz/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">Jak vystavit fakturu ručně ve FAPI</a>.
-2. Zkontrolujte údaje uložené **přímo na faktuře**: u obou stran název a úplnou adresu, u dodavatele IČ, DIČ a IČ DPH, u odběratele identifikační údaje podle [kontroly před odesláním](#pred-prvnim-odeslanim-pro-tento-postup-zkontrolujte-zejmena); u položek název, množství, cenu a sazbu DPH. Dodavatel na faktuře musí odpovídat firmě připojené k eFaktúře. Změna účtu nebo klienta sama neopraví údaje na již vystaveném dokladu.
+2. Zkontrolujte údaje uložené **přímo na faktuře**: u obou stran název a úplnou adresu, u dodavatele IČ a DIČ, u dokladu v režimu DPH také IČ DPH; u odběratele identifikační údaje podle [kontroly před odesláním](#pred-prvnim-odeslanim-pro-tento-postup-zkontrolujte-zejmena); u položek název, množství, cenu a sazbu DPH. Dodavatel na faktuře musí odpovídat firmě připojené k eFaktúře. Změna účtu nebo klienta sama neopraví údaje na již vystaveném dokladu.
 3. V řádku **Peppol** nejprve zkontrolujte stav odeslání. Doklad se může odeslat automaticky podle nastavení propojení. Pokud je k dispozici tlačítko **Odeslat přes Peppol** a chcete odeslání vyvolat ručně, klikněte na něj a potvrďte požadavek. **Jde o skutečné odeslání odběrateli**, které se řídí podmínkami vašeho účtu eFaktúry.<img height="82" width="602" src="/assets/uploads/f199a811ff3b7dd9a75afaea.webp" />
 4. FAPI vytvoří XML a nechá je před odesláním zkontrolovat včetně příjemce. Při chybě opravte konkrétní uvedené údaje nebo nepodporovaný parametr faktury. Údaje se při odesílání automaticky neopravují. Aktuální omezení najdete níže.
 5. V **Historii změn** faktury se po přijetí požadavku objeví záznam **Požadavek na odeslání přes Peppol byl přijat.**
@@ -191,7 +191,7 @@ Znovu otevřete detail faktury nebo obnovte jeho stránku. U dosud nedokončené
 - **Odeslání odloženo, Efaktura ho automaticky zopakuje** — požadavek zůstává u eFaktúry k dalšímu pokusu.
 - **Odesláno do sítě Peppol** — služba hlásí dokončené odeslání. Stav sám nepotvrzuje přijetí ani zaúčtování odběratelem.
 - **Doručeno přes Peppol** — Efaktura potvrdila doručení přes Peppol. Pokud poskytne také čas doručení, zobrazí se pod stavem. Nejde o potvrzení zaúčtování ani zaplacení faktury.
-- **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.<img height="334" width="721" src="/assets/uploads/a3f7a7d3cea976c1f860f051.webp" />
+- **Odeslání selhalo** — zkontrolujte zobrazenou chybu a podle ní další postup.
 
 Při potvrzeném doručení přibude v <a href="https://napoveda.fapi.cz/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">**Historii změn**</a> záznam **Efaktura potvrdila doručení přes Peppol.**
 
@@ -217,22 +217,24 @@ Pro propojení potřebujete v eFaktúře **balíček alespoň Pro**. **Odeslán�
 ## Před prvním odesláním pro tento postup zkontrolujte zejména:
 
 - **Doklad:** vystavená, očíslovaná a nestornovaná běžná faktura v EUR. Samostatnou zálohovou fakturu takto neodešlete.
-- **Dodavatel:** plátce DPH, úplná slovenská adresa, IČ, DIČ a IČ DPH. Jeho identifikační údaje musí odpovídat připojené organizaci.
+- **Dodavatel:** úplná slovenská adresa, IČ a DIČ; u dokladu v režimu DPH také IČ DPH. Jeho identifikační údaje musí odpovídat připojené organizaci.
 - **Odběratel:** název a úplná adresa. Lokální kontrola ve FAPI nevyžaduje plátcovství DPH ani vyplněné IČ DPH odběratele. **DIČ a IČ DPH jsou samostatná pole.** Pro Peppol adresu FAPI použije DIČ, a pokud chybí, číslice za předponou SK z IČ DPH; výsledný identifikátor musí mít deset číslic. IČ není povinné, ale pokud je vyplněné, musí mít osm číslic. Vyplněné DIČ může mít deset číslic nebo dvě velká písmena a osm až deset číslic; vyplněné IČ DPH musí mít formát SK a deset číslic. Při prázdném IČ DPH FAPI do XML nevkládá daňovou identifikaci odběratele pro DPH.
 
 Splnění lokální kontroly samo nepotvrzuje přijetí ani doručení. Před odesláním musí uspět také kontrola celého XML a dostupnosti přesného příjemce u eFaktúry.
 
+**Faktury neplátce DPH:** FAPI podporuje také faktury slovenského neplátce DPH. Položky na faktuře musí být bez DPH; IČ DPH dodavatele není potřeba. FAPI pro takovou fakturu vytváří XML v režimu mimo předmět DPH. Nulová sazba položky sama o sobě neurčuje režim celé faktury. Před odesláním proto zkontrolujte také její nastavení DPH.
+
 ## Současná omezení
 
 - **Měna:** zatím umí FAPI odesílat pouze faktury v EUR. Plánujeme postupně doimplentovat všechny měny.
-- **Položky a součty:** alespoň jedna položka s názvem a kladným množstvím. Podporované sazby DPH jsou 0, 5, 19 a 23 %. Celková částka musí být kladná a součty položek i DPH musí odpovídat faktuře. Kontrolou musí projít celé výsledné XML, nejen jednotlivá pole.
+- **Položky a součty:** faktura musí obsahovat alespoň jednu položku s názvem a kladným množstvím. U dokladů v režimu DPH jsou podporované sazby 0, 5, 19 a 23 %. U dokladu neplátce DPH musí být všechny položky bez DPH. Celková částka musí být kladná a součty položek i DPH musí odpovídat faktuře. Kontrolou musí projít celé výsledné XML, nejen jednotlivá pole.
 - **Daňové režimy:** odesílání v režimu přenesené daňové povinnosti, osvobození od DPH a položek v OSS zatím není podporované.
 - **Platba:** podporovaný je bankovní převod, hotovost, platba kartou včetně Apple Pay, Google Pay a Click to Pay a vybrané online platby přes PayPal a GoPay. Pro bankovní převod musí být přímo na faktuře vyplněný platný IBAN dodavatele; vyplněný BIC musí být také platný. Jiné způsoby platby mohou být odmítnuté.
 - **Data:** datum splatnosti nesmí předcházet datu vystavení.
 - **Archivace dokladů:** aktuálně není archivace součástí. Do budoucna plánujeme přidat možnost stažení či exportu souboru XML.
 - **Odesílání dokladů:** v propojení vyberete **Automaticky ihned po vystavení**, nebo **Automaticky za 4 dny od vystavení**. Vždy je možné doklad odeslat i ručně.
 - **Opakované odeslání:** není možné. Jakmile byl doklad již jednou do Peppol odeslán, nelze jej po úpravě odeslat znovu. Pak k dokladu vystavte opravný daňový doklad a nový doklad s upravenými údaji.
-- **Navázaná záloha:** musí být uhrazená, nestornovaná, ve stejné měně a bez splátkové vazby. Její kladná částka nesmí převýšit částku konečné faktury.
+- **Navázaná záloha:** musí být uhrazená, nestornovaná, ve stejné měně a bez splátkové vazby. Její kladná částka nesmí převýšit částku konečné faktury. Při odpočtu dokladu o přijetí platby musí jeho režim DPH odpovídat konečné faktuře.
 - **Jiní epoštári:** FAPI zatím nelze použít s jinými poštári jako eDoklado, Seyfor, QASIDA/PEPPOL, DOKLADO či jinou službou. Postupně, je můžeme dle preferencí přidávat. Zatím chceme mít hotovou kompletně jednu službu.
 
 I při splnění těchto podmínek může kontrola XML nebo příjemce požadavek odmítnout. Řiďte se konkrétní zobrazenou chybou.
