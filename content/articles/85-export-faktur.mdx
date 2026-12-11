@@ -13,7 +13,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/85-export-faktur
 order: 48
-updatedAt: 2026-11-27T08:15:17Z
+updatedAt: 2026-12-11T07:11:46Z
 legacyAnchors:
   - id: Jak-exportovat-faktury-sw1Hm
     tag: h2
@@ -69,6 +69,7 @@ Doklady lze filtrovat podle:
 - produktu (prodejní položky),
 - typu dokladu,
 - stavu dokladu,
+- stavu přenosu přes Peppol, pokud máte dostupné propojení popsané níže,
 - data,
 - variabilního symbolu nebo čísla dokladu,
 - klienta,
@@ -81,6 +82,23 @@ Doklady lze filtrovat podle:
 :::tip
 Do exportu můžete volitelně zahrnout také testovací faktury (volba **Exportovat i testovací faktury**), které jsou z exportu standardně vyloučeny.
 :::
+
+**Výběr podle stavu Peppol**
+
+Máte-li ve fakturačních údajích účtu nastavenou **Slovenskou republiku** a připojenou <a href="/article/e-invoice-propojeni-s-efakturou-a-odesilani-faktur-pres-peppol" target="_blank" rel="noopener">eFaktúru pro odesílání přes Peppol</a>, můžete filtrovat také podle pole **Stav Peppol**.
+
+1. V **Faktury →** <a href="https://web.fapi.cz/invoice/?projectId=all" target="_blank" rel="noopener">Přehled faktur</a> vyberte v poli **Stav Peppol** jeden nebo více stavů:
+   - **Čeká na odeslání** zahrnuje naplánované, připravované a právě odesílané přenosy i odložené odeslání.
+   - **Odesláno** zahrnuje odeslání do sítě Peppol i potvrzené doručení.
+   - **Odeslání selhalo** vybere doklady s chybou přenosu.
+2. Zkontrolujte ostatní filtry a klikněte na **Exportovat doklady**. Otevře se <a href="https://web.fapi.cz/invoice/export?projectId=all" target="_blank" rel="noopener">Export faktur</a> s předvyplněnými podmínkami včetně stavu Peppol.
+3. V exportu můžete výběr **Stav Peppol** upravit, zvolit formát a dokončit export podle postupu níže. Stejnou volbu můžete nastavit i při přímém otevření exportu.
+
+Rozhoduje **poslední uložený přenos dané faktury**, nikoli kterýkoli starší pokus. Pokud vyberete více stavů, stačí, aby doklad odpovídal jednomu z nich. Ostatní zvolené podmínky musí splnit současně.
+
+Pokud žádný stav nevyberete, stav Peppol výběr dokladů neomezuje. Doklady bez zaznamenaného přenosu žádnému vybranému stavu neodpovídají.
+
+Stav **Odesláno** zde neznamená zaplacení faktury. Podrobnější stav a případnou chybu zkontrolujte v detailu konkrétního dokladu.
 
 ### Volba výstupního formátu exportu
 
