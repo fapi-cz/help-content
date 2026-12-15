@@ -13,7 +13,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/84-ovladani-fapi-pres-api-rozhrani
 order: 49
-updatedAt: 2026-07-13T10:11:54Z
+updatedAt: 2026-12-15T08:20:21Z
 ---
 Kromě standardního způsobu (přes webové rozhraní) lze s FAPI pracovat také pomocí tzv. _API (Application Programming Interface)_ rozhraní.
 
@@ -31,18 +31,26 @@ Když jsme začali FAPI vyvíjet, jedním z našich hlavních záměrů byla sn
 -   vytvoření, úprava a mazání položek faktury
 -   zprostředkování funkcí prodejního formuláře atd.
 
-Nejčastější případy použití API přehledně shrnuje [tento návod](https://gist.github.com/fabik/eb3e4d4fe118a78124b7), který využívá knihovnu [FAPIClient](https://github.com/fapi-cz/php-client) pro PHP (starší verze ke stažení [zde](https://www.fapi.cz/download/FAPIClient.zip)).
+Nejčastější případy použití API přehledně shrnuje [tento návod](https://gist.github.com/fabik/eb3e4d4fe118a78124b7), který využívá knihovnu [FAPIClient](https://github.com/fapi-cz/php-client) pro PHP (starší verze ke stažení <a href="https://www.fapi.cz/download/FAPIClient.zip" target="_blank" rel="noopener">zde</a>).
 
 Další příklady volání API bez použití knihovny FAPIClient najdete [zde](https://gist.github.com/fabik/2d5cd9711efb8c2a07df).
 
 ## Dokumentace API
 
-FAPI využívá tzv. _REST API_. Jeho dokumentaci naleznete na adrese [https://web.fapi.cz/api-doc/](https://web.fapi.cz/api-doc/).
+Přehled metod a příklady požadavků najdete v <a href="https://web.fapi.cz/api-doc/" target="_blank" rel="noopener">dokumentaci REST API</a>.
 
 :::caution
-Některé API metody nemusí být ve výše uvedené dokumentaci popsané. Pokud nenajdete to, co potřebujete, obraťte se na naši podporu, kde vám rádi pomůžeme vyřešit konkrétní požadavek.
+Některé API metody nemusí být ve výše uvedené dokumentaci popsané. Pokud nenajdete to, co potřebujete, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">obraťte se na naši podporu</a>, kde vám rádi pomůžeme vyřešit konkrétní požadavek.
 :::
 
 ## API klíče
 
-Co je a jak získat api klíč najdete v nápovědě [Jak získat API klíč](/article/128-jak-ziskat-api-klic).
+Nový <a href="/article/128-jak-ziskat-api-klic" target="_blank" rel="noopener">API klíč</a> můžete vytvořit ve zkušební době i v tarifech Start, Grow, Comfort a Premium. Potřebujete k tomu <a href="/article/23-uzivatelske-pristupy-a-opravneni" target="_blank" rel="noopener">oprávnění manažera</a>. Pokud tlačítko **Nový API klíč** nevidíte, zkontrolujte své oprávnění a platnost tarifu.
+
+## Jak ověřit cenu bez vytvoření objednávky
+
+Chcete-li v e-shopu jen zobrazit výslednou cenu, pošlete v požadavku <a href="https://web.fapi.cz/api-doc/#api-Orders-Create" target="_blank" rel="noopener">POST /orders</a> spolu s údaji objednávky také `"only_calculate": true`. V odpovědi najdete měnu (`currency`), položky (`items`) a celkovou cenu včetně DPH (`total_price_including_vat`). FAPI objednávku neuloží ani z ní nevystaví fakturu.
+
+**Samotný stav HTTP 201 nepotvrzuje vytvoření objednávky.** FAPI ho vrací i při úspěšném výpočtu. U uložené objednávky najdete v odpovědi také její `id`.
+
+Pokud `only_calculate` vynecháte nebo nastavíte na `false`, FAPI požadavek zpracuje jako objednávku. To platí i pro <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">formulář v testovacím režimu</a>. Ten pro vystavené doklady používá testovací <a href="/article/16-ciselne-rady" target="_blank" rel="noopener">sadu číselných řad</a>, ale uložení objednávky nezabrání.
