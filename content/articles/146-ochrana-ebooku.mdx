@@ -1,7 +1,7 @@
 ---
 title: Ochrana e-booku
 url: /article/146-ochrana-ebooku
-description: FAPI umožňuje SocialDRM ochranu e-booků. Jedná se o způsob ochrany, který apeluje na nechuť kupujícího sdělovat své osobní údaje. Funkčnost spočívá v tom, že do
+description: Jak u produktu ve FAPI zapnout ochranu PDF, kam umístit údaje kupujícího a jak zkontrolovat stažený e-book po zaplacení.
 category: Online prodej
 categorySlug: 9-online-prodej
 categorySlugs:
@@ -9,75 +9,76 @@ categorySlugs:
 keywords:
   - Ochrana e-booku
   - Online prodej
+  - SocialDRM
+  - Ochrana PDF
+  - Soubory ke stažení
 sourceUrl: https://napoveda.fapi.cz/article/146-ochrana-ebooku
 order: 107
-updatedAt: 2026-11-26T07:33:24Z
+updatedAt: 2026-12-15T09:58:50Z
 redirects: []
+legacyAnchors:
+  - id: ochrana-pdf-v-sablone-zpravy
+    tag: h2
+    text: Jak zákazník získá chráněné PDF
+    occurrence: 0
+    headingIndex: 1
 ---
-FAPI umožňuje SocialDRM ochranu e-booků. Jedná se o způsob ochrany, který apeluje na nechuť kupujícího sdělovat své osobní údaje. Funkčnost spočívá v tom, že do e-booku vložíme stránku, která obsahuje údaje o kupujícím. 
-
-Dále se do e-booku vkládá datum koupě a číslo objednávky s odkazem na stavovou stránku objednávky. Tento odkaz je zároveň vložen do průhledných (neviditelných) pixelů v rozích všech stránek e-booku.
-
-:::caution
-Doporučená maximální velikost souboru je 500 MB.
-:::
-
-<Video src="https://www.youtube.com/embed/HYeCH2nIsOs" />
+Ochranu e-booku zapnete **u konkrétního PDF v nastavení produktu**. FAPI do kopie pro každého kupujícího doplní jeho údaje, například jméno a e-mail. Této ochraně se říká **SocialDRM**. Má odradit od dalšího sdílení, ale nezabrání přeposlání souboru.
 
 ## Ochrana PDF přidaného k produktu
 
-Tento postup použijte pro PDF v poli **Soubory ke stažení** u produktu. Ochranu můžete zapnout při přidání nového PDF i u již uloženého souboru. Výchozí stav nového souboru je bez ochrany a každé PDF má vlastní nastavení.
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a>** klikněte u svého e-booku na **Upravit**. Pokud produkt ještě nemáte, nejdřív ho <a href="/article/43-produkty" target="_blank" rel="noopener">vytvořte</a>.
+2. V části **Soubory ke stažení** klikněte na **Přidat soubor** a vyberte PDF. Pokud už je v seznamu, nemusíte ho nahrávat znovu.
+3. Vedle názvu PDF klikněte na **Nastavení** a zaškrtněte **Povolit ochranu Ebooku**. Máte-li u produktu více PDF, nastavte ochranu pro každé zvlášť.
 
-1. V nabídce **PRODEJ –** <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a> otevřete **Upravit** u požadovaného produktu.
-2. V poli **Soubory ke stažení** vyberte PDF, nebo najděte již uložené PDF v seznamu souborů. U jeho názvu klikněte na **Nastavení**.
-3. Zaškrtněte **Povolit ochranu Ebooku**.
-4. Vyplňte **Číslo DRM stránky** a zvolte **Pozici na stránce**. Chcete-li údaje vložit na stránku, kterou už PDF obsahuje, zaškrtněte **Použít existující stránku** a vyhraďte na ní prostor. Jinak se na zadanou pozici vloží nová stránka.
-5. Podle potřeby upravte písmo, jeho velikost a barvu. Volitelně zapněte **Přidat ochranu do záhlaví** nebo **Přidat ochranu do zápatí** a vyberte pozici těchto údajů.
-6. Klikněte na **Hotovo**. Pokud dialog upozorní na neplatnou hodnotu, opravte ji. Poté klikněte na hlavní **Uložit** v nastavení produktu: samotné **Hotovo** produkt ani soubor neukládá.
-7. Znovu otevřete produkt a dialog u stejného PDF a zkontrolujte uložené nastavení. Pro změnu ochrany upravte hodnoty; pro vypnutí zrušte **Povolit ochranu Ebooku**. V obou případech potvrďte **Hotovo** a znovu **Uložit**.
+   ![Přidat soubor a Nastavení u vybraného PDF v detailu produktu](/assets/releases/2026-11-26/produkt-pridat-soubor.png)
 
-![Dialog ochrany PDF se zapnutou ochranou a potvrzením Hotovo](/assets/release-20261027/pdf-nastaveni-ochrany.png)
+   <a href="/assets/releases/2026-11-26/produkt-pridat-soubor.png" target="_blank" rel="noopener">Zobrazit soubory u produktu v plném rozlišení</a>
 
-<a href="/assets/release-20261027/pdf-nastaveni-ochrany.png" target="_blank" rel="noopener">Zobrazit nastavení ochrany PDF v plném rozlišení</a>
+4. Do pole **Číslo DRM stránky** zadejte, na které stránce mají být údaje kupujícího. Vyberte si jednu ze dvou možností:
 
-Po potvrzení dialogu uložte celý produkt:
+   - **Nová stránka:** Nechte volbu **Použít existující stránku** nezaškrtnutou. Pokud je na první stránce obálka a údaje chcete hned za ní, zadejte **2**. FAPI vloží novou stránku a původní druhou stránku posune na třetí místo.
+   - **Původní stránka:** Zaškrtněte **Použít existující stránku** a zadejte číslo stránky, na které jste pro údaje nechali volné místo. Jinak mohou překrýt text nebo obrázek.
 
-![Hlavní tlačítko Uložit pro uložení ochrany produktu](/assets/releases/2026-10-21/product-save.png)
+5. V poli **Pozice na stránce** vyberte **Nahoře**, **Uprostřed** nebo **Dole**. Můžete upravit také písmo, jeho velikost a barvu nebo přidat ochranu do záhlaví či zápatí.
+6. Klikněte na **Hotovo**.
 
-<a href="/assets/releases/2026-10-21/product-save.png" target="_blank" rel="noopener">Zobrazit hlavní tlačítko Uložit v plném rozlišení</a>
+   ![Zapnutá ochrana e-booku, umístění údajů a tlačítko Hotovo](/assets/release-20261027/pdf-nastaveni-ochrany.png)
 
-Ochrana e-booku je dostupná pro PDF. Videa mají v dialogu **Nastavení** samostatnou volbu přehrávání v prohlížeči. Soubory produktu se na <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">přehledu objednávky</a> zpřístupní pro zakoupený produkt až při zaplacené a nestornované objednávce. Uložení nastavení není kontrolou výsledného chráněného PDF.
+   <a href="/assets/release-20261027/pdf-nastaveni-ochrany.png" target="_blank" rel="noopener">Zobrazit nastavení ochrany PDF v plném rozlišení</a>
 
-Podrobný postup přidání souborů najdete v návodu <a href="/article/43-produkty" target="_blank" rel="noopener">Produkty</a>.
+7. V detailu produktu klikněte na **Uložit**. Tlačítkem **Hotovo** zavřete okno s nastavením, ale změny se uloží až s produktem.
 
-## Ochrana PDF v šabloně zprávy
+   ![Tlačítko Uložit v detailu produktu](/assets/releases/2026-10-21/product-save.png)
 
-Jde o samostatnou možnost doručení. Nastavení ochrany souboru u produktu nenahrazuje nastavení souboru v šabloně zprávy ani její odesílání. Pro samostatný e-mail s e-bookem použijte <a href="/article/303-odesilani-e-booku-a-dalsich-souboru-z-fapi-samostatnym-e-mailem" target="_blank" rel="noopener">návod k odesílání souborů</a>.
+   <a href="/assets/releases/2026-10-21/product-save.png" target="_blank" rel="noopener">Zobrazit tlačítko Uložit v plném rozlišení</a>
 
-Ochranu můžete nastavit také v úpravě šablony zpráv, kam vkládáte e-book jako soubor ke stažení.
+Pro kontrolu otevřete produkt znovu a klikněte na **Nastavení** u stejného PDF. Pokud chcete ochranu vypnout, zrušte zaškrtnutí **Povolit ochranu Ebooku**, klikněte na **Hotovo** a produkt znovu uložte.
 
-![Ochrana e-booku](/assets/articles/d44d9df6ad765882.png)
+## Jak zákazník získá chráněné PDF
 
-Po kliknutí na **Přidat soubor** a nahrání PDF souboru na server se zobrazí zaškrtávací tlačítko **Povolit ochranu Ebooku**. Je-li toto tlačítko zaškrtnuto, tak se zobrazí další možnosti.
+Kvůli ochraně PDF přidaného k produktu nemusíte soubor nahrávat ještě do <a href="/article/17-sablony-zprav" target="_blank" rel="noopener">šablony zprávy</a>. Po zaplacení najde zákazník soubor na <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">přehledu objednávky</a> v části **Materiály ke stažení**, pokud objednávka není stornovaná. Chcete-li poslat odkaz také e-mailem, podívejte se na <a href="/article/303-odesilani-e-booku-a-dalsich-souboru-z-fapi-samostatnym-e-mailem" target="_blank" rel="noopener">možnosti doručení e-booku z FAPI</a>.
 
-**Číslo DRM stránky** označuje stránku na kterou jsou vloženy údaje o kupujícím.
+**Máte stejné PDF nahrané i přímo v šabloně?** Jde o samostatnou kopii. Ochrana nastavená u produktu se na ni nepřenese. Pokud v e-mailu odkazujete na tuto kopii, zkontrolujte, že má v šabloně příponu **.pdf** psanou malými písmeny. U takového souboru zaškrtněte v šabloně **Povolit ochranu Ebooku**, nastavte umístění údajů a klikněte na **Uložit**. Při testu zkontrolujte i PDF stažené z odkazu v doručeném e-mailu.
 
-Zaškrtávací tlačítko **Použít existující stránku** označuje zda se má použít volná stránka, která v e-booku již existuje. Pokud toto není zaškrtnuté, pak se na pozici zadanou v **Číslo DRM stránky** vloží nová stránka.
+Před spuštěním prodeje si výsledek vyzkoušejte:
 
-Volba **Pozice na stránce** označuje, kde se mají na stránce nacházet údaje o kupujícím.
-
-Do těla zprávy zkopírujte celý zástupný symbol uvedený pod konkrétním nahraným souborem. Obsahuje jeho vlastní číselné ID; znak `x` není funkční ID. Při zpracování zprávy se symbol nahradí odkazem na soubor. Zprávu uložte a znovu otevřete, abyste zkontrolovali soubor i jeho nastavení ochrany.
-
-Po kliknutí na odkaz ke stažení ebooku zákazníka přesměrujeme na stránku ve FAPI, kde je možné
-
-e-book stáhnout.
+1. V <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovacím režimu prodejního formuláře</a> objednejte e-book na svůj e-mail a zvolte platbu převodem. Před zaplacením se odkaz na PDF v přehledu objednávky nezobrazí.
+2. U testovací objednávky <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">označte fakturu jako zaplacenou</a>. V jejím přehledu klikněte na název PDF, počkejte na přípravu souboru a klikněte na **Stáhnout**.
+3. Otevřete stažené PDF. Zkontrolujte, že jsou vaše údaje na zvolené stránce, nepřekrývají obsah a odkazy v e-booku fungují.
 
 :::caution
-U chráněného PDF v objednávkové zprávě se vytvoření personalizovaného souboru spustí po zaplacení objednávky. Připravený soubor a pouhé otevření odkazu nejsou totéž: při prvním otevření může být potřeba vyčkat na jeho přípravu. Nepovažujte toto pravidlo za ochranu všech příloh ani za automatické zneplatnění již připraveného souboru při pozdější změně stavu úhrady.
+V chráněném PDF najdete také datum zaplacení a číslo objednávky s odkazem na její přehled. Pokud chcete zveřejnit ukázku e-booku, připravte ji z původního PDF bez údajů kupujícího.
 :::
 
-:::danger
-Náhled šablony zprávy není ověřením personalizovaného PDF pro kupujícího. Výsledek zkontrolujte na testovací objednávce: ověřte stav úhrady, otevřete odkaz, vyčkejte na přípravu a zkontrolujte skutečně stažené PDF.
+## Jak ověřit nastavení v externím AI asistentovi
 
-Ochrana zachovává webové odkazy i odkazy na jiné stránky uvnitř PDF. Před zahájením prodeje zkontrolujte jejich funkčnost ve skutečně staženém chráněném e-booku.
+Následující zadání vložte do chatu <a href="/article/320-co-je-mcp" target="_blank" rel="noopener">externího asistenta propojeného s FAPI přes MCP</a>. V tomto příkladu nepoužíváte vestavěný chat ve FAPI. Texty v hranatých závorkách nahraďte přesným názvem produktu a souboru včetně přípony.
+
+:::tip
+**Úkol pro FAPILOTA**
+
+> U produktu „[název produktu]“ zkontroluj soubor „[název souboru.pdf]“. Je u něj zapnutá ochrana e-booku? Pokud ano, napiš mi, na které stránce budou údaje kupujícího a jestli se vloží nová stránka. Nic neměň.
 :::
+
+Asistent zkontroluje uložené nastavení. Umístění údajů v hotovém PDF ověřte stažením z testovací objednávky.
