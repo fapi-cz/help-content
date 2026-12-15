@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-14T08:44:26Z
+updatedAt: 2026-12-15T15:00:54Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -61,7 +61,9 @@ redirects: []
 ---
 Od **1. ledna 2027** se na Slovensku zavádí povinná elektronická fakturace pro zákonem stanovené tuzemské transakce mezi podnikateli a organizacemi. Slovenští plátci DPH budou muset eFaktury vystavovat, odesílat a přijímat. Na jejich přijímání musí být připravené také firmy a podnikatelé, kteří nejsou plátci DPH. **Běžných faktur vystavených spotřebitelům se tato povinnost netýká.**
 
-eFaktura není PDF zaslané e-mailem. Jde o strukturovaný elektronický dokument ve formátu XML, který mohou informační systémy automaticky načíst a zpracovat. FAPI vytvoří potřebné UBL XML a předá je službě eFaktúra k doručení prostřednictvím sítě Peppol. XML proto nemusíte vytvářet ani přenášet ručně.
+eFaktura není PDF zaslané e-mailem. Jde o strukturovaný soubor XML, ze kterého může účetní systém automaticky načíst údaje o faktuře.
+
+Pro odeslání přes Peppol vytvoří FAPI soubor XML ve formátu **UBL 2.1** podle specifikace **Peppol BIS Billing 3.0**, která vychází z evropské normy **EN 16931**. Soubor předá službě eFaktúra k doručení. Nemusíte ho tedy vytvářet ani přenášet ručně.
 
 :::caution
 **Funkci E-Invoice průběžně testujeme a rozvíjíme.** Propojení používá váš vlastní účet v eFaktúře a odesílání se účtuje vám podle podmínek této služby.
