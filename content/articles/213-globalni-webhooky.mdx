@@ -15,35 +15,33 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/213-globalni-webhooky
 order: 108
-updatedAt: 2026-07-13T10:54:56Z
+updatedAt: 2026-12-15T08:20:21Z
 ---
-Globální webhooky umožňují zasílání url notifikací na libovolnou adresu. Na rozdíl od programových scriptů, které fungují pouze v rámci formuláře, platí pro celý účet FAPI.
+Globální webhook upozorní vaši aplikaci na vybranou událost u faktury. Na rozdíl od <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">akce v prodejním formuláři</a> platí pro celý účet. Pokud má aplikace reagovat až na úhradu, vyberte **Zaplacení faktury**, ne **Vystavení faktury**.
 
 ## 1\. Vytvoření globálního webhooku
 
-Jděte ve FAPI do **Nastavení \> Propojení aplikací \> Webhook** a klikněte na tlačítko **Připojit.**
+Webhook můžete nastavit s <a href="/article/23-uzivatelske-pristupy-a-opravneni" target="_blank" rel="noopener">oprávněním manažera</a> ve zkušební době i v tarifech Start, Grow, Comfort a Premium. Připravte si adresu, na které vaše aplikace přijímá oznámení.
 
-Objeví se okno se specifikacemi webhooku
+Ve FAPI otevřete **Nastavení → <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>** a v řádku **Webhook** klikněte na **Připojit**.
 
-![Globální webhooky](/assets/articles/a58aec92c42e05bf.png)
+![Vytvoření webhooku: výběr události a zadání URL přijímající aplikace](/assets/articles/a58aec92c42e05bf.png)
 
-1.  **Událost** \- Událost na základě které bude webhook zaslán (úprava, storno, zaplacení nebo vystavení faktury)
-2.  **Url** - Adresa, na kterou bude webhook zaslán
+<a href="/assets/articles/a58aec92c42e05bf.png" target="_blank" rel="noopener">Zobrazit nastavení v plné velikosti</a>
 
+1. V poli **Událost** vyberte vystavení, upravení, zaplacení nebo storno faktury. Pro oznámení o stornu vyberte **Storno faktury**, nikoli **Upravení faktury**.
+2. Do pole **URL** vložte adresu přijímající aplikace a klikněte na **Uložit**.
 
+V <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">přehledu propojení</a> zkontrolujte vybranou událost a adresu. Stav **Připojeno** potvrzuje uložení nastavení, nikoli doručení oznámení.
 
-Globální webhook odesílá dotaz ve stejném formátu jako programový script v akcí formuláře neboli:
+## Jak aplikace přijme a potvrdí oznámení
 
-`id`  - ID faktury
+FAPI odešle na zadanou adresu požadavek **HTTP POST**. Údaje jsou v těle požadavku jako formulářová data (`application/x-www-form-urlencoded`), nikoli jako JSON:
 
-`time`  - čas (timestamp)
+- `id` – identifikátor faktury, ne objednávky,
+- `time` – čas odeslání v sekundách (unixový čas),
+- `security` – bezpečnostní hash.
 
-`security`  - bezpečnostní hash
+Přijetí potvrďte stavovým kódem **HTTP 200 až 299**, například `200 OK`. FAPI vyhodnocuje výsledný stavový kód, nikoli text odpovědi. Samotné slovo `OK` s kódem `400` tedy nestačí.
 
--   :::caution
-    Webhook je zaslán při každém výskytu vybrané události u jakékoliv faktury.
-    :::
-
--   :::danger
-    Událost "Upravení faktury" zahrnuje jakékoliv úpravy kromě označení faktury za zaplacenou/stornovanou nebo jejího vystavení.
-    :::
+Po dokončení pokusů o doručení zkontrolujte výsledek notifikace v <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">historii změn faktury</a>. Úspěšná notifikace potvrzuje odpověď aplikace, ne dokončení dalších kroků v ní. Ty ověřte přímo v přijímající aplikaci.
