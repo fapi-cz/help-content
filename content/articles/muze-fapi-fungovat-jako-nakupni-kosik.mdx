@@ -1,0 +1,29 @@
+---
+title: Může FAPI fungovat jako nákupní košík?
+url: /article/muze-fapi-fungovat-jako-nakupni-kosik
+description: Jak přenést produkty, které si zákazník vybral na různých stránkách vašeho webu, do jednoho prodejního formuláře FAPI.
+category: Často kladené dotazy (FAQ)
+categorySlug: 105-casto-kladene-dotazy-faq
+categorySlugs:
+  - 105-casto-kladene-dotazy-faq
+  - 9-online-prodej
+keywords:
+  - nákupní košík
+  - přidat do košíku
+  - výběr více produktů
+  - předvyplnění prodejního formuláře
+  - JavaScript
+order: 316
+updatedAt: 2026-12-16T12:18:21.499Z
+redirects: []
+---
+
+FAPI nemá vestavěný nákupní košík, který by si pamatoval výběr z různých stránek vašeho webu. Tuto část nákupu musí zajistit váš web, například pomocí **vlastního JavaScriptu**.
+
+Představte si, že si zákazník na jedné stránce vybere e-book a na druhé workshop. Skript si obě volby zapamatuje a při přechodu k objednávce je předá do **jednoho prodejního formuláře FAPI**. Jakmile se formulář zobrazí, zákazník už v něm uvidí oba produkty zaškrtnuté.
+
+Do <a href="https://napoveda.fapi.cz/article/44-prodejni-formular#nastaveni-prodejniho-formulare" target="_blank" rel="noopener">prodejního formuláře</a> proto zařaďte všechny produkty, které může zákazník přidat do košíku, a umožněte výběr více položek najednou. Formulář pak <a href="https://napoveda.fapi.cz/article/305-jak-vlozit-prodejni-formular-na-web" target="_blank" rel="noopener">vložte na stránku s objednávkou</a>.
+
+Správci webu předejte návod na <a href="https://napoveda.fapi.cz/article/46-predvyplneni-prodejniho-formulare#jake-udaje-lze-predvyplnit" target="_blank" rel="noopener">předvyplnění produktů podle jejich kódů</a>. V tomto řešení skript doplní do adresy stránky s objednávkou u každého produktu údaj, zda ho má formulář zaškrtnout. Výběr tak předá ještě před načtením formuláře.
+
+**Jak poznáte, že vše funguje?** Odeberte z košíku třeba workshop a zkontrolujte, že ve formuláři zůstal zaškrtnutý jen e-book a odpovídá i celková cena.
