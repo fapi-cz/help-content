@@ -19,7 +19,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/314-nezobrazuji-se-mi-platebni-metody-v-prodejnim-formulari
 order: 286
-updatedAt: 2026-07-13T12:42:06Z
+updatedAt: 2026-12-17T08:45:32Z
 legacyAnchors:
   - id: Pro-tomu-tak-je-RbVTh
     tag: h2
@@ -78,3 +78,16 @@ Jakmile je položka vybraná, formulář už zná cenu objednávky a zobrazí do
 Někteří uživatelé se obávají, že pokud zákazník ve formuláři nevidí platební metody hned, může to snížit jeho důvěru.
 
 Ve skutečnosti se však platební metody zobrazí okamžitě poté, co zákazník vybere produkt, takže nákupní proces pokračuje standardním způsobem.
+
+## Ostatní metody vidím, ale chybí Skip Pay přes GoPay
+
+Pokud jste už vybrali placený produkt, zkontrolujte tyto podmínky:
+
+1. Ověřte, že <a href="/article/56-zalozeni-a-integrace-platebni-brany-gopay" target="_blank" rel="noopener">propojená brána GoPay</a> nabízí pro váš obchod metodu **Skip Pay**.
+2. V nabídce **Prodej → <a href="https://web.fapi.cz/forms/" target="_blank" rel="noopener">Prodejní formuláře</a>** otevřete příslušný formulář k úpravě. Na záložce **Platba, doprava a fakturace** zkontrolujte volbu **Běžný bankovní převod (1-2 dny)**. Bez ní se ve formuláři nenabídne ani Skip Pay přes GoPay. Pokud ji zapnete, nabídnete zákazníkům i běžný převod.
+
+   ![Zaškrtnutá volba Běžný bankovní převod (1-2 dny)](/assets/platby/bezny-bankovni-prevod.png)
+
+3. Po uložení znovu otevřete formulář, vyberte placený produkt a zkontrolujte nabídku platebních metod pro českou fakturační adresu a měnu CZK. Dostupnost závisí také na tom, pro které měny má váš obchod metodu povolenou.
+
+Volba **Umožnit platbu na splátky** slouží k <a href="/article/47-prodej-na-splatky" target="_blank" rel="noopener">rozdělení ceny do splátkových faktur ve FAPI</a>. Skip Pay tím nezapnete.
