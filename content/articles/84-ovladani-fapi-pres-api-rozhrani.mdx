@@ -13,7 +13,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/84-ovladani-fapi-pres-api-rozhrani
 order: 49
-updatedAt: 2026-12-15T08:20:21Z
+updatedAt: 2026-12-17T08:45:32Z
 ---
 Kromě standardního způsobu (přes webové rozhraní) lze s FAPI pracovat také pomocí tzv. _API (Application Programming Interface)_ rozhraní.
 
@@ -54,3 +54,14 @@ Chcete-li v e-shopu jen zobrazit výslednou cenu, pošlete v požadavku <a href=
 **Samotný stav HTTP 201 nepotvrzuje vytvoření objednávky.** FAPI ho vrací i při úspěšném výpočtu. U uložené objednávky najdete v odpovědi také její `id`.
 
 Pokud `only_calculate` vynecháte nebo nastavíte na `false`, FAPI požadavek zpracuje jako objednávku. To platí i pro <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">formulář v testovacím režimu</a>. Ten pro vystavené doklady používá testovací <a href="/article/16-ciselne-rady" target="_blank" rel="noopener">sadu číselných řad</a>, ale uložení objednávky nezabrání.
+
+## Kdy FAPI označilo fakturu jako zaplacenou?
+
+Na faktuře rozlišujte **datum vystavení** (`create_date`), **čas vytvoření záznamu** (`created_on`) a **údaj o úhradě** (`paid_on`). Datum úhrady lze zadat i zpětně. Pokud potřebujete čas, kdy se ve FAPI změnil stav původně nezaplacené faktury, použijte <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">historii změn</a>:
+
+1. Zavolejte <a href="https://web.fapi.cz/api-doc/#api-InvoiceChanges-List" target="_blank" rel="noopener">seznam změn faktury</a> pomocí `GET /invoice-changes/?invoice=ID`. Místo `ID` dosaďte `id` faktury, nikoli její číslo. Díky filtru na konkrétní fakturu získáte i automatické změny.
+2. V poli `invoice_changes` vyhledejte záznam s `action` nastaveným na `marked-as-paid`. V jeho poli `date` najdete čas zaznamenání změny, ne čas připsání peněz v bance ani čas odeslání <a href="/article/213-globalni-webhooky" target="_blank" rel="noopener">webhooku</a>.
+
+Pokud jste fakturu už vytvořili jako zaplacenou, nemusí v historii samostatná změna na zaplaceno být.
+
+Čas v `date` u tohoto záznamu má formát `RRRR-MM-DD HH:MM:SS` v místním čase pro Prahu, bez uvedení časového posunu vůči UTC. Při podzimní změně času proto ze samotné hodnoty nepoznáte, o který ze dvou stejných místních časů jde. Aktuální stav ověřte v poli `paid` na faktuře.
