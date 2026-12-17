@@ -1,7 +1,7 @@
 ---
 title: Kredity ve FAPI
 url: /article/318-kredity-ve-fapi
-description: Funkce Kredity umožňuje přiznat FAPI klientovi určitou hodnotu, kterou může následně využít k částečné úhradě své další faktury za FAPI. Kredity mohou být uděle
+description: Kdy se kredity odečtou z ceny služeb FAPI, jak ověřit doplatek za překročení limitu objednávek a kde zjistíte zbývající částku.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -17,7 +17,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/318-kredity-ve-fapi
 order: 251
-updatedAt: 2026-07-13T12:19:54Z
+updatedAt: 2026-12-17T08:45:32Z
 legacyAnchors:
   - id: Jak-kredity-funguj-Ixwpc
     tag: h2
@@ -55,9 +55,7 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 6
 ---
-Funkce **Kredity** umožňuje přiznat FAPI klientovi určitou hodnotu, kterou může následně využít k částečné úhradě své další faktury za FAPI.
-
-
+**Kredity** vám mohou snížit částku k úhradě za služby FAPI. Záleží na tom, které položky vám FAPI fakturuje.
 
 Kredity mohou být uděleny například jako:
 
@@ -70,21 +68,17 @@ Kredity mohou být uděleny například jako:
 
 ## Jak kredity fungují
 
-Pokud má klient přiznané kredity, použijí se automaticky k úhradě jeho další faktury.
+Při vystavení faktury FAPI automaticky zohlední dostupné kredity u položek, na které je lze použít. Rozhoduje výše dostupného kreditu a limit u dané položky.
 
-Kredity se však vždy uplatní maximálně do výše **50 % hodnoty faktury**. Druhou polovinu faktury je tedy potřeba uhradit standardním způsobem.
+**Přišel vám <a href="/article/108-jak-presne-funguje-doplatek-za-fapi-pri-prekroceni-poctu-objednavek" target="_blank" rel="noopener">doplatek za překročení počtu objednávek</a>?** Zkontrolujte částku k úhradě přímo na této faktuře. U samostatného doplatku se kredity posuzují nezávisle na faktuře za předplatné. Pokud se na doplatku kredity neodečetly, neznamená to, že jste je vyčerpali. Zůstatek najdete v části **Můj účet → <a href="https://web.fapi.cz/billing/?projectId=all" target="_blank" rel="noopener">Tarif a faktury</a>**.
 
-:::caution
-Například pokud je vystavena faktura na 1 000 Kč a klient má k dispozici dostatek kreditů, může být kredity uhrazeno maximálně 500 Kč. Zbývajících 500 Kč klient doplatí běžnou platbou.
+:::note
+**Příklad:** Pokud na faktuře za 1 000 Kč vidíte slevu z kreditů 500 Kč, k úhradě zbývá 500 Kč.
 :::
 
 ## Uplatnění kreditů u platby kartou
 
-U platby kartou probíhá uplatnění kreditů automaticky.
-
-Pokud má klient nastavenou platbu kartou a na svém účtu dostupné kredity, FAPI je při úhradě další faktury automaticky zohlední. Z karty se následně strhne pouze zbývající částka po odečtení kreditů.
-
-Klient tedy nemusí provádět žádný další krok.
+Pokud se na fakturu uplatní kredity, z karty se strhne jen zbývající částka. Kredity nemusíte odečítat sami.
 
 ## Uplatnění kreditů u platby bankovním převodem
 
@@ -97,16 +91,13 @@ Zvláštní pozornost je potřeba věnovat situaci, kdy má klient nastavený **
 :::tip
 ## **Co je dobré vědět**
 
-Kredity neslouží k plné úhradě faktury. Vždy mohou pokrýt maximálně 50 % její hodnoty.
+Před platbou se řiďte částkou k úhradě na konkrétní faktuře. Samotný zůstatek kreditů vám neřekne, o kolik se tato faktura sníží.
 
-Zbývající část faktury je nutné uhradit běžným způsobem, tedy například kartou nebo bankovním převodem.
-
-Pokud není k dispozici dostatečný počet kreditů, uplatní se pouze dostupná část kreditů, opět maximálně do 50 % hodnoty faktury.
 :::
 
 ## Kde najdete přehled o svých kreditech?
 
-Přehled svých kreditů najdete ve svém FAPI účtu v sekci [Můj účet \> Tarif a faktury](https://web.fapi.cz/billing/?projectId=all)
+Přehled svých kreditů najdete ve svém FAPI účtu v sekci Můj účet → <a href="https://web.fapi.cz/billing/?projectId=all" target="_blank" rel="noopener">Tarif a faktury</a>.
 
 ![Kredity ve FAPI](/assets/articles/8d3c540e1f9e0837.png)
 
@@ -122,4 +113,4 @@ Například jako kompenzaci, věrnostní odměnu, bonus nebo individuální slev
 
 Funkce kreditů je nyní v testovacím režimu, kdy kredity přiznáváme pouze uživatelům FAPI.
 
-Pokud máte zájem být součástí testování a vyzkoušet kredity na svém FAPI účtu, napište nám na [podpora@fapi.cz](mailto:podpora@fapi.cz). Po domluvě vás můžeme do testovacího programu přidat.
+Pokud máte zájem být součástí testování a vyzkoušet kredity na svém FAPI účtu, napište nám na <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">podpora@fapi.cz</a>. Po domluvě vás můžeme do testovacího programu přidat.

@@ -19,7 +19,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/297-jak-funguji-pristupy-do-clenskych-sekci-pri-splatkovem-prodeji
 order: 249
-updatedAt: 2026-07-13T12:19:46Z
+updatedAt: 2026-12-17T08:45:32Z
 legacyAnchors:
   - id: Pstup-do-lensk-sekce-pi-spltkovm-prodeji-qFDqF
     tag: h2
@@ -58,20 +58,20 @@ Pokud ve FAPI prodáváte přístup do **členské sekce** (např. online kurz, 
 
 ### FAPI Member – přístup podle zaplacených splátek
 
-Při propojení s FAPI Member se přístup zákazníkům uvolňuje **postupně** – **v poměru k počtu zaplacených splátek**.
+Ve FAPI Member (verze 2.3.5) rozhoduje <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">akce po zaplacení</a> o tom, **která splátka přístup přidá nebo prodlouží**. V nastavení <a href="/article/99-fapi-member-zakladani-clenstvi" target="_blank" rel="noopener">členství</a> pak určíte, na jak dlouho.
 
-Například:
+- **S vyplněným počtem dní** rozdělí FAPI Member dobu přístupu mezi všechny splátky. Pokud dělení nevyjde přesně, zbývající dny připadnou na první splátku.
+- **Bez vyplněného počtu dní** získá zákazník časově neomezený přístup už při prvním provedení akce.
 
--   Pokud prodáváte **roční přístup** rozdělený do **3 splátek**, pak:
-    -   po každé zaplacené splátce získá zákazník přístup na **4 měsíce** (12 měsíců ÷ 3 = 4 měsíce za každou splátku).
+**Příklad:** Při přístupu na 90 dní a třech splátkách připadá na každou splátku 30 dní. Pokud akci omezíte jen na první splátku, přidá tato akce pouze 30 dní, nikoli všech 90. Další dvě úhrady ji nespustí.
 
--   Po zaplacení všech splátek má zákazník plný přístup na celý rok.
-
-Tento systém je **automatický a není možné ho měnit** – přístup se vždy počítá alikvotně podle počtu splátek.
+U stejné úrovně se dny přičítají ke konci platného časově omezeného členství. Pokud už členství vypršelo, počítají se od nového přidělení přístupu.
 
 :::tip
-Doporučení: Přizpůsobte obsah své členské sekce tak, aby odpovídal tomu, co chcete po jednotlivých splátkách zpřístupnit (např. po lekcích, tématech, týdnech).
+**E-mail a přístup jsou dvě různé věci.** Když u akce vypnete **Zaslat email s přihlašovacími údaji**, FAPI Member při této akci nepošle ani <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">e-mail o prodloužení členství</a>. Samotné přidělení nebo prodloužení přístupu tím nevypnete.
 :::
+
+Rozdělení dní určuje délku členství, ne pořadí, ve kterém se zákazníkovi otevřou jednotlivé lekce.
 
 ### Mioweb – záleží na typu propojení
 
@@ -82,11 +82,10 @@ Doporučení: Přizpůsobte obsah své členské sekce tak, aby odpovídal tomu,
 
 #### Nové propojení:
 
--   Pokud máte **nové napojení Miowebu přes API**, funguje stejně jako FAPI Member.
--   Lze tedy nastavit **postupné otevírání přístupu** po splátkách – přesně podle výše uvedeného modelu.
+-   U nového propojení Miowebu přes API můžete přístup otevírat postupně podle splátek.
 
 :::caution
-Pokud si nejste jistí, jaké propojení máte u Miowebu máte - poznáte to ve FAPI podle toho, zda pro přístupy musíte akcích zadávat skripty. Nebo již jen vybíráte členské sekce
+Typ propojení s Miowebem poznáte v akcích ve FAPI. U starého zadáváte skripty, u nového vybíráte členské sekce.
 
 ![Jak fungují přístupy do členských sekcí při splátkovém prodeji](/assets/articles/9a8b0f7ccd023f8b.png)
 :::
@@ -95,6 +94,6 @@ Pokud si nejste jistí, jaké propojení máte u Miowebu máte - poznáte to ve 
 
 | Propojení | Otevírání obsahu po splátkách |
 | --- | --- |
-| **FAPI Member** | ✅ Ano, alikvotně podle splátek |
+| **FAPI Member** | Podíl dní za splátku, která spustí akci. Bez zadané délky je přístup neomezený. |
 | **Mioweb (staré)** | ❌ Ne, celý přístup hned po 1. splátce |
-| **Mioweb (nové)** | ✅ Ano, stejně jako ve FAPI Member |
+| **Mioweb (nové)** | ✅ Ano, podle splátek |
