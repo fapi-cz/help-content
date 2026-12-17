@@ -17,7 +17,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/303-odesilani-e-booku-a-dalsich-souboru-z-fapi-samostatnym-e-mailem
 order: 233
-updatedAt: 2026-10-29T12:03:01.305375Z
+updatedAt: 2026-12-17T07:38:15.247Z
 legacyAnchors:
   - id: -Jak-to-nastavit-jWPiH
     tag: h2
@@ -51,25 +51,25 @@ Pokud nabízíte e-book (či jiný digitální soubor) jako **doplněk k hlavní
 
 **Doručení v běžném e-mailu při zaplacení**
 
-1. V nabídce **Prodej → [Produkty](https://web.fapi.cz/templates/items?projectId=all)** otevřete produkt, přidejte soubor do pole **Soubory ke stažení** a klikněte na **Uložit**. Podrobnosti a nastavení ochrany najdete v návodu [Produkty](/article/43-produkty).
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a>** otevřete produkt, přidejte soubor do pole **Soubory ke stažení** a klikněte na **Uložit**. Podrobnosti a nastavení ochrany najdete v návodu <a href="/article/43-produkty" target="_blank" rel="noopener">Produkty</a>.
 
-   Uložený soubor u produktu poznáte podle jeho názvu:
+   V poli **Název souboru** můžete upravit text odkazu, který se zobrazí na <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">přehledu zaplacené objednávky</a>. Příponu nepište. Po změně produkt uložte a znovu otevřete:
 
-   ![Uložený soubor v poli Soubory ke stažení u produktu](/assets/articles/product-file-saved-20261029.png)
+   ![Uložený soubor v poli Soubory ke stažení u produktu](/assets/releases/2026-12-16/nazev-produktu-soubor.png)
 
-   [Otevřít snímek uloženého souboru v plné velikosti](/assets/articles/product-file-saved-20261029.png)
+   <a href="/assets/releases/2026-12-16/nazev-produktu-soubor.png" target="_blank" rel="noopener">Otevřít snímek uloženého souboru v plné velikosti</a>
 
-2. V nabídce **Prodej → [Šablony zpráv](https://web.fapi.cz/message-template-sets/?projectId=all)** otevřete sadu používanou prodejním formulářem a upravte **E-mail při zaplacení objednávky**. Jde o běžnou automatickou zprávu, nikoli o vlastní e-mailovou šablonu.
+2. V nabídce **Prodej → <a href="https://web.fapi.cz/message-template-sets/?projectId=all" target="_blank" rel="noopener">Šablony zpráv</a>** otevřete sadu používanou prodejním formulářem a upravte **E-mail při zaplacení objednávky**. Jde o běžnou automatickou zprávu, nikoli o vlastní e-mailovou šablonu.
 
    ![Typ běžné šablony E-mail při zaplacení objednávky](/assets/articles/paid-template-type-20261029.png)
 
-   [Otevřít snímek typu šablony v plné velikosti](/assets/articles/paid-template-type-20261029.png)
+   <a href="/assets/articles/paid-template-type-20261029.png" target="_blank" rel="noopener">Otevřít snímek typu šablony v plné velikosti</a>
 
 3. Do těla zprávy vložte `{items}` nebo `{itemsList}` a šablonu uložte. První symbol vypíše položky oddělené čárkami, druhý každou na samostatném řádku. Odkazy na produktové soubory se doplní u zakoupených položek po zaplacení; objednávka nesmí být stornovaná. Pokud už šablona jeden z těchto symbolů obsahuje, nemusíte ho vkládat znovu.
 
    ![Symboly items a itemsList přímo v těle běžné e-mailové šablony](/assets/articles/paid-template-symbols-20261029.png)
 
-   [Otevřít snímek symbolů v plné velikosti](/assets/articles/paid-template-symbols-20261029.png)
+   <a href="/assets/articles/paid-template-symbols-20261029.png" target="_blank" rel="noopener">Otevřít snímek symbolů v plné velikosti</a>
 
 4. V testovacím režimu ověřte objednávku s doplňkem i bez něj. Zkontrolujte, že před úhradou nejsou soubory dostupné, a po úhradě ověřte doručený e-mail i otevření správného souboru.
 
@@ -83,30 +83,35 @@ Další postup použijte, pouze pokud chcete posílat zvláštní zprávu mimo b
 
 ### 1\. Vytvořte e-mail s e-bookem/pdf
 
--   Přejděte do sekce **Prodej → [Šablony zpráv](https://web.fapi.cz/message-template-sets/?projectId=all)**.
+-   Přejděte do sekce **Prodej → <a href="https://web.fapi.cz/message-template-sets/?projectId=all" target="_blank" rel="noopener">Šablony zpráv</a>**.
 -   Vyberte Šablonu zpráv, která souvisí s prodejním formulářem, přes který realizujete prodej
 -   V dané sadě vytvořte nový email, který bude mít typ **Vlastní e-mailová šablona**.
--   Pomocí **Přidat soubor** nahrajte e-book (nebo jiný soubor) do šablony; do e-mailu se vloží odkaz ke stažení, nikoli příloha.
+-   V části **Produkt ke stažení** klikněte na **Přidat soubor** a vyberte e-book. Název můžete upravit bez přípony. Pokud chcete zapnout <a href="/article/146-ochrana-ebooku" target="_blank" rel="noopener">ochranu e-booku</a>, klikněte u PDF na **Nastavení**.
 
 ![Odesílání e-booků a dalších souborů z FAPI samostatným e-mailem](/assets/articles/8c53d85e558c81fc.png)
 
 
 
--   Následně do textu emailu vložte vygenerovaný odkaz se souborem.
+-   U souboru zkopírujte celý <a href="/article/335-zastupne-symboly-v-e-mailovych-sablonach-a-upominkach" target="_blank" rel="noopener">zástupný symbol</a> včetně čísla. Má tvar `{file:123}`. Použijte číslo vlastního souboru.
 
-![Odesílání e-booků a dalších souborů z FAPI samostatným e-mailem](/assets/articles/dd6e8d88d615b14f.png)
+![Přidat soubor a ikona pro zkopírování zástupného symbolu](/assets/releases/2026-12-16/znacka-souboru.png)
+
+<a href="/assets/releases/2026-12-16/znacka-souboru.png" target="_blank" rel="noopener">Zvětšit obrázek: Přidat soubor a ikona pro zkopírování zástupného symbolu</a>
 
 
 
--   Odkaz pro stažení si nastavte takto:
+-   V editoru vyberte text odkazu a klikněte na **Odkaz**. Do pole **URL** vložte zkopírovaný symbol. Zvolte protokol **&lt;jiný&gt;**, potvrďte **OK** a šablonu uložte. V e-mailu tak bude odkaz, nikoli příloha.
 
 ![Odesílání e-booků a dalších souborů z FAPI samostatným e-mailem](/assets/articles/61180309de9c8a4b.png)
 
+![Uložení šablony zprávy](/assets/releases/2026-12-16/ulozit-sablonu.png)
+
+<a href="/assets/releases/2026-12-16/ulozit-sablonu.png" target="_blank" rel="noopener">Zvětšit obrázek: Uložení šablony zprávy</a>
 
 
 ### 2\. Přejděte do prodejního formuláře
 
--   V nabídce **Prodej → [Prodejní formuláře](https://web.fapi.cz/forms/?projectId=all)** otevřete formulář, přes který zákazníci objednávají e-book.
+-   V nabídce **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** otevřete formulář, přes který zákazníci objednávají e-book.
 -   Jděte do **kroku č. 4 Akce**
 
 

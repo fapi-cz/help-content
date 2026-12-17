@@ -13,7 +13,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/17-sablony-zprav
 order: 3
-updatedAt: 2026-10-30T10:18:21.833Z
+updatedAt: 2026-12-17T07:38:15.247Z
 legacyAnchors:
   - id: Jak-funguj-ablony-zprv-cqrkZ
     tag: h2
@@ -441,13 +441,25 @@ U souborů přidaných **k produktu** vložte do těla **E-mailu při zaplacení
 
 Následující možnost přidává soubor **přímo do šablony zprávy**, nikoli k produktu. Hodí se například pro volitelný samostatný e-mail.
 
-1️⃣ **V režimu úpravy šablony zpráv** klikněte na **„Přidat soubor“**.
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/message-template-sets/?projectId=all" target="_blank" rel="noopener">Šablony zpráv</a>** otevřete sadu a u e-mailové šablony klikněte na **Upravit**. V části **Produkt ke stažení** zvolte **Přidat soubor** a vyberte soubor.
 
-2️⃣ **Vyberte soubor** a **uložte ho** do aplikace.
+2. V řádku souboru můžete upravit jeho název bez přípony. Soubor nemusíte nahrávat znovu. **Změnit soubor** použijte, jen když chcete vybrat jiný soubor. Pod tlačítkem **Nastavení** u PDF najdete <a href="/article/146-ochrana-ebooku" target="_blank" rel="noopener">ochranu e-booku</a> a u videa <a href="/article/242-ochrana-videa" target="_blank" rel="noopener">přehrávání videa</a>.
 
-3️⃣ Pod uloženým souborem se zobrazí **zástupný symbol** ve tvaru `{file:ID}`. Pro popisný odkaz použijte tuto přesnou značku jako URL odkazu, například s textem **Stáhnout soubor**.
+   ![Název souboru a tlačítko Nastavení u videa v e-mailové šabloně](/assets/releases/2026-12-16/video-v-sablone.png)
 
-4️⃣ Šablonu uložte. Při odeslání e-mailu se symbol nahradí **URL pro stažení souboru**. Tento soubor není automaticky vázaný na zaplacení stejným způsobem jako soubor přidaný k produktu.
+   <a href="/assets/releases/2026-12-16/video-v-sablone.png" target="_blank" rel="noopener">Zvětšit obrázek: Název souboru a tlačítko Nastavení u videa v e-mailové šabloně</a>
+
+3. U souboru zkopírujte celý <a href="/article/335-zastupne-symboly-v-e-mailovych-sablonach-a-upominkach" target="_blank" rel="noopener">zástupný symbol</a> včetně čísla, například `{file:123}`. Vložte jej do pole **URL** u odkazu s vlastním textem, například **Stáhnout soubor**.
+
+   ![Přidat soubor a ikona pro zkopírování zástupného symbolu](/assets/releases/2026-12-16/znacka-souboru.png)
+
+   <a href="/assets/releases/2026-12-16/znacka-souboru.png" target="_blank" rel="noopener">Zvětšit obrázek: Přidat soubor a ikona pro zkopírování zástupného symbolu</a>
+
+4. Klikněte na **Uložit** a po opětovném otevření šablony zkontrolujte název i vložený symbol. Při odeslání e-mailu se symbol nahradí **URL pro stažení souboru**. Tento soubor není automaticky vázaný na zaplacení stejným způsobem jako soubor přidaný k produktu.
+
+![Uložení šablony zprávy](/assets/releases/2026-12-16/ulozit-sablonu.png)
+
+<a href="/assets/releases/2026-12-16/ulozit-sablonu.png" target="_blank" rel="noopener">Zvětšit obrázek: Uložení šablony zprávy</a>
 
 Pro **automatické odesílání vlastní e-mailové šablony** nastavte akci v prodejním formuláři. U šablony typu **E-mail při zaplacení objednávky** další akci na odeslání nenastavujete.
 
