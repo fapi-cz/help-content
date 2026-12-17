@@ -14,7 +14,7 @@ keywords:
   - Soubory ke stažení
 sourceUrl: https://napoveda.fapi.cz/article/146-ochrana-ebooku
 order: 107
-updatedAt: 2026-12-15T09:58:50Z
+updatedAt: 2026-12-17T07:38:15.247Z
 redirects: []
 legacyAnchors:
   - id: ochrana-pdf-v-sablone-zpravy
@@ -31,9 +31,9 @@ Ochranu e-booku zapnete **u konkrétního PDF v nastavení produktu**. FAPI do k
 2. V části **Soubory ke stažení** klikněte na **Přidat soubor** a vyberte PDF. Pokud už je v seznamu, nemusíte ho nahrávat znovu.
 3. Vedle názvu PDF klikněte na **Nastavení** a zaškrtněte **Povolit ochranu Ebooku**. Máte-li u produktu více PDF, nastavte ochranu pro každé zvlášť.
 
-   ![Přidat soubor a Nastavení u vybraného PDF v detailu produktu](/assets/releases/2026-11-26/produkt-pridat-soubor.png)
+   ![Přidat soubor a Nastavení u vybraného PDF v detailu produktu](/assets/releases/2026-12-16/nazev-produktu-soubor.png)
 
-   <a href="/assets/releases/2026-11-26/produkt-pridat-soubor.png" target="_blank" rel="noopener">Zobrazit soubory u produktu v plném rozlišení</a>
+   <a href="/assets/releases/2026-12-16/nazev-produktu-soubor.png" target="_blank" rel="noopener">Zobrazit soubory u produktu v plném rozlišení</a>
 
 4. Do pole **Číslo DRM stránky** zadejte, na které stránce mají být údaje kupujícího. Vyberte si jednu ze dvou možností:
 
@@ -59,7 +59,21 @@ Pro kontrolu otevřete produkt znovu a klikněte na **Nastavení** u stejného P
 
 Kvůli ochraně PDF přidaného k produktu nemusíte soubor nahrávat ještě do <a href="/article/17-sablony-zprav" target="_blank" rel="noopener">šablony zprávy</a>. Po zaplacení najde zákazník soubor na <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">přehledu objednávky</a> v části **Materiály ke stažení**, pokud objednávka není stornovaná. Chcete-li poslat odkaz také e-mailem, podívejte se na <a href="/article/303-odesilani-e-booku-a-dalsich-souboru-z-fapi-samostatnym-e-mailem" target="_blank" rel="noopener">možnosti doručení e-booku z FAPI</a>.
 
-**Máte stejné PDF nahrané i přímo v šabloně?** Jde o samostatnou kopii. Ochrana nastavená u produktu se na ni nepřenese. Pokud v e-mailu odkazujete na tuto kopii, zkontrolujte, že má v šabloně příponu **.pdf** psanou malými písmeny. U takového souboru zaškrtněte v šabloně **Povolit ochranu Ebooku**, nastavte umístění údajů a klikněte na **Uložit**. Při testu zkontrolujte i PDF stažené z odkazu v doručeném e-mailu.
+**Máte stejné PDF nahrané i přímo v šabloně?** Jde o samostatnou kopii. Ochrana nastavená u produktu se na ni nepřenese.
+
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/message-template-sets/?projectId=all" target="_blank" rel="noopener">Šablony zpráv</a>** otevřete sadu a u e-mailu klikněte na **Upravit**.
+2. V části **Produkt ke stažení** klikněte u PDF na **Nastavení**. Název můžete upravit bez přípony. FAPI pozná PDF i při nahrání souboru s příponou `.PDF`.
+3. Zaškrtněte **Povolit ochranu Ebooku**, nastavte umístění údajů a klikněte na **Hotovo**.
+
+   ![Ochrana PDF v šabloně a potvrzení tlačítkem Hotovo](/assets/releases/2026-12-16/pdf-volba.png)
+
+   <a href="/assets/releases/2026-12-16/pdf-volba.png" target="_blank" rel="noopener">Zvětšit obrázek: Ochrana PDF v šabloně a potvrzení tlačítkem Hotovo</a>
+
+4. Klikněte na **Uložit**. Znovu otevřete šablonu a zkontrolujte nastavení u stejného PDF. Při testu ověřte také PDF stažené z odkazu v doručeném e-mailu.
+
+![Uložení šablony zprávy](/assets/releases/2026-12-16/ulozit-sablonu.png)
+
+<a href="/assets/releases/2026-12-16/ulozit-sablonu.png" target="_blank" rel="noopener">Zvětšit obrázek: Uložení šablony zprávy</a>
 
 Před spuštěním prodeje si výsledek vyzkoušejte:
 
@@ -73,7 +87,7 @@ V chráněném PDF najdete také datum zaplacení a číslo objednávky s odkaze
 
 ## Jak ověřit nastavení v externím AI asistentovi
 
-Následující zadání vložte do chatu <a href="/article/320-co-je-mcp" target="_blank" rel="noopener">externího asistenta propojeného s FAPI přes MCP</a>. V tomto příkladu nepoužíváte vestavěný chat ve FAPI. Texty v hranatých závorkách nahraďte přesným názvem produktu a souboru včetně přípony.
+Následující zadání vložte do chatu <a href="/article/320-co-je-mcp" target="_blank" rel="noopener">externího asistenta propojeného s FAPI přes MCP</a>. V tomto příkladu nepoužíváte vestavěný chat ve FAPI. Texty v hranatých závorkách nahraďte přesným názvem produktu a souboru. Do zadání pro asistenta připojte k názvu PDF i příponu `.pdf`, do pole **Název souboru** ve FAPI ji nepište.
 
 :::tip
 **Úkol pro FAPILOTA**

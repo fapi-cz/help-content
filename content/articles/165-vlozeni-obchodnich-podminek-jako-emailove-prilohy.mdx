@@ -1,7 +1,7 @@
 ---
 title: Vložení obchodních podmínek jako emailové přílohy
 url: /article/165-vlozeni-obchodnich-podminek-jako-emailove-prilohy
-description: "FAPI umožňuje jednoduché zasílání obchodních podmínek jako přílohu emailu. Funkce je dostupná jen pro soubory typu PDF, maximální velikost je 2 MB. 1. Jděte do "
+description: Jak do e-mailové šablony přiložit PDF s obchodními podmínkami, upravit jeho název nebo nahradit dokument.
 category: Fakturace
 categorySlug: 6-fakturace
 categorySlugs:
@@ -13,21 +13,30 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/165-vlozeni-obchodnich-podminek-jako-emailove-prilohy
 order: 115
-updatedAt: 2026-12-03T09:10:50Z
+updatedAt: 2026-12-17T07:38:15.247Z
 ---
 FAPI umožňuje jednoduché zasílání obchodních podmínek jako přílohu emailu. Funkce je dostupná jen pro soubory typu PDF, maximální velikost je 2 MB.
 
-1\. Jděte do nabídky Prodej \> <a href="https://web.fapi.cz/message-template-sets/" target="_blank" rel="noopener">Šablony zpráv</a> \> vyberte sadu, kam chcete VOP vložit a klikněte na Upravit.
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/message-template-sets/?projectId=all" target="_blank" rel="noopener">Šablony zpráv</a>** klikněte u vybrané sady na **Upravit**.
 
-![Vložení obchodních podmínek jako emailové přílohy](/assets/articles/758d74f307561323.png)
+   ![Vložení obchodních podmínek jako emailové přílohy](/assets/articles/758d74f307561323.png)
 
-2\. Vyberte konkrétní šablonu zprávy, do které chcete PDF přílohu s obchodními podmínkami vložit a klikněte na Upravit. Přílohu můžete vložit do libovolného typu zprávy, ale obvykle to bude ten email, který je první zprávou od vás vůči zákazníkům.
+2. U e-mailu, ke kterému chcete přiložit PDF, klikněte na **Upravit**. Vyberte například e-mail při vystavení objednávky.
 
-![Vložení obchodních podmínek jako emailové přílohy](/assets/articles/940b72848afe7432.png)
+   ![Vložení obchodních podmínek jako emailové přílohy](/assets/articles/940b72848afe7432.png)
 
-3\. V okně úprav šablony zkontrolujte nebo vytvořte texty a v nejspodnější části stránky klikněte na PŘIDAT SOUBOR v sekci "Všeobecné obchodní podmínky". ![Vložení obchodních podmínek jako emailové přílohy](/assets/articles/dd7f6e73dd229d46.png)Otevřete se nové dialogové okno, ve kterém je potřeba vybrat umístění, ve kterém máte uložené PDF s aktuálním zněním obchodních podmínek. Po potvrzení výběru souboru se nahraje dokument do FAPI.
+3. V části **Všeobecné obchodní podmínky** klikněte na **Přidat soubor** a vyberte PDF. Nezaměňujte tuto část s polem **Produkt ke stažení** pro <a href="/article/17-sablony-zprav" target="_blank" rel="noopener">odkazy na soubory ve zprávě</a>.
 
-4\. Název nahraného souboru se zobrazí v řádku AKTUÁLNĚ NAHRANÝ SOUBOR. Případné novější aktualizace můžete v budoucnu v emailech nahradit smazáním staré přílohy a nahráním nového PDF souboru s aktuálním zněním OP.![Vložení obchodních podmínek jako emailové přílohy](/assets/articles/4fab6f9cfa4a9904.png)Nové nastavení šablony zprávy nezapomeňte uložit. Novou emailovou šablonu doporučujeme rovnou vyzkoušet testovací objednávkou.
+   ![Přidání PDF v části Všeobecné obchodní podmínky](/assets/releases/2026-12-16/pridat-podminky.png)
+
+   <a href="/assets/releases/2026-12-16/pridat-podminky.png" target="_blank" rel="noopener">Zvětšit obrázek: Přidání PDF v části Všeobecné obchodní podmínky</a>
+
+4. Název upravte přímo v poli vedle dokumentu. Příponu `.pdf` nedopisujte. Když chcete nahradit i samotné PDF, klikněte na **Změnit soubor** a vyberte novou verzi.
+5. Klikněte na **Uložit**. Šablonu znovu otevřete a zkontrolujte název. V <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">testovací objednávce</a> ověřte, že vám přijde e-mail se správným PDF v příloze.
+
+![Název přílohy, Změnit soubor a Uložit](/assets/releases/2026-12-16/nazev-podminek.png)
+
+<a href="/assets/releases/2026-12-16/nazev-podminek.png" target="_blank" rel="noopener">Zvětšit obrázek: Název přílohy, Změnit soubor a Uložit</a>
 
 Po nahrazení přílohy a uložení šablony se v dalších e-mailech vytvořených z této šablony použije nové PDF. **Již odeslané e-maily se zpětně nemění** – jejich přílohy nadále obsahují původní verzi obchodních podmínek.
 
