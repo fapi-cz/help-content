@@ -1,24 +1,57 @@
 ---
-title: Jak propojit FAPI s Google sheet
+title: Jak propojit FAPI s Google Sheets přes Make
 url: /article/220-jak-propojit-fapi-s-google-sheet
-description: "FAPI a Google sheet můžete propojit díky tomuto video návodu: Co k tomu budeme potřebovat? Účet ve FAPI Aplikaci Make Google sheet"
+description: Jak při vystavení objednávky ve FAPI přidat do tabulky Google Sheets nový řádek s e-mailem zákazníka a číslem faktury.
 category: Automatizace
 categorySlug: 202-automatizace
 categorySlugs:
   - 202-automatizace
 keywords:
   - Jak propojit FAPI s Google sheet
+  - Google Sheets
+  - Tabulky Google
+  - Make
+  - webhook
   - Automatizace
 sourceUrl: https://napoveda.fapi.cz/article/220-jak-propojit-fapi-s-google-sheet
 order: 216
-updatedAt: 2024-12-03T07:40:56Z
+updatedAt: 2026-12-21T10:35:16Z
 ---
-FAPI a Google sheet můžete propojit díky tomuto video návodu:
+Chcete mít objednávky z jednoho prodejního formuláře v tabulce? V Make si nastavíte scénář, který do Google Sheets přidá řádek s e-mailem zákazníka a číslem faktury. Spustí se při **vystavení objednávky**, nečeká tedy na zaplacení.
 
 <Video src="https://www.youtube.com/embed/9pGICUJvtkI" />
 
 ## Co k tomu budeme potřebovat?
 
--   Účet ve FAPI
--   [Aplikaci Make](https://www.make.com/en/register?pc=fapimake)
--   Google sheet
+- Ve FAPI si připravte prodejní formulář pro jednorázovou objednávku s platbou převodem. Pro ověření použijte samostatný formulář v <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovacím režimu</a>.
+- Pokud ještě nemáte účet v Make, [zaregistrujte se](https://www.make.com/en/register?pc=fapimake).
+- Pro nové <a href="/article/87-propojeni-aplikaci-pomoci-sluzby-integromat" target="_blank" rel="noopener">propojení Make s FAPI</a> otevřete ve FAPI **Můj účet → <a href="https://web.fapi.cz/account-settings/api-tokens?projectId=all" target="_blank" rel="noopener">API klíče</a>**. Klikněte na **Nový API klíč**, zadejte název aplikace a klikněte na **Uložit**. Připravte si zobrazené uživatelské jméno a <a href="/article/128-jak-ziskat-api-klic" target="_blank" rel="noopener">API klíč</a>. Klíč chraňte stejně jako heslo.
+- V Google Sheets vytvořte neveřejnou tabulku. Do buňky **A1** napište **E-mail** a do **B1** **Číslo faktury**. Přístup k tabulce dejte jen lidem, kteří údaje potřebují.
+
+## Jak nastavit scénář v Make
+
+1. Vytvořte nový scénář a jako první modul vyberte **FAPI – Sledovat notifikace faktury**. Vytvořte a pojmenujte webhook. Po uložení zkopírujte jeho adresu. Na tuto adresu bude FAPI posílat oznámení s ID faktury. Adresu nikde nezveřejňujte.
+2. Přidejte modul **FAPI – Získat data faktury**. Pro nové připojení k FAPI použijte uživatelské jméno pro API a místo hesla k účtu vložte API klíč. Vyberte vyhledávání podle **ID faktury** a do pole vložte ID z prvního modulu. Nepište sem číslo konkrétní faktury.
+3. Přidejte modul **Google Sheets – Add a Row**. Při prvním [připojení účtu Google](https://apps.make.com/google-sheets) zvolte **Create a connection** a poté **Sign in with Google**. Přihlaste se účtem, který může do tabulky zapisovat, a zkontrolujte požadovaná oprávnění před potvrzením.
+4. Vyberte cílovou tabulku a list. Při ručním zadání jako ve videu zkopírujte do **Spreadsheet ID** část adresy tabulky mezi `/d/` a `/edit`. Do **Sheet Name** napište přesný název záložky dole v tabulce, například **List 1**. Rozsah sloupců musí zahrnovat A i B.
+5. Ve videu se do sloupce **A** vkládá e-mail klienta a do sloupce **B** číslo faktury. Obě hodnoty vyberte z nabídky druhého modulu. Číslo faktury nezaměňte za ID nebo variabilní symbol.
+6. Scénář uložte a aktivujte.
+
+## Kam vložit adresu webhooku ve FAPI
+
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** klikněte u připraveného formuláře na **Upravit**.
+2. Na záložce **Akce** přejděte k <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">automatizačním pravidlům</a>. Použijte volný řádek nebo klikněte na **Přidat další událost**.
+3. Ve sloupci **Událost** vyberte **Vystavení objednávky** a ve sloupci **Akce** zvolte **spustit programový skript**. Pravidlo tak nastavíte pro celou objednávku, ne pro jednotlivé položky.
+4. Do pole **URL adresa programového skriptu** vložte adresu webhooku z prvního modulu v Make. Klikněte na **Uložit formulář**.
+
+## Jak ověřit zápis do tabulky
+
+:::caution
+I testovací objednávka může přidat řádek do skutečné tabulky. Před zkouškou proto zkontrolujte cílový list a použijte vlastní e-mail.
+:::
+
+1. Otevřete připravený formulář. Samotné zobrazení formuláře nemá přidat řádek.
+2. Odešlete <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">testovací objednávku</a> s platbou převodem. Platbu neposílejte.
+3. Po zpracování scénáře porovnejte nový řádek s dokladem ve FAPI. Ve sloupci **A** má být váš e-mail a ve sloupci **B** číslo vystavené faktury.
+
+Pokud řádek chybí, ověřte, <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">zda se u dokladu spustila akce</a>. V Make potom zkontrolujte, jestli první modul přijal ID faktury a jestli poslední modul zapisuje do správného listu.
