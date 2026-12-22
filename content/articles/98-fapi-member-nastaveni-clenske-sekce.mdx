@@ -19,7 +19,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/98-fapi-member-nastaveni-clenske-sekce
 order: 15
-updatedAt: 2026-07-13T09:39:39Z
+updatedAt: 2026-12-22T08:20:07Z
 ---
 # Jak vytvořit členskou sekci?
 
@@ -144,11 +144,13 @@ K tomu v pluginu slouží E-mailové šablony. Najdete je v **FAPI Member -\> Č
 
 ![FAPI Member: Nastavení členské sekce ve Wordpress](/assets/articles/a5bd05f52b921e03.png)
 
-Plugin obsahuje tyto přednastavené e-mailové šablony:
+Při <a href="/article/99-fapi-member-zakladani-clenstvi" target="_blank" rel="noopener">automatickém založení členství přes FAPI</a> záleží na tom, zda už zákazník má na vašem webu účet a členství. Pro jednu vybranou sekci nebo úroveň zkontrolujte odpovídající šablonu:
 
--   **E-mail po registraci do sekce** je 1. e-mail, který se zasílá klientovi v momentě, kdy se mu vytvoří přístup na váš web a do vaší první členské sekce.
--   **E-mail po prodloužení členství v sekci** se zasílá vždy, když je klientovi prodlouženo členství v sekci.
--   **E-mail po přidaní do sekce** se zasílá v momentě, kdy klient u vás již má založený účet a je mu zpřístupněna další členská sekce.
+- **E-mail po registraci do sekce** – zákazníkovi právě vznikl účet.
+- **E-mail po přidání do sekce** – účet už měl, ale ve vybrané sekci nebo úrovni dosud neměl záznam o členství.
+- **E-mail po prodloužení členství v sekci** – zákazník už měl ve vybrané sekci nebo úrovni záznam o členství.
+
+Pokud jste vybrali úroveň, FAPI Member použije nejdřív její šablonu. Když pro daný typ zprávy chybí, hledá ji v nadřazené sekci. Pokud ji nenajde ani tam, nepředá zprávu WordPressu k odeslání. Ve formuláři musí být u akce zapnuté také zasílání e-mailu.
 
 ### **E-mail po registraci do sekce** 
 
