@@ -1,0 +1,171 @@
+---
+title: "EET 2.0 ve FAPI: časté dotazy a řešení potíží"
+url: /article/eet-2-0-caste-dotazy-a-reseni-potizi
+description: Odpovědi na nejčastější otázky k EET 2.0 ve FAPI. Kdo musí evidovat, proč FAPI neeviduje automaticky, co dělat při chybě, pozdní evidenci, vratce nebo vypršeném certifikátu.
+category: Často kladené dotazy (FAQ)
+categorySlug: 105-casto-kladene-dotazy-faq
+categorySlugs:
+  - 105-casto-kladene-dotazy-faq
+  - 6-fakturace
+keywords:
+  - EET 2.0
+  - evidence tržeb
+  - časté dotazy
+  - Evidovat do EET
+  - pokladní certifikát
+  - potvrzovací kód POK
+order: 361
+updatedAt: 2026-12-22T20:27:00.000Z
+redirects: []
+---
+Krátké odpovědi na otázky, které se k nové evidenci tržeb (EET 2.0) ve FAPI objevují nejčastěji. Podrobné postupy jsou v samostatných návodech:
+
+- <a href="/article/eet-2-0-ktere-platby-evidovat-a-ktere-ne" target="_blank" rel="noopener">EET 2.0: které platby evidovat a které ne</a>
+- <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">EET 2.0: propojení FAPI s evidencí tržeb</a>
+- <a href="/article/eet-2-0-evidence-dokladu-do-eet" target="_blank" rel="noopener">EET 2.0: evidence dokladu do EET</a>
+
+:::note
+Odpovědi k zákonu vycházejí ze zákona č. 180/2026 Sb. a ze zveřejněných výkladů finanční správy známých k 21. 12. 2026. Nenahrazují daňové poradenství.
+:::
+
+## Povinnost evidovat
+
+### Prodávám jen online přes prodejní formulář. Musím evidovat?
+
+Podle informací finanční správy ne. Platby přes platební bránu, QR kódem na webu nebo převodem podle faktury probíhají na dálku a evidenci nepodléhají. Propojení s EET pak ve FAPI nastavovat nemusíte.
+
+Evidence se vás začne týkat ve chvíli, kdy přijmete platbu při osobním kontaktu nebo ve své provozovně, například hotově na semináři nebo kartou přes terminál na akci. Přehled situací je v článku <a href="/article/eet-2-0-ktere-platby-evidovat-a-ktere-ne" target="_blank" rel="noopener">EET 2.0: které platby evidovat a které ne</a>.
+
+### Proč FAPI neeviduje tržby automaticky?
+
+Evidenci nepodléhá doklad, ale konkrétní platba, a rozhoduje, kde a jak ji zákazník provedl. To FAPI z dokladu spolehlivě nepozná. Proto evidenci vždy spouštíte vy tlačítkem **Evidovat do EET** v detailu uhrazeného dokladu, případně přes API nebo MCP.
+
+### Mohu pro jistotu evidovat i platby, které evidovat nemusím?
+
+Ano. Finanční správa uvádí, že dobrovolnou evidenci nebude rozporovat. Dejte jen pozor, abyste stejnou platbu neodeslali vícekrát. FAPI vás před tím chrání a druhou evidenci stejné platby odmítne.
+
+### Zákazník zaplatil kartou kurýrovi nebo přes platební odkaz u pultu. Co s tím?
+
+To jsou sporné případy, ke kterým chybí jednoznačné oficiální stanovisko. U platby kartou kurýrovi nebo na výdejním místě dopravce směřují zdroje spíše k tomu, že se u prodejce neeviduje. U platebního odkazu zaplaceného na telefonu při osobním převzetí naopak důvodová zpráva k zákonu říká, že o kontaktní platbu jde. Podrobnosti jsou v části <a href="/article/eet-2-0-ktere-platby-evidovat-a-ktere-ne#sporne-a-neoverene-pripady" target="_blank" rel="noopener">Sporné a neověřené případy</a>. Postup doporučujeme probrat s daňovým poradcem.
+
+### Platí původní EET z let 2016–2022?
+
+Ne. Původní povinnost byla zrušena k 1. 1. 2023. EET 2.0 je nový zákon účinný od 1. 1. 2027 a ve FAPI má vlastní nastavení. Viz také <a href="/article/24-elektronicka-evidence-trzeb-eet" target="_blank" rel="noopener">Elektronická evidence tržeb (EET)</a>.
+
+## Nastavení propojení
+
+### V přehledu propojení nevidím řádek EET.
+
+Propojení je dostupné jen účtům s českou fakturační adresou. Zkontrolujte stát v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>.
+
+### Kde vezmu certifikát a číslo evidenční jednotky?
+
+Obojí získáte v Daňové informační schránce plus (DIS+) na portálu MOJE daně. Nejdřív oznámíte evidenční jednotku a poté si ve Správě pokladních certifikátů EET vytvoříte a stáhnete certifikát. Postup je v části <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb#nez-zacnete" target="_blank" rel="noopener">Než začnete</a>.
+
+### Je v pořádku nahrát certifikát do FAPI?
+
+Ano. Finanční správa ve své metodice uložení certifikátu u provozovatele cloudové služby připouští. Odpovědnost za řádnou a včasnou evidenci ale zůstává na vás. FAPI certifikát i soukromý klíč ukládá šifrovaně a po uložení je nelze zobrazit ani stáhnout. Certifikát ani jeho heslo nezapisuje v čitelné podobě ani do provozních záznamů.
+
+### Co se stane, když certifikát vyprší?
+
+FAPI přestane evidence do EET odesílat. Záznam na dokladu skončí ve stavu **Zamítnuto** s důvodem **Platnost pokladního certifikátu vypršela, evidence proto nebyla do EET odeslána. Nahrajte v propojení s EET nový certifikát a evidenci odešlete znovu.**
+
+Pokladní certifikát platí 366 dnů a FAPI ho samo neobnovuje. Jeho platnost ale hlídá. Konec platnosti najdete na stránce propojení v údaji **Platnost certifikátu do**. V posledních 30 dnech platnosti se v přehledu propojení zobrazuje text **Certifikát vyprší** s datem a po vypršení text **Certifikát vypršel**. Ve zvonečku vás FAPI upozorní 30 a 7 dnů před koncem platnosti a znovu po vypršení. Upozornění vzniká ve chvíli, kdy FAPI s propojením pracuje, například při evidenci dokladu nebo při otevření přehledu propojení. Termín si proto pro jistotu poznamenejte i do kalendáře.
+
+Nový certifikát nahrajte předem podle části <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb#platnost-a-vymena-certifikatu" target="_blank" rel="noopener">Platnost a výměna certifikátu</a>. Zamítnuté evidence FAPI po výměně samo neodešle, odešlete je na dokladu tlačítkem **Odeslat znovu**.
+
+### Mohu mít víc evidenčních jednotek nebo pokladen?
+
+V jednom účtu FAPI zatím ne. Účet má jedno propojení s EET s jedním certifikátem, jednou evidenční jednotkou a jedním označením pokladního zařízení.
+
+### Jak si evidenci vyzkouším nanečisto?
+
+Samotné spojení ověříte uložením propojení tlačítkem **Uložit a ověřit**. FAPI při něm pošle zprávu v ověřovacím režimu, která se jako tržba neeviduje.
+
+Celý postup včetně odeslání z dokladu si můžete vyzkoušet v možnosti **Testovací prostředí (playground)**. Vyžaduje testovací certifikát finanční správy. FAPI v ní neporovnává DIČ na dokladu s DIČ z certifikátu, takže evidenci vyzkoušíte na vlastních dokladech. Záznamy jsou označené **TEST**, nejsou evidencí podle zákona a pozdější ostrou evidenci stejného dokladu neblokují. Více v části <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb#ostry-provoz-nebo-testovaci-prostredi" target="_blank" rel="noopener">Ostrý provoz, nebo testovací prostředí</a>.
+
+## Evidence dokladu
+
+### Na dokladu nevidím tlačítko Evidovat do EET.
+
+Nejdřív se podívejte, zda v detailu dokladu vidíte řádek **EET**.
+
+**Řádek tam není.** Zkontrolujte, že:
+
+- účet má uložené propojení s EET,
+- účet i dodavatel na dokladu mají českou adresu,
+- doklad je vystavený, tedy má číslo.
+
+**Řádek tam je, ale bez tlačítka.** FAPI v něm uvádí důvod:
+
+- **Doklad není uhrazený. Do EET se eviduje až přijatá platba, doklad proto nejprve označte jako zaplacený.** Doklad označte jako zaplacený a tlačítko se objeví.
+- **Zálohovou fakturu do EET evidovat nelze. Zaevidujte doklad o přijetí platby nebo daňový doklad, který k ní po zaplacení vznikne.** Postup je v části <a href="/article/eet-2-0-evidence-dokladu-do-eet#zalohova-faktura-doklad-o-platbe-a-faktura" target="_blank" rel="noopener">Zálohová faktura, doklad o platbě a faktura</a>.
+- **Doklad je stornovaný, do EET ho proto evidovat nelze.**
+- **Platba, kterou tento opravný daňový doklad vrací, nemá potvrzenou evidenci v EET, vratka se proto do EET neeviduje.** Vratku lze evidovat jen k platbě, která má potvrzenou evidenci.
+- **Účet nemá propojení s EET. Nejprve ho nastavte v Nastavení → Propojení aplikací.** Propojení bylo odebráno. Tlačítkem **Nastavit propojení** přejdete na přehled propojení.
+
+Pokud v řádku žádný důvod není, ověřte, že máte aktivní tarif a dostatečné oprávnění k práci s doklady.
+
+### Platbu se nepodařilo zaevidovat včas. Co teď?
+
+Kontaktní platba se má evidovat nejpozději při jejím přijetí. Povinnost tržbu odeslat trvá i poté, takže ji zaevidujte co nejdřív a uveďte skutečný čas přijetí platby. Pozdní odeslání je ale porušením zákona, za které lze uložit pokutu.
+
+Finanční správa veřejně přislíbila, že v lednu 2027 poběží pilotní režim bez sankcí. V zákoně to není, jde o příslib.
+
+### Evidence zůstala ve stavu Čeká na potvrzení. Mám ji odeslat znovu?
+
+Novou evidenci nevytvářejte. FAPI stejné údaje odesílá znovu automaticky, dokud EET neodpoví: poprvé po minutě, pak v prodlužujících se rozestupech, nejdéle po hodině. Okamžitý pokus můžete vyvolat tlačítkem **Odeslat znovu**.
+
+Pokud evidence čeká déle než 24 a pak déle než 48 hodin od prvního pokusu, FAPI vás na to upozorní ve zvonečku. Tyto hranice nejsou zákonné lhůty. Zákon pro případ výpadku ukládá tržbu odeslat bezodkladně po jeho odstranění, nejpozději do 48 hodin od uskutečnění tržby, a povinnost ji odeslat trvá i potom.
+
+### Evidence je ve stavu Zamítnuto. Co mám dělat?
+
+O zamítnutí vás FAPI upozorní ve zvonečku a upozornění vás zavede na doklad. V části **Evidence EET** je ve sloupci **Stav** pod stavem důvod i postup nápravy. U příčin v propojení, například u vypršeného certifikátu, je tam i odkaz **Nastavení propojení s EET**. Odstraňte příčinu a klikněte na **Odeslat znovu**. Zamítnutou evidenci FAPI samo znovu neodesílá. Přehled důvodů je v části <a href="/article/eet-2-0-evidence-dokladu-do-eet#duvody-odmitnuti-a-co-s-nimi" target="_blank" rel="noopener">Důvody odmítnutí a co s nimi</a>.
+
+### V EET je zaevidovaný špatný doklad nebo špatná částka.
+
+Odeslaný záznam nelze upravit. V části **Evidence EET** použijte u potvrzeného záznamu tlačítko **Stornovat evidenci**. FAPI odešle záznam s opačnou částkou a platbu pak můžete zaevidovat znovu správně.
+
+### Zákazník vrátil zboží a vracím mu peníze.
+
+Vystavte opravný daňový doklad a v jeho detailu klikněte na **Evidovat vratku do EET**. Opravný daňový doklad kvůli tomu nemusíte označovat jako zaplacený. Tlačítko FAPI nabídne jen tehdy, když má původní platba potvrzenou evidenci. Jinak je v řádku **EET** místo něj důvod. Pokud původní platba evidovaná nebyla nebo peníze vracíte převodem na účet, vratku podle metodiky finanční správy evidovat nemusíte.
+
+### Mám zálohovou fakturu. Který doklad evidovat?
+
+Zálohovou fakturu samotnou evidovat nelze. Když zálohu přijmete hotově nebo osobně kartou, označte zálohovou fakturu jako zaplacenou a zaevidujte doklad, který FAPI k této úhradě vystaví, tedy doklad o přijetí platby nebo daňový doklad.
+
+Doklad o přijetí platby a faktura vystavená ze stejné zálohy popisují stejnou platbu. Zaevidujte jen jeden z nich, druhou evidenci FAPI odmítne. Splátky jsou samostatné doklady a evidují se každá zvlášť.
+
+### Mohu doklad zaevidovat předem, ještě před zaplacením?
+
+Ve FAPI ne. Zákon evidenci předem u dostatečně určité tržby dovoluje, FAPI ale eviduje až uhrazený doklad. Doklad proto označte jako zaplacený ve chvíli, kdy platbu přijímáte, a hned poté ji zaevidujte. Výjimkou je opravný daňový doklad, u kterého se eviduje vratka a který uhrazený být nemusí.
+
+### Zaevidovaný doklad bylo potřeba upravit nebo smazat.
+
+FAPI evidenci v EET samo neopraví ani nestornuje. Pokud se změnila částka nebo doklad neměl být evidován, použijte **Stornovat evidenci** a platbu případně zaevidujte znovu. Storno proveďte dřív, než doklad smažete.
+
+Při mazání dokladu s potvrzenou evidencí na to FAPI upozorní přímo v potvrzení smazání: **Doklad je zaevidovaný v EET. Smazáním dokladu se záznam z EET neodstraní, evidence tam zůstane.** Smazat ho můžete, záznam v EET ale zůstane. Doklad, jehož evidence čeká na potvrzení, smazat nelze, dokud ji EET nepotvrdí nebo nezamítne. Podrobnosti jsou v části <a href="/article/eet-2-0-evidence-dokladu-do-eet#storno-chybne-evidence" target="_blank" rel="noopener">Storno chybné evidence</a>.
+
+### Lze zaevidovat víc dokladů najednou?
+
+Ne. Hromadná evidence zatím není k dispozici. Každý doklad evidujete z jeho detailu, případně jednotlivě přes API nebo MCP.
+
+### Lze zaevidovat jinou částku než celkovou částku dokladu?
+
+Ne. FAPI vždy odesílá celkovou částku dokladu v Kč včetně DPH. Částečnou úhradu dokladu takto samostatně zaevidovat nelze.
+
+### Tiskne se potvrzovací kód (POK) na fakturu?
+
+Ne. POK najdete v detailu dokladu v části **Evidence EET**. Zákon o evidenci tržeb neukládá vystavit účtenku ani uvádět POK na dokladu.
+
+### Kde uvidím, co už je zaevidované?
+
+Ve FAPI v detailu každého dokladu v části **Evidence EET** a v jeho <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">Historii změn</a>. Souhrny zaevidovaných tržeb má podle finanční správy poplatník k dispozici také v DIS+ na portálu MOJE daně.
+
+### U záznamu je označení TEST. Co to znamená?
+
+Záznam byl odeslán do testovacího prostředí EET. **Nejde o evidenci tržeb podle zákona.** Pro skutečnou evidenci přepněte propojení na **Ostrý provoz** s certifikátem ze svého portálu MOJE daně a platbu zaevidujte znovu. Testovací záznam tomu nebrání.
+
+### Kam se obrátit, když si nevím rady?
+
+S nastavením a chybami ve FAPI <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> a uveďte číslo dokladu a přesné znění chyby. Certifikát ani jeho heslo neposílejte. S otázkou, zda konkrétní platba evidenci podléhá, se obraťte na svého daňového poradce nebo na finanční správu. Kontakty jsou na webu [eet.gov.cz](https://eet.gov.cz/).
