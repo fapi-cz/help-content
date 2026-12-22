@@ -17,7 +17,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/351-jak-nastavit-a-pouzivat-qr-kody-ve-fapi
 order: 306
-updatedAt: 2026-12-03T08:17:00Z
+updatedAt: 2026-12-22T08:20:07Z
 legacyAnchors:
   - id: Jak-QR-platba-funguje-6frG8
     tag: h2
@@ -153,6 +153,8 @@ FAPI sestaví QR kód z platebních údajů uložených na konkrétním dokladu.
 - měnu,
 - variabilní symbol,
 - název příjemce, pokud je vyplněný.
+
+V českém QR kódu **SPAYD** je variabilní symbol v samostatném poli a zároveň ve zprávě pro příjemce. Například pro variabilní symbol `123` vloží FAPI do zprávy `VS:123`. U QR kódu pro úhradu objednávky vlastní text zprávy nenastavíte. Poznámka z faktury se do ní nepřenáší.
 
 V SEPA QR kódu se variabilní symbol předává v textu zprávy jako `VS:` následované symbolem. Nejde o samostatné pole variabilního symbolu; datum splatnosti, specifický ani konstantní symbol tento formát nepřenáší.
 

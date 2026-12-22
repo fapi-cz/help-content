@@ -13,7 +13,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/152-vlozeni-prodejniho-formulare-do-prodejnich-stranek-fapi
 order: 93
-updatedAt: "2026-12-17T06:17:18.876914+00:00"
+updatedAt: 2026-12-22T08:20:07Z
 legacyAnchors:
   - id: Kdy-vyut-prodejn-strnky-ve-FAPI-xmSPY
     tag: h2
@@ -499,5 +499,12 @@ Změna DNS přesměruje celý zadaný název domény. Pokud na něm už běží 
 
 1. Ve správě DNS své domény nastavte přesně směrovací a ověřovací TXT záznamy zobrazené ve FAPI. Neaktivované propojení se po 2 dnech od přidání začne odpojovat, proto záznamy nastavte v této lhůtě.
 2. Ve <a href="https://web.fapi.cz/page-domains/" target="_blank" rel="noopener">Vlastních doménách pro AI stránky</a> sledujte stav. FAPI po ověření DNS automaticky připravuje HTTPS; dokončení označuje stav **Aktivní – HTTPS připravené**.
+
+Co zkontrolovat podle sloupce **Stav**:
+
+- **Čekáme na ověřovací TXT záznam** – porovnejte název i hodnotu záznamu TXT ve správě DNS s údaji ve FAPI. Tento stav uvidíte i hned po připojení domény.
+- **Doména zatím nesměřuje na FAPI** – ověřovací záznam už FAPI našlo. Zkontrolujte typ a cíl směrovacího záznamu podle řádku své domény. Pokud FAPI uvádí **A**, ověřte, že pro stejný název nemáte ještě jinou adresu A nebo záznam AAAA. Pokud uvádí **CNAME**, porovnejte cílový název.
+- **DNS se nepodařilo načíst. Ověření zopakujeme.** – FAPI nemohlo záznamy načíst. Stav zkontrolujte znovu později.
+- **Připravujeme HTTPS** – kontrola DNS proběhla úspěšně. Vyčkejte na aktivaci. Hláška **HTTPS zatím není dostupné. Zkusíme to znovu.** znamená, že se příprava nezdařila a FAPI ji zkusí znovu.
 
 Připravené HTTPS ještě neznamená zveřejněný obsah. Stránku je potřeba samostatně zveřejnit v AI editoru tlačítkem **Zveřejnit stránku** a potom otevřít její veřejný odkaz a zkontrolovat obsah i vložený formulář.

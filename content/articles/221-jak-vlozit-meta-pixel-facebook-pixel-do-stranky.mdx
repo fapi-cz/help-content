@@ -11,7 +11,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/221-jak-vlozit-meta-pixel-facebook-pixel-do-stranky
 order: 148
-updatedAt: 2026-07-13T11:07:26Z
+updatedAt: 2026-12-22T08:20:07Z
 legacyAnchors:
   - id: 1-Zskn-Meta-Pixelu-s7Qpa
     tag: h2
@@ -72,11 +72,18 @@ Pixel se vkládá **do hlavičky webu (\<head\>)** **na všech stránkách**, kd
 Meta Pixel mějte nasazený na webu i v případě, že používáte Conversion API (CAPI). Pixel na webu pomáhá Metě správně párovat návštěvy a měření/optimalizace pak fungují lépe.
 :::
 
+**Které události vyvolá FAPI i bez vlastního konverzního kódu?**
+
+- U <a href="/article/192-dvoukrokovy-prodejni-formular" target="_blank" rel="noopener">dvoukrokového formuláře</a> vyvolá FAPI při přechodu z prvního kroku do druhého událost `Lead`, pokud je v okně formuláře dostupný Meta Pixel. Při přesměrování po prvním kroku se na tuto událost nespoléhejte. Jde o získání kontaktu, ne o nákup.
+- Pokud máte ve formuláři vyplněné **Facebook Pixel ID**, na interní děkovací stránce FAPI vyvolá `PageView` a po načtení měřicího skriptu FAPI a dat objednávky také `Purchase`. **Tato událost nepotvrzuje zaplacení.** Při přesměrování na vlastní děkovací stránku zkontrolujte měření přímo na ní.
+
+Než přidáte vlastní <a href="/article/144-konverzni-kody" target="_blank" rel="noopener">konverzní kód</a>, ověřte při <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">zkušební objednávce</a>, zda už stejnou událost neměříte. Pokud používáte i <a href="/article/226-propojeni-fapi-s-facebook-conversion-api" target="_blank" rel="noopener">Facebook Conversion API</a>, zkontrolujte u nákupu shodu Pixel ID a identifikátoru události (Event ID). Pro `Purchase` používá FAPI v obou případech jako Event ID variabilní symbol objednávky.
+
 ## **Varianty nasazení Meta Pixelu**
 
 ### **✅ Varianta A: Přímé vložení do HTML**
 
-Vlož kód pixelu **před \</head\>**:
+Vložte kód pixelu **před \</head\>**:
 
 ```text
 <!-- Meta Pixel Code -->
@@ -96,7 +103,7 @@ fbq('track', 'PageView');
 ```
 
 :::danger
-**PIXEL\_ID** nahraď te **svým ID**.
+**PIXEL\_ID** nahraďte **svým ID**.
 :::
 
 ## **Ověření, že Meta Pixel funguje**
@@ -104,7 +111,7 @@ fbq('track', 'PageView');
 ### **Meta pixel Helper**
 
 -   Nainstalujte rozšíření **Meta pixel Helper (Chrome)**
--   Otevři stránku
+-   Otevřete stránku
 
 **Zkontrolujte:**
 

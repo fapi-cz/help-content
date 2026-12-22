@@ -17,20 +17,20 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/99-fapi-member-zakladani-clenstvi
 order: 38
-updatedAt: 2026-07-13T09:52:52Z
+updatedAt: 2026-12-22T08:20:07Z
 ---
 ##  Jak vygeneruji přístupy do členské sekce?
 
 Hlavní výhodou FAPI pluginu ve spolupráci s FAPI aplikací je možnost vytvářet automaticky přístupy po zaplacení objednávky. Aby se tak stalo, je zapotřebí dvou věcí:
 
--   [Propojit FAPI Member s aplikací FAPI](/article/97-fapi-member-propojeni-s-fapi)
--   [Mít vytvořenou alespoň jednu členskou sekci](/article/98-fapi-member-nastaveni-clenske-sekce)
+-   <a href="/article/97-fapi-member-propojeni-s-fapi" target="_blank" rel="noopener">Propojit FAPI Member s aplikací FAPI</a>
+-   <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">Mít vytvořenou alespoň jednu členskou sekci</a>
 
-Pokud máte již [FAPI Member propojený s FAPI](/article/97-fapi-member-propojeni-s-fapi) a [členskou sekci vytvořenou](/article/98-fapi-member-nastaveni-clenske-sekce), můžete přejít k nastavení automatizace celého procesu.  
+Pokud máte již <a href="/article/97-fapi-member-propojeni-s-fapi" target="_blank" rel="noopener">FAPI Member propojený s FAPI</a> a <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">členskou sekci vytvořenou</a>, můžete přejít k nastavení automatizace celého procesu.  
 
-Přejděte do záložky **“Prodej”** a editujte svůj stávající, nebo vytvořte nový prodejní FAPI formulář. 
+V nabídce **Prodej →** <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a> otevřete svůj formulář nebo vytvořte nový.
 
-V editaci formuláře přejděte do kroku č.4 **“Akce”**. V dolní tabulce zvolte událost **“zaplacení objednávky”**. V druhém sloupci zvolte **“přidat do členské sekce FAPI Member”**. 
+Na záložce **Akce** vyberte událost **Zaplacení objednávky** a akci **přidat do členské sekce FAPI Member**.
 
 Nyní se vám objeví další roletka, kde vyberete požadovanou sekci/úroveň, kam chcete uživatele přidávat. V poli níže můžete zvolit, zda má být přístup časově omezen. 
 
@@ -40,12 +40,16 @@ Když pole necháte prázdné, bude členství časově neomezené.
 
 ![FAPI Member: Zakládání členství](/assets/articles/6fa54bdbea2f2ace.png)
 
-:::tip
-V tomto případě jsme tedy nastavili následující: „Jestliže někdo uskuteční objednávku přes tento formulář, tak na základě události **zaplacení objednávky** se provede akce **vytvoření přístupů** uživateli na zadanou e-mailovou adresu”. Po vytvoření člena v členské sekci, přijdou klientovi přístupy do členské sekce na e-mail, který vyplnil v objednávce.
-:::
+Formulář uložte. Po zaplacení objednávky se spustí nastavená akce. Vznik členství ale sám o sobě nepotvrzuje doručení e-mailu.
+
+**Členství vzniklo, ale e-mail nedorazil?**
+
+1. U akce zkontrolujte volbu **Zaslat email s přihlašovacími údaji**. Pokud ji vypnete, členství může vzniknout i bez e-mailu. Volba se týká i zpráv o přidání do sekce a prodloužení členství.
+2. Ve WordPressu ověřte <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">e-mailovou šablonu pro danou sekci nebo úroveň</a>. Pro nový účet potřebujete zprávu po registraci. U stávajícího účtu zkontrolujte zprávu po přidání nebo prodloužení členství. Bez odpovídající šablony FAPI Member zprávu nepředá k odeslání.
+3. Po úpravě nastavení změny uložte a při <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">testovací objednávce</a> ověřte zvlášť přístup a doručení zprávy. Pokud členství vzniklo a nastavení odpovídá, zkontrolujte i složku se spamem a odesílání pošty ve WordPressu.
 
 :::danger
 **Poznámka k doručování e-mailů (SMTP)**
 
-Ve výchozím nastavení WordPressu je odesílání e-mailů z FAPI Memberu funkční – tedy není nutné ihned nic nastavovat. Přesto **pro vyšší doručitelnost a jistotu, že e-maily neskončí ve spamu**, doporučujeme nastavit vlastní SMTP připojení přes specializovaný plugin (např. WP Mail SMTP) a propojit jej s vaší e-mailovou službou (např. Gmail, MailerSend, Sendinblue apod.).
+Pokud máte potíže s doručováním zpráv z WordPressu, můžete nastavit vlastní SMTP připojení přes specializovaný plugin (například WP Mail SMTP). Samotné nastavení SMTP nenahradí chybějící šablonu ani nezapne odesílání u akce.
 :::
