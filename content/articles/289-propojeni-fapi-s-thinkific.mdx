@@ -1,7 +1,7 @@
 ---
 title: Propojení FAPI s Thinkific
 url: /article/289-propojeni-fapi-s-thinkific
-description: Platforma Thinkific slouží k prodeji a správě online kurzů. Přímá integrace mezi FAPI a Thinkific není dostupná, ale je možné propojení pomocí automatizačních n
+description: Jak po zaplacení kurzu ve FAPI předat údaje do Thinkific přes Make nebo Zapier a ověřit, že se student dostane do správného kurzu.
 category: Automatizace
 categorySlug: 202-automatizace
 categorySlugs:
@@ -17,7 +17,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/289-propojeni-fapi-s-thinkific
 order: 281
-updatedAt: 2025-12-10T09:10:19Z
+updatedAt: 2026-12-27T08:38:41Z
 legacyAnchors:
   - id: -Co-k-tomu-potebujete-nLjCA
     tag: h2
@@ -50,54 +50,47 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 5
 ---
-Platforma **Thinkific** slouží k prodeji a správě online kurzů. Přímá integrace mezi FAPI a Thinkific **není dostupná**, ale je možné propojení **pomocí automatizačních nástrojů**, které umožní například:
-
--   Po zaplacení přes FAPI **automaticky vytvořit uživatele v Thinkific**
--   Uživatelům **přidělit přístup** ke konkrétním kurzům
+FAPI nemá přímé propojení s **Thinkific**. Pokud chcete zákazníkovi po zaplacení zpřístupnit kurz, můžete obě služby propojit přes **Make** nebo **Zapier**. V automatizaci nastavte i **zápis do kurzu**. Samotné založení účtu v Thinkific nestačí.
 
 ## Co k tomu potřebujete
 
--   **FAPI** – slouží pro vytvoření objednávky, zaplacení a fakturaci
-
-    **Thinkific** – platforma, kam chcete přidělit přístup po zaplacení
-
-    Automatizační nástroj:
-
-    -   ✅ **Zapier** – má přímé napojení na Thinkific
-    -   ✅ **Make.com (dříve Integromat)** – má oficiální modul pro FAPI
-
+- Ve FAPI <a href="/article/44-prodejni-formular" target="_blank" rel="noopener">prodejní formulář</a> s <a href="/article/43-produkty" target="_blank" rel="noopener">produktem</a> pro daný kurz. Každému produktu dejte vlastní kód.
+- V Thinkific připravený kurz. V tomto příkladu kupuje zákazník kurz pro sebe, proto pro zápis použijete jeho jméno, příjmení a e-mail. Tyto údaje si ve formuláři vyžádejte.
+- Účet v [Make](#make-com) nebo [Zapieru](#zapier). Ověřte si, že vaše tarify umožňují propojit všechny tři služby a zapisovat studenty do kurzu.
 
 ## Jak propojení funguje
 
-1.  **Zákazník objedná kurz přes FAPI formulář**
+Například prodáváte kurz **Základy focení** a e-book. Pokud si zákazník koupí jen e-book, nemá získat přístup ke kurzu. Proto ve FAPI navažte akci na **zaplacení konkrétní položky**, ne celé objednávky.
 
-    **Po zaplacení** FAPI odešle informaci (webhook)
+1. V Make nebo Zapieru si připravte webhook a zkopírujte jeho adresu. Na ni bude FAPI posílat oznámení. Adresu nezveřejňujte.
+2. Ve FAPI otevřete **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** a upravte formulář, přes který kurz prodáváte. Na záložce <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">Akce</a> klikněte na **Přidat další událost**. Zvolte **Zaplacení položky** a vyberte **Základy focení**.
+3. Vyberte akci **spustit programový skript**. Do pole **URL adresa programového skriptu** vložte adresu z prvního kroku a klikněte na **Uložit formulář**.
+4. V automatizaci použijte **ID faktury** z oznámení k načtení údajů z FAPI. Samotné oznámení neobsahuje jméno ani e-mail. Nastavte podmínku, aby automatizace pokračovala jen u zaplaceného dokladu s kódem daného produktu.
+5. Pro zápis do kurzu **Základy focení** použijte jméno, příjmení a e-mail zákazníka z dokladu. Pokud některý údaj chybí, zápis pozastavte, dokud ho od zákazníka nezískáte. Automatizaci uložte a zapněte.
 
-    Pomocí **Zapieru nebo Make** se vytvoří scénář, který:
-
-    -   vytvoří nebo aktivuje **uživatele v Thinkific**
-    -   přidělí mu **přístup ke kurzu**
-
+:::tip
+FAPI může k jedné objednávce poslat oznámení pro více dokladů. Při zkoušce proto ověřte, že automatizace zapíše studenta do kurzu jen jednou.
+:::
 
 ## Jaký nástroj zvolit?
 
 ### 🔹 Zapier
 
--   Přímá integrace s Thinkific
--   Snadné nastavení scénářů
--   FAPI má **neveřejnou integraci** se Zapierem – přístup vám poskytne FAPI podpora
+Pro příjem oznámení použijte [Webhooks by Zapier s událostí **Catch Hook**](https://help.zapier.com/hc/en-us/articles/8496288690317-Trigger-Classic-Zaps-from-webhooks). Pokud máte v Zapieru dostupnou aplikaci FAPI, v kroku **Find Invoice** přiřaďte do pole **Invoice ID** hodnotu `id` z oznámení. Pokud aplikaci FAPI nevidíte, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište nám</a> o přístup.
+
+Pro zápis vyberte [akci Thinkific **Enroll User**](https://zapier.com/apps/thinkific/integrations). Je dostupná od tarifu **Grow** v Thinkific. V poli **Products** vyberte kurz. Bez výběru kurzu může vzniknout jen účet studenta.
 
 ### 🔹 Make.com
 
--   Oficiální **modul FAPI**
--   Běžně používaný mezi českými uživateli
--   Návody a šablony najdete přímo v FAPI nápovědě (např. Zde)
+V Make můžete využít moduly pro obě služby. Pokud s Make začínáte, [založte si účet](https://www.make.com/en/register?pc=fapimake) a postupujte podle návodu na <a href="/article/87-propojeni-aplikaci-pomoci-sluzby-integromat" target="_blank" rel="noopener">propojení Make s FAPI</a>.
+
+1. V [aplikaci FAPI v Make](https://apps.make.com/fapi) použijte **Sledovat notifikace faktury**. Získané ID faktury předejte modulu **Získat data faktury**.
+2. V [aplikaci Thinkific v Make](https://apps.make.com/thinkific) použijte **Search Users** a mezi výsledky ověřte, zda už student má účet se stejným e-mailem. Jen pokud ho ještě nemá, vytvořte ho pomocí **Create a User**.
+3. Pro nalezeného i nově vytvořeného studenta použijte **Enroll a User** a zvolte odpovídající kurz.
 
 ## Shrnutí
 
-| Co potřebujete propojit | Jak to udělat |
-| --- | --- |
-| FAPI → Thinkific | Pomocí Zapieru nebo Make.com po zaplacení vytvořit přístup ke kurzu |
-| Automatický přístup | Vytvořte automatizační scénář (trigger: zaplacení, akce: přidání ke kurzu) |
-| FAPI + Zapier | Požádejte FAPI podporu o přístup k neveřejné integraci |
-| FAPI + Make.com | Využijte oficiální modul a připravené šablony v Make |
+Pro <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">zkoušku prodeje</a> použijte samostatný formulář v <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovacím režimu</a> a vlastní e-mail. Automatizaci nasměrujte na zkušební kurz, do kterého ještě nemáte přístup. I při testu může automatizace zapsat studenta do Thinkific.
+
+- **Před zaplacením** se zkušebnímu studentovi kurz nemá zpřístupnit. Stejně tak ho nemá získat po zaplacení samotného e-booku.
+- **Po zaplacení kurzu** se přihlaste jako student a zkuste kurz otevřít. Pokud chybí, zkontrolujte nejprve <a href="/article/107-kontrola-provedene-akce-po-zaplaceni-faktury" target="_blank" rel="noopener">provedení akce ve FAPI</a>, potom průběh automatizace a nakonec e-mail a vybraný kurz v Thinkific.
