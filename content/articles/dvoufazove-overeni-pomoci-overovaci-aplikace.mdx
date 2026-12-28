@@ -1,7 +1,7 @@
 ---
 title: Jak zapnout 2FA pomocí ověřovací aplikace
 url: /article/dvoufazove-overeni-pomoci-overovaci-aplikace
-description: Spárujte FAPI s Google Authenticator, Microsoft Authenticator, Bitwardenem nebo 1Password. Jak načíst QR kód, přihlásit se a přejít na nový telefon.
+description: Spárujte FAPI s Google Authenticator, Microsoft Authenticator, Bitwardenem nebo 1Password. Jak přidat stejný klíč do více aplikací a přejít na nový telefon.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -16,9 +16,10 @@ keywords:
   - 1Password
   - neplatný kód
   - QR kód
+  - více ověřovacích aplikací
   - nový telefon
 order: 363
-updatedAt: 2026-12-28T06:56:06Z
+updatedAt: 2026-12-28T07:20:15Z
 redirects: []
 ---
 Po zadání hesla do FAPI opíšete z aplikace **šestimístný kód, který se mění každých 30 sekund**. Funguje i bez signálu a bez připojení telefonu k internetu. Člověku, který zná jen vaše heslo, bude tento kód chybět.
@@ -26,7 +27,8 @@ Po zadání hesla do FAPI opíšete z aplikace **šestimístný kód, který se 
 - [Kterou aplikaci vybrat](#aplikace)
 - [Jak naskenovat QR kód a zapnout 2FA](#nastaveni)
 - [Jak se přihlásit a co dělat s neplatným kódem](#prihlaseni)
-- [Jak používat více zařízení nebo vyměnit telefon](#zarizeni)
+- [Jak přidat stejný klíč do více aplikací](#zarizeni)
+- [Jak postupovat při výměně nebo ztrátě telefonu](#telefon)
 
 <h2 id="aplikace">Kterou ověřovací aplikaci vybrat</h2>
 
@@ -44,7 +46,7 @@ Pokud uložíte heslo i ověřovací kód do jednoho trezoru, získá obojí ka�
 Připravte si telefon s aplikací a heslo do FAPI. Před prvním zapnutím zkontrolujte <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#pred-zapnutim" target="_blank" rel="noopener">propojení přes API a FAPI Pocket</a>. Nejjednodušší je otevřít FAPI na počítači a kód naskenovat telefonem.
 
 1. V **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> klikněte na <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Nastavit 2FA</a> a vyberte **Ověřovací aplikace**. Pokud vás FAPI vyzvalo k povinnému nastavení, vyberte ji rovnou.
-2. Zadejte **Současné heslo do FAPI** a klikněte na **Pokračovat**. FAPI zobrazí QR kód.
+2. Zadejte **Současné heslo do FAPI** a klikněte na **Pokračovat**. FAPI zobrazí QR kód. Chcete-li [používat víc aplikací](#zarizeni), přidejte do nich klíč ještě před krokem 4.
 3. V ověřovací aplikaci přidejte nový účet. V Google Authenticatoru klepněte na **+**, vyberte skenování QR kódu a namiřte fotoaparát na kód ve FAPI.
 4. Najděte v aplikaci položku **FAPI** se svým přihlašovacím e-mailem. Zadejte do FAPI všech šest číslic včetně případné nuly na začátku a klikněte na **Ověřit a zapnout 2FA**.
 5. Uložte si <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">10 záložních kódů</a> mimo telefon. Uvidíte je jen jednou. FAPI vás na všech zařízeních odhlásí z webové aplikace. Stávající propojení s <a href="/article/95-fapi-pocket" target="_blank" rel="noopener">FAPI Pocket</a> zůstane funkční.
@@ -68,9 +70,19 @@ QR kód a klíč pro ruční zadání umožňují vytvářet další platné kó
 
 **Kód neprošel?** Kód použitý k aktivaci už podruhé nepoužijete. Počkejte na další, zkontrolujte e-mail u položky FAPI a zapněte v telefonu automatické nastavení data a času. Pokud ověření vypršelo, přihlaste se znovu.
 
-<h2 id="zarizeni">Jak používat více zařízení nebo vyměnit telefon</h2>
+<h2 id="zarizeni">Jak přidat stejný klíč do více aplikací</h2>
 
-FAPI má pro vaše přihlášení jedno spárování s aplikací. Při prvním nastavení můžete před potvrzením načíst stejný QR kód na dvou vlastních zařízeních. Obě pak vytvářejí stejný kód. Jakmile ho použijete, ani z druhého zařízení s ním znovu neprojdete.
+Kódy pro FAPI můžete mít třeba v Google Authenticatoru i v Bitwarden Authenticatoru, na jednom telefonu nebo na dvou vlastních zařízeních.
+
+1. Při [nastavení 2FA](#nastaveni) nechte ve FAPI otevřenou stránku s QR kódem. **Zatím nezadávejte šestimístný kód.**
+2. V každé aplikaci přidejte nový účet a naskenujte **stejný QR kód z FAPI**. Pokud ho nemůžete naskenovat, zvolte ve FAPI **Zobrazit klíč pro ruční zadání** a do každé aplikace zadejte stejný klíč. Pokud aplikace nabízí výběr typu kódu, zvolte časový (TOTP).
+3. Zkontrolujte, že obě aplikace ukazují pro FAPI stejných šest číslic. Do FAPI zadejte kód **jen jednou** a dokončete nastavení. Na spárování máte pět minut.
+
+Při přihlášení stačí kód z libovolné z těchto aplikací. Použitý kód už neplatí ani ve druhé. Obě aplikace používají stejný klíč, takže ve FAPI nemůžete odebrat jen jednu z nich.
+
+**Už jste párování dokončili?** FAPI původní QR kód ani klíč znovu nezobrazí. Pro přenos do jiné aplikace ověřte, zda původní aplikace umožňuje export a nová umí tento formát načíst. Export obsahuje tajné klíče, proto ho nikomu neposílejte.
+
+<h2 id="telefon">Jak postupovat při výměně nebo ztrátě telefonu</h2>
 
 Při výměně telefonu přeneste záznam přes funkci své aplikace nebo její zabezpečenou synchronizaci. **Než starý telefon smažete, vyzkoušejte přihlášení z nového.**
 
