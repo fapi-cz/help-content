@@ -17,7 +17,7 @@ keywords:
   - MOJE daně
   - propojení aplikací
 order: 359
-updatedAt: 2026-12-28T08:07:31.000Z
+updatedAt: 2026-12-28T09:16:18.000Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -116,15 +116,31 @@ Certifikátů si můžete vytvořit víc. Pro FAPI doporučujeme samostatný cer
 5. V poli **Prostředí** ponechte **Ostrý provoz**. Možnost **Testovací prostředí (playground)** popisujeme [níže](#ostry-provoz-nebo-testovaci-prostredi).
 6. Klikněte na **Uložit a ověřit**.
 
+![V přehledu Propojení aplikací je v řádku EET tlačítko Připojit.](/assets/eet-2-0/propojeni-pripojit.png)
+
+<a href="/assets/eet-2-0/propojeni-pripojit.png" target="_blank" rel="noopener">Zobrazit řádek EET s tlačítkem Připojit v plném rozlišení</a>
+
+![Formulář Propojení s EET s nahraným souborem certifikátu, heslem, číslem evidenční jednotky, označením pokladního zařízení a prostředím Ostrý provoz.](/assets/eet-2-0/propojeni-formular.png)
+
+<a href="/assets/eet-2-0/propojeni-formular.png" target="_blank" rel="noopener">Zobrazit vyplněný formulář propojení v plném rozlišení</a>
+
 Při uložení FAPI ověří certifikát a zadané údaje zprávou v ověřovacím režimu EET. **Tato zpráva se jako tržba neeviduje.** Propojení se uloží jen tehdy, když EET certifikát i údaje přijme.
 
 Po úspěšném uložení se vrátíte na přehled propojení se zprávou **Propojení s EET bylo ověřeno a uloženo.** V řádku **EET** uvidíte stav **Připojeno** a DIČ poplatníka z certifikátu.
+
+![Řádek EET v přehledu propojení s DIČ poplatníka, stavem Připojeno a tlačítky Upravit a Odebrat.](/assets/eet-2-0/propojeni-pripojeno.png)
+
+<a href="/assets/eet-2-0/propojeni-pripojeno.png" target="_blank" rel="noopener">Zobrazit řádek EET se stavem Připojeno v plném rozlišení</a>
 
 Stav **Připojeno** znamená, že je propojení uložené. Spojení s EET FAPI průběžně neověřuje, hlídá ale [konec platnosti uloženého certifikátu](#platnost-a-vymena-certifikatu).
 
 ### Co uvidíte u uloženého propojení
 
 Když propojení otevřete tlačítkem **Upravit**, zobrazí FAPI nad formulářem uložené údaje:
+
+![Stránka Propojení s EET s tabulkou uložených údajů a formulářem, ve kterém je uvedeno, že certifikát je uložen.](/assets/eet-2-0/propojeni-uprava.png)
+
+<a href="/assets/eet-2-0/propojeni-uprava.png" target="_blank" rel="noopener">Zobrazit uložené údaje propojení v plném rozlišení</a>
 
 | Údaj | Co znamená |
 | --- | --- |
