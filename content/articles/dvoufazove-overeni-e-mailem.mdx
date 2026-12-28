@@ -1,0 +1,67 @@
+---
+title: Jak zapnout dvoufázové ověření e-mailem
+url: /article/dvoufazove-overeni-e-mailem
+description: Kam FAPI posílá šestimístný kód, jak dlouho platí a co udělat, když e-mail nedorazí nebo se ověření e-mailem nenabízí.
+category: Nastavení
+categorySlug: 5-nastaveni
+categorySlugs:
+  - 5-nastaveni
+keywords:
+  - 2FA e-mailem
+  - dvoufázové ověření
+  - přihlašovací e-mail
+  - ověřovací kód
+  - nepřišel kód
+  - neplatný kód
+order: 364
+updatedAt: 2026-12-28T06:48:47Z
+redirects: []
+---
+Po zadání hesla vám FAPI pošle **šestimístný kód na váš přihlašovací e-mail**. Kdo zná jen vaše heslo do FAPI, bez přístupu ke kódu se touto cestou nepřihlásí. Potřebujete přístup ke schránce i v době, kdy se do FAPI teprve přihlašujete.
+
+- [Kdy použít e-mail a proč ho v nabídce nevidíte](#dostupnost)
+- [Jak zapnout ověření e-mailem](#nastaveni)
+- [Jak se přihlásit](#prihlaseni)
+- [Co dělat, když kód nedorazil nebo neplatí](#potize)
+
+<h2 id="dostupnost">Kdy použít e-mail</h2>
+
+E-mail se hodí, pokud nemůžete používat <a href="/article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi" target="_blank" rel="noopener">přístupový klíč</a> ani <a href="/article/dvoufazove-overeni-pomoci-overovaci-aplikace" target="_blank" rel="noopener">ověřovací aplikaci</a>. Zvolte pro schránku jiné heslo než pro FAPI a zapněte u poskytovatele e-mailu také dvoufázové ověření. Pokud ke schránce mají přístup další lidé, mohou číst i vaše kódy. V takovém případě zvolte raději klíč nebo aplikaci.
+
+**Proč e-mail v nabídce chybí?**
+
+- Pro administrátorský přístup do FAPI je povinný klíč nebo aplikace. E-mail jako druhý krok nelze zvolit.
+- Máte-li už jinou metodu, otevřete <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Spravovat 2FA</a> a hledejte **Přidat ověřování e-mailem**. Je-li e-mail už zapnutý, uvidíte ho v <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> mezi aktivními metodami.
+- Při <a href="/article/96-prihlaseni-pres-externi-sluzbu" target="_blank" rel="noopener">přihlášení přes Google nebo Apple</a> se ověření e-mailem nenabízí. Na přihlašovací stránce začněte e-mailem a heslem do FAPI.
+
+<h2 id="nastaveni">Jak zapnout ověření e-mailem</h2>
+
+Před prvním zapnutím zkontrolujte <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#pred-zapnutim" target="_blank" rel="noopener">heslo, propojení přes API a FAPI Pocket</a>. Kód chodí na adresu uvedenou u metody **E-mail**. Jinou adresu zde zadat nemůžete.
+
+1. Otevřete **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a>, klikněte na <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Nastavit 2FA</a> a vyberte **E-mail**. Pokud už máte výběr před sebou, začněte rovnou volbou **E-mail**.
+2. Zkontrolujte adresu, vyplňte **Současné heslo do FAPI** a klikněte na **Pokračovat**. Stránku nechte otevřenou.
+3. Ve schránce vyhledejte zprávu **Zapnutí dvoufázového ověření ve FAPI**. Zadejte do FAPI kód ze zprávy a klikněte na **Ověřit a zapnout 2FA**.
+4. Po zapnutí si uložte <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">10 záložních kódů</a> mimo tuto schránku. FAPI je ukáže jen jednou a odhlásí vás ze všech zařízení.
+
+**Přidáváte e-mail jako další možnost?** Po volbě **Přidat ověřování e-mailem** vyberte, jak <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#sprava" target="_blank" rel="noopener">potvrdíte změnu</a>. Po zadání hesla ověřte stávající metodu. Teprve potom přijde kód pro přidání e-mailu. Vyplňte ho, zvolte **Ověřit a přidat metodu** a uložte novou sadu záložních kódů místo původní.
+
+<h2 id="prihlaseni">Jak se přihlásit kódem z e-mailu</h2>
+
+1. Na <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">přihlašovací stránce FAPI</a> zadejte e-mail a heslo a klikněte na **Přihlásit se**.
+2. Je-li e-mail vaší jedinou metodou, FAPI kód odešle automaticky. Pokud se nejdřív nabídne klíč nebo aplikace, klikněte na **Použít kód z e-mailu** a potvrďte odeslání.
+3. Ve zprávě **Ověřovací kód pro přihlášení do FAPI** najděte šest číslic. Zadejte je do pole **Kód z e-mailu** a zvolte **Ověřit a přihlásit se**. Otevře se váš účet.
+
+![Pole Kód z e-mailu, skrytá část adresy příjemce a tlačítko Poslat znovu.](/assets/dvoufazove-overeni/email.png)
+
+<a href="/assets/dvoufazove-overeni/email.png" target="_blank" rel="noopener">Zobrazit zadání kódu z e-mailu v plném rozlišení</a>
+
+<h2 id="potize">Kód nepřišel nebo ho FAPI odmítá</h2>
+
+- Zkontrolujte zobrazenou část adresy, složku se spamem i pravidla pro přesměrování pošty.
+- Počkejte alespoň minutu, klikněte na **Poslat znovu** a potvrďte odeslání. Použijte kód z poslední žádosti. Předchozí přestane platit.
+- Kód platí nejvýše **pět minut od začátku ověřování**. Opakované odeslání tuto dobu neprodlouží. Po vypršení začněte znovu.
+- Pokud se do schránky nedostanete, použijte jinou zapnutou metodu nebo <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">záložní kód</a>.
+
+:::caution
+**Přišel vám kód, o který jste nežádali?** Nikomu ho neposílejte. Otevřete FAPI sami přes **web.fapi.cz**, změňte heslo v <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> a zkontrolujte přístupy do schránky. Pokud se nemůžete přihlásit, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište podpoře FAPI</a> bez přeposílání kódu.
+:::

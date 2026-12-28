@@ -1,0 +1,118 @@
+---
+title: Přihlášení do FAPI a dvoufázové ověření (2FA)
+url: /article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa
+description: Jak se přihlásit do FAPI, vybrat a zapnout druhý krok, použít záložní kód při ztrátě telefonu nebo vyžadovat 2FA pro celý tým.
+category: Nastavení
+categorySlug: 5-nastaveni
+categorySlugs:
+  - 5-nastaveni
+  - 4-zaciname
+keywords:
+  - přihlášení do FAPI
+  - dvoufázové ověření
+  - dvoufaktorové ověřování
+  - 2FA
+  - záložní kódy
+  - ztracený telefon
+  - povinné 2FA pro tým
+  - zapomenuté heslo
+order: 362
+updatedAt: 2026-12-28T06:52:38Z
+redirects: []
+---
+Dvoufázové ověření (2FA) chrání vaše faktury, údaje zákazníků i nastavení plateb. **Kdo zjistí vaše heslo, potřebuje k přihlášení ještě druhý krok.** Doporučujeme přístupový klíč a jako další možnost ověřovací aplikaci.
+
+Pokud vám FAPI po přihlášení rovnou nabízí nastavení 2FA, [vyberte metodu](#metody) a dokončete její ověření. Do té doby nemůžete pokračovat v práci. Pokud už máte 2FA a chybí vám telefon, přejděte na [přihlášení záložním kódem](#zalozni-kody).
+
+- [Jak se přihlásit a obnovit heslo](#prihlaseni)
+- [Jakou metodu zvolit](#metody)
+- [Co zkontrolovat před zapnutím 2FA](#pred-zapnutim)
+- [Jak zapnout 2FA](#zapnuti)
+- [Jak přidat další metodu nebo vypnout 2FA](#sprava)
+- [Jak získat a použít záložní kódy](#zalozni-kody)
+- [Jak nastavit povinné 2FA pro tým](#tym)
+
+<h2 id="prihlaseni">Jak se přihlásit do FAPI</h2>
+
+1. Otevřete <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">přihlášení do FAPI</a>. Před zadáním údajů zkontrolujte, že v adresním řádku vidíte **web.fapi.cz**.
+2. Do polí **E-mailová adresa** a **Heslo** zadejte své údaje a klikněte na **Přihlásit se**.
+3. Máte-li zapnuté 2FA, potvrďte přihlášení jednou z nabízených metod. Když vám první možnost nevyhovuje, vyberte jinou pod hlavním tlačítkem.
+
+**Neznáte heslo nebo jste ho ještě nenastavili?** Na přihlašovací stránce zvolte <a href="https://web.fapi.cz/password-recovery/" target="_blank" rel="noopener">Zapomenuté heslo?</a>, zadejte přihlašovací e-mail a postupujte podle zprávy od FAPI. Změnou hesla se 2FA nevypne.
+
+Používáte <a href="/article/96-prihlaseni-pres-externi-sluzbu" target="_blank" rel="noopener">přihlášení přes Google nebo Apple</a>? I po něm vás může FAPI požádat o druhý krok. Kód e-mailem nabízíme jen po zadání hesla do FAPI. Je-li e-mail vaší jedinou metodou, začněte heslem do FAPI.
+
+<h2 id="metody">Jakou metodu zvolit</h2>
+
+- **<a href="/article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi" target="_blank" rel="noopener">Přístupový klíč (passkey)</a>** potvrdíte otiskem prstu, obličejem nebo PINem. Nabízí nejlepší ochranu před falešnou přihlašovací stránkou, protože prohlížeč kontroluje, pro který web klíč vznikl.
+- **<a href="/article/dvoufazove-overeni-pomoci-overovaci-aplikace" target="_blank" rel="noopener">Ověřovací aplikace</a>** vygeneruje šestimístný kód i bez připojení telefonu k internetu. Hodí se také na počítači, kde svůj klíč nemáte.
+- **<a href="/article/dvoufazove-overeni-e-mailem" target="_blank" rel="noopener">Kód e-mailem</a>** využijete bez další aplikace. Ochrana závisí na zabezpečení schránky. Kdo se do ní dostane, může získat i ověřovací kód.
+
+Zapnout můžete všechny tři metody. FAPI jako první nabídne přístupový klíč. Pokud ho pro 2FA nemáte, dá přednost aplikaci před e-mailem. **Při jednom přihlášení stačí jedna z nich.** Zapnutím e-mailu proto zároveň umožníte přihlášení heslem a kódem ze schránky i bez klíče.
+
+<h2 id="pred-zapnutim">Co zkontrolovat před zapnutím 2FA</h2>
+
+- **Heslo do FAPI.** Budete ho potřebovat i při nastavení přes již přihlášený účet. Pokud jste se dosud přihlašovali jen přes externí službu, odhlaste se a [nastavte si heslo](#prihlaseni).
+- **Propojené aplikace.** Používají-li v API vaše heslo do FAPI, nahraďte ho nejdřív <a href="/article/128-jak-ziskat-api-klic" target="_blank" rel="noopener">API klíčem</a>. Po zapnutí nebo zavedení povinného 2FA přestane ověřování heslem v API fungovat. Od **1. 2. 2027** to platí pro všechny účty. Existující API klíče zůstávají funkční.
+- **<a href="/article/95-fapi-pocket" target="_blank" rel="noopener">FAPI Pocket</a>.** Už propojená zařízení zůstanou připojená. Se zapnutým nebo povinným 2FA zatím nové zařízení nepřipojíte. Na podpoře 2FA pro Pocket pracujeme. Pokud je 2FA dobrovolné, připojte nové zařízení ještě před zapnutím ochrany.
+
+<h2 id="zapnuti">Jak zapnout 2FA</h2>
+
+1. Otevřete **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a>. V části **Dvoufázové ověření (2FA)** klikněte na <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Nastavit 2FA</a>. Pokud už vidíte výběr metod, tento krok přeskočte.
+2. Vyberte způsob ověření, zadejte **Současné heslo do FAPI** a klikněte na **Pokračovat**. Chybí-li v nabídce klíč, nejdřív ho přes **Přidat přístupový klíč** uložte.
+3. Dokončete postup pro <a href="/article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi#zapnuti-2fa" target="_blank" rel="noopener">přístupový klíč</a>, <a href="/article/dvoufazove-overeni-pomoci-overovaci-aplikace#nastaveni" target="_blank" rel="noopener">ověřovací aplikaci</a> nebo <a href="/article/dvoufazove-overeni-e-mailem#nastaveni" target="_blank" rel="noopener">e-mail</a>. Na ověření máte pět minut.
+4. Po potvrzení **Dvoufázové ověření je zapnuté** si hned [uložte záložní kódy](#zalozni-kody). FAPI vás odhlásí ze všech zařízení.
+5. Přihlaste se znovu a vyzkoušejte druhý krok. V <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> uvidíte stav **Zapnuto** a seznam aktivních metod.
+
+![V části Dvoufázové ověření je u stavu Vypnuto tlačítko Nastavit 2FA.](/assets/dvoufazove-overeni/nastavit.png)
+
+<a href="/assets/dvoufazove-overeni/nastavit.png" target="_blank" rel="noopener">Zobrazit tlačítko Nastavit 2FA v plném rozlišení</a>
+
+![Po uložení přístupového klíče si můžete vybrat klíč, ověřovací aplikaci nebo e-mail.](/assets/dvoufazove-overeni/metody.png)
+
+<a href="/assets/dvoufazove-overeni/metody.png" target="_blank" rel="noopener">Zobrazit výběr metody v plném rozlišení</a>
+
+Nastavení platí pro <a href="/article/345-pristup-k-vice-uctum-fapi-z-jednoho-prihlaseni" target="_blank" rel="noopener">všechny účty spojené s vaším přihlášením</a>. Každý kolega si nastaví ověření pro své vlastní přihlášení.
+
+<h2 id="sprava">Jak přidat další metodu nebo vypnout 2FA</h2>
+
+1. V **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> otevřete <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Spravovat 2FA</a>.
+2. V části **Co chcete změnit?** zvolte přidání další metody, vytvoření nových záložních kódů nebo **Vypnout dvoufázové ověření**.
+3. V části **Jak potvrdíte změnu?** vyberte svou stávající metodu nebo záložní kód. Zadejte heslo do FAPI, klikněte na **Pokračovat** a změnu ověřte.
+4. Při přidání ještě ověřte novou metodu. Ta původní zůstane aktivní. Uložte si novou sadu kódů a znovu se přihlaste.
+
+![Příklad správy 2FA se zapnutým e-mailem. Můžete přidat aplikaci, obnovit záložní kódy nebo vypnout dobrovolné 2FA.](/assets/dvoufazove-overeni/zmena.png)
+
+<a href="/assets/dvoufazove-overeni/zmena.png" target="_blank" rel="noopener">Zobrazit možnosti správy v plném rozlišení</a>
+
+**Vypnutí se týká všech metod najednou.** Po potvrzení **Ověřit a vypnout 2FA** přestanou platit záložní kódy a FAPI vás všude odhlásí. Pokud 2FA vyžaduje některý z vašich účtů, volbu pro vypnutí neuvidíte.
+
+<h2 id="zalozni-kody">Jak se přihlásit bez telefonu nebo klíče</h2>
+
+Po zapnutí 2FA vám FAPI **jen jednou** ukáže 10 záložních kódů. Zvolte **Vytisknout nebo uložit jako PDF** a uložte je tak, abyste se k nim dostali i bez telefonu. Každý kód můžete použít jen jednou.
+
+1. Na <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">přihlašovací stránce</a> zadejte e-mail a heslo.
+2. Zvolte jinou dostupnou metodu nebo **Použít záložní kód**.
+3. Vyplňte jeden celý nepoužitý kód z poslední sady. Pomlčky můžete vynechat. Klikněte na **Ověřit a přihlásit se**.
+
+![Formulář pro jeden celý záložní kód a tlačítko Ověřit a přihlásit se.](/assets/dvoufazove-overeni/zaloha.png)
+
+<a href="/assets/dvoufazove-overeni/zaloha.png" target="_blank" rel="noopener">Zobrazit zadání záložního kódu v plném rozlišení</a>
+
+**Docházejí vám kódy?** V <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Spravovat 2FA</a> vyberte **Vytvořit nové záložní kódy** a [potvrďte změnu](#sprava). Při vytvoření nové sady i při přidání metody všechny původní kódy přestanou platit. FAPI vás odhlásí ze všech zařízení.
+
+Pokud nemáte žádnou dostupnou metodu ani záložní kód, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište podpoře FAPI</a>, ve kterém kroku se přihlášení zastavilo. **Nikomu neposílejte heslo, ověřovací či záložní kódy ani QR kód.**
+
+<h2 id="tym">Jak vyžadovat 2FA pro celý tým</h2>
+
+Jako majitel účtu nejprve zkontrolujte [propojení přes API a FAPI Pocket](#pred-zapnutim). Pak v příslušném účtu otevřete **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a>. U položky **Povinné 2FA pro celý tým** zkontrolujte účet, klikněte na **Vyžadovat 2FA** a volbu potvrďte.
+
+![Vlastník účtu zapíná povinnost pro sebe i kolegy tlačítkem Vyžadovat 2FA.](/assets/dvoufazove-overeni/tymovy.png)
+
+<a href="/assets/dvoufazove-overeni/tymovy.png" target="_blank" rel="noopener">Zobrazit nastavení týmu v plném rozlišení</a>
+
+Pravidlo platí pro vás i pro všechny, kdo mají <a href="/article/23-uzivatelske-pristupy-a-opravneni" target="_blank" rel="noopener">přístup k tomuto účtu</a>. Kdo ještě 2FA nemá, musí před další prací ve FAPI dokončit nastavení. Platí to i při přístupu k více účtům přes jedno přihlášení.
+
+**Pro administrátorský přístup do FAPI** je povinný přístupový klíč nebo ověřovací aplikace. Ověření e-mailem pro tento přístup nelze zvolit.
+
+Tlačítkem **Zrušit povinnost** odstraníte požadavek svého účtu. Každému zůstanou jeho aktivní metody. Pravidla ostatních účtů i povinnost pro administrátory platí dál.
