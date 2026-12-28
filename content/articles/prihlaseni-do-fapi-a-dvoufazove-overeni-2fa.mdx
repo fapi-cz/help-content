@@ -17,7 +17,7 @@ keywords:
   - povinné 2FA pro tým
   - zapomenuté heslo
 order: 362
-updatedAt: 2026-12-28T06:52:38Z
+updatedAt: 2026-12-28T06:56:44Z
 redirects: []
 ---
 Dvoufázové ověření (2FA) chrání vaše faktury, údaje zákazníků i nastavení plateb. **Kdo zjistí vaše heslo, potřebuje k přihlášení ještě druhý krok.** Doporučujeme přístupový klíč a jako další možnost ověřovací aplikaci.
@@ -61,7 +61,7 @@ Zapnout můžete všechny tři metody. FAPI jako první nabídne přístupový k
 1. Otevřete **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a>. V části **Dvoufázové ověření (2FA)** klikněte na <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Nastavit 2FA</a>. Pokud už vidíte výběr metod, tento krok přeskočte.
 2. Vyberte způsob ověření, zadejte **Současné heslo do FAPI** a klikněte na **Pokračovat**. Chybí-li v nabídce klíč, nejdřív ho přes **Přidat přístupový klíč** uložte.
 3. Dokončete postup pro <a href="/article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi#zapnuti-2fa" target="_blank" rel="noopener">přístupový klíč</a>, <a href="/article/dvoufazove-overeni-pomoci-overovaci-aplikace#nastaveni" target="_blank" rel="noopener">ověřovací aplikaci</a> nebo <a href="/article/dvoufazove-overeni-e-mailem#nastaveni" target="_blank" rel="noopener">e-mail</a>. Na ověření máte pět minut.
-4. Po potvrzení **Dvoufázové ověření je zapnuté** si hned [uložte záložní kódy](#zalozni-kody). FAPI vás odhlásí ze všech zařízení.
+4. Po potvrzení **Dvoufázové ověření je zapnuté** si hned [uložte záložní kódy](#zalozni-kody). FAPI vás na všech zařízeních odhlásí z webové aplikace.
 5. Přihlaste se znovu a vyzkoušejte druhý krok. V <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> uvidíte stav **Zapnuto** a seznam aktivních metod.
 
 ![V části Dvoufázové ověření je u stavu Vypnuto tlačítko Nastavit 2FA.](/assets/dvoufazove-overeni/nastavit.png)
@@ -85,7 +85,9 @@ Nastavení platí pro <a href="/article/345-pristup-k-vice-uctum-fapi-z-jednoho-
 
 <a href="/assets/dvoufazove-overeni/zmena.png" target="_blank" rel="noopener">Zobrazit možnosti správy v plném rozlišení</a>
 
-**Vypnutí se týká všech metod najednou.** Po potvrzení **Ověřit a vypnout 2FA** přestanou platit záložní kódy a FAPI vás všude odhlásí. Pokud 2FA vyžaduje některý z vašich účtů, volbu pro vypnutí neuvidíte.
+**Vypnutí se týká všech metod najednou.** Po potvrzení **Ověřit a vypnout 2FA** přestanou platit záložní kódy a FAPI vás na všech zařízeních odhlásí z webové aplikace. Pokud 2FA vyžaduje některý z vašich účtů, volbu pro vypnutí neuvidíte.
+
+Vypnutí 2FA nesmaže uložené <a href="/article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi#sprava-klicu" target="_blank" rel="noopener">přístupové klíče</a>. Znovu se jimi bude možné přihlásit bez hesla. Při ztrátě klíče proto ochranu nevypínejte.
 
 <h2 id="zalozni-kody">Jak se přihlásit bez telefonu nebo klíče</h2>
 
@@ -99,7 +101,9 @@ Po zapnutí 2FA vám FAPI **jen jednou** ukáže 10 záložních kódů. Zvolte 
 
 <a href="/assets/dvoufazove-overeni/zaloha.png" target="_blank" rel="noopener">Zobrazit zadání záložního kódu v plném rozlišení</a>
 
-**Docházejí vám kódy?** V <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Spravovat 2FA</a> vyberte **Vytvořit nové záložní kódy** a [potvrďte změnu](#sprava). Při vytvoření nové sady i při přidání metody všechny původní kódy přestanou platit. FAPI vás odhlásí ze všech zařízení.
+**Docházejí vám kódy?** V <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Spravovat 2FA</a> vyberte **Vytvořit nové záložní kódy** a [potvrďte změnu](#sprava). Při vytvoření nové sady i při přidání metody všechny původní kódy přestanou platit. FAPI vás na všech zařízeních odhlásí z webové aplikace.
+
+**Ztratili jste telefon s <a href="/article/95-fapi-pocket" target="_blank" rel="noopener">FAPI Pocket</a>?** Zařízení co nejdřív uzamkněte na dálku. Změna 2FA ani odhlášení z webu už propojený Pocket neodpojí. Pokud nemáte telefon pod kontrolou, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište podpoře FAPI</a>.
 
 Pokud nemáte žádnou dostupnou metodu ani záložní kód, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište podpoře FAPI</a>, ve kterém kroku se přihlášení zastavilo. **Nikomu neposílejte heslo, ověřovací či záložní kódy ani QR kód.**
 

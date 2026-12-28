@@ -18,7 +18,7 @@ keywords:
   - Bitwarden
   - přihlášení
 order: 308
-updatedAt: 2026-12-28T06:53:01Z
+updatedAt: 2026-12-28T06:56:44Z
 redirects: []
 ---
 Přístupovým klíčem (passkey) potvrdíte přihlášení do FAPI otiskem prstu, obličejem nebo PINem. **Pro dvoufázové ověření klíč nejprve uložíte a potom ho zapnete jako druhý krok.** Pokud už klíč ve FAPI máte, přejděte rovnou na [zapnutí 2FA](#zapnuti-2fa).
@@ -70,7 +70,7 @@ Před prvním zapnutím zkontrolujte <a href="/article/prihlaseni-do-fapi-a-dvou
 
 1. Zadejte **Současné heslo do FAPI** a klikněte na **Pokračovat**. Při přidání ke stávající metodě nejdřív <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#sprava" target="_blank" rel="noopener">ověřte změnu dosavadní metodou</a>.
 2. Klikněte na **Ověřit a zapnout 2FA** nebo **Ověřit a přidat metodu**. Vyberte uložený klíč a potvrďte výzvu zařízení. Na ověření máte pět minut.
-3. Uložte si nových <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">10 záložních kódů</a>. Zobrazí se jen jednou a nahradí případnou starší sadu. FAPI vás odhlásí ze všech zařízení.
+3. Uložte si nových <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">10 záložních kódů</a>. Zobrazí se jen jednou a nahradí případnou starší sadu. FAPI vás na všech zařízeních odhlásí z webové aplikace. Stávající propojení s <a href="/article/95-fapi-pocket" target="_blank" rel="noopener">FAPI Pocket</a> zůstane funkční.
 
 <h2 id="prihlaseni-klicem">Jak se přihlásit přístupovým klíčem</h2>
 
@@ -93,7 +93,11 @@ Ve <a href="https://web.fapi.cz/passkey/" target="_blank" rel="noopener">správ�
 1. Chcete-li odebrat nepoužívaný klíč, otevřete <a href="https://web.fapi.cz/passkey/" target="_blank" rel="noopener">Spravovat klíče</a> a v poli **Klíč k odebrání** vyberte jeho název.
 2. Zadejte **Současné heslo**, klikněte na **Odebrat přístupový klíč** a zkontrolujte, že klíč z přehledu zmizel. Přestane fungovat pro všechny propojené účty i na zařízeních, kam se synchronizoval. Položku ve správci hesel případně smažte zvlášť.
 
-Klíč aktivní pro 2FA nelze přímo odebrat. Při dobrovolném 2FA je pro jeho výměnu třeba <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#sprava" target="_blank" rel="noopener">vypnout 2FA</a>, nastavit nový klíč a ochranu hned znovu zapnout. Znovu přidejte i ostatní metody. Pokud máte 2FA povinné, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">obraťte se na podporu FAPI</a>.
+**Chcete klíč pro 2FA vyměnit a oba máte pod kontrolou?** Aktivní klíč nelze přímo odebrat. Nejprve [uložte nový klíč](#pridani-klice) do jiného zařízení nebo úložiště. U dobrovolného 2FA pak na nezbytnou dobu <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#sprava" target="_blank" rel="noopener">vypněte 2FA</a>, znovu se přihlaste a [zapněte ochranu s novým klíčem](#zapnuti-2fa). Potom odeberte starý klíč a znovu přidejte ostatní metody. U povinného 2FA <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">požádejte o pomoc podporu FAPI</a>.
+
+:::caution
+**Při ztrátě klíče nebo podezření na zneužití 2FA nevypínejte.** Vypnutím se uložené klíče nesmažou a při dobrovolném 2FA by k přihlášení mohl znovu stačit i ztracený klíč. <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">Kontaktujte podporu FAPI</a>.
+:::
 
 <h2 id="potize">Co dělat, když klíč nefunguje</h2>
 
