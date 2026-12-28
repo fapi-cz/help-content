@@ -16,7 +16,7 @@ keywords:
   - storno evidence
   - opravný daňový doklad
 order: 360
-updatedAt: 2026-12-28T08:10:28.000Z
+updatedAt: 2026-12-28T09:16:18.000Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -147,6 +147,14 @@ Při odeslání FAPI ještě kontroluje:
 4. Otevře se okno, ve kterém FAPI připomíná, kterých plateb se evidence týká a že do EET odešle celkovou částku dokladu v Kč včetně DPH. Zkontrolujte v něm pole **Datum a čas přijetí platby**. Podrobnosti najdete [níže](#datum-a-cas-prijeti-platby).
 5. Potvrďte tlačítkem **Evidovat do EET**.
 
+![V detailu dokladu je v řádku EET text Doklad zatím nebyl do EET odeslán a tlačítko Evidovat do EET.](/assets/eet-2-0/evidence-tlacitko.png)
+
+<a href="/assets/eet-2-0/evidence-tlacitko.png" target="_blank" rel="noopener">Zobrazit řádek EET s tlačítkem Evidovat do EET v plném rozlišení</a>
+
+![Okno evidence s poučením, polem Datum a čas přijetí platby a tlačítkem Evidovat do EET.](/assets/eet-2-0/evidence-dialog.png)
+
+<a href="/assets/eet-2-0/evidence-dialog.png" target="_blank" rel="noopener">Zobrazit okno evidence v plném rozlišení</a>
+
 FAPI platbu ihned odešle a vrátí vás na detail dokladu s jednou z těchto zpráv:
 
 | Zpráva | Co znamená |
@@ -185,7 +193,13 @@ Zadáním staršího času se evidence nestane včasnou. Spolu s tržbou se do E
 
 ## 2. Zkontrolujte stav evidence
 
-Jakmile má doklad aspoň jeden záznam, zobrazuje se v jeho detailu část **Evidence EET** s těmito sloupci:
+Jakmile má doklad aspoň jeden záznam, zobrazuje se v jeho detailu část **Evidence EET**:
+
+![Část Evidence EET se záznamem druhu Tržba, částkou, datem a časem, stavem Potvrzeno, potvrzovacím kódem a tlačítkem Stornovat evidenci.](/assets/eet-2-0/evidence-potvrzeno.png)
+
+<a href="/assets/eet-2-0/evidence-potvrzeno.png" target="_blank" rel="noopener">Zobrazit část Evidence EET v plném rozlišení</a>
+
+Tabulka má tyto sloupce:
 
 | Sloupec | Obsah |
 | --- | --- |
