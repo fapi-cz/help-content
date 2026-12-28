@@ -1,7 +1,7 @@
 ---
 title: Nasazení affiliate trackovacího kódu
 url: /article/244-nasazeni-affiliate-trackovaciho-kodu
-description: Aby váš affiliate program správně fungoval, je nutné na vaše webové nebo prodejní stránky vložit trackovací kód. Tento kód zajistí, že se každá konverze správně
+description: Kde najdete měřicí kód FAPI Rewards, kam ho vložit na webu a jak ověřit, že se na cílové stránce spouští.
 category: FAPI Rewards
 categorySlug: 235-fapi-rewards
 categorySlugs:
@@ -11,7 +11,7 @@ keywords:
   - FAPI Rewards
 sourceUrl: https://napoveda.fapi.cz/article/244-nasazeni-affiliate-trackovaciho-kodu
 order: 194
-updatedAt: 2026-02-06T05:40:49Z
+updatedAt: 2026-12-28T08:38:54Z
 legacyAnchors:
   - id: Jak-vloit-trackovac-kd-b_d9R
     tag: h2
@@ -24,30 +24,27 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 1
 ---
-Aby váš **affiliate program správně fungoval**, je nutné na vaše webové nebo prodejní stránky vložit **trackovací kód**. Tento kód zajistí, že se každá konverze správně započítá a nebude ztracena.
+Měřicí kód pomáhá rozpoznat, který partner přivedl návštěvníka na váš web. Pokud máte <a href="/article/269-aktivace-fapi-rewards" target="_blank" rel="noopener">aktivovaný vlastní program FAPI Rewards</a>, vložte kód na stránku, kam vedou partnerské odkazy.
 
 :::tip
-**TIP:** na užitečné měření pomocí **FAPI Signal.**
-
-Nemusíme vkládat kód ručně, díky pluginu do Wordpressu to zvládnete jedním checkboxem.
-
-[FAPI Signals – pixely a konverze ve WordPressu jednoduše.](/article/306-fapi-signals-pixely-a-konverze-ve-wordpressu-jednoduse)
+Používáte WordPress a kód FAPI Rewards už vkládáte pomocí pluginu <a href="/article/306-fapi-signals-pixely-a-konverze-ve-wordpressu-jednoduse" target="_blank" rel="noopener">FAPI Signals</a>? Po kontrole adresy v kroku 1 přejděte rovnou ke kroku 4. Kód není potřeba vkládat podruhé.
 :::
 
 ## **Jak vložit trackovací kód?**
 
-1️⃣ Přejděte do **FAPI Rewards → Nastavení → Trackovací script**.
+1. Ve **FAPI Rewards** otevřete jako obchodník <a href="https://web.fapi.cz/rewards/seller/settings" target="_blank" rel="noopener">Nastavení</a>. V části **Základní nastavení** zkontrolujte adresu cílové stránky v poli **Prodejní url**. Pokud ji doplníte, klikněte na **Uložit**.
+2. V části **Trackovací script** klikněte vpravo na ikonu dvou listů. Zkopírujete tím celý kód.
+3. V editoru webu vložte kód do hlavičky stránky mezi značky `<head>` a `</head>`. Změny uložte a stránku zveřejněte.
+4. Vraťte se do <a href="https://web.fapi.cz/rewards/seller/settings" target="_blank" rel="noopener">Nastavení ve FAPI Rewards</a> a klikněte na **Ověřit umístění scriptu na stránce**.
 
-2️⃣ **Zkopírujte** vygenerovaný kód.
+![Ikona pro kopírování vpravo vedle kódu a tlačítko pro ověření pod ním](/assets/articles/d24893349d1088ec.png)
 
-3️⃣ **Vložte jej do hlavičky** vašich stránek (**\<head\>**), aby se spustil co nejdříve po načtení stránky.
+<a href="/assets/articles/d24893349d1088ec.png" target="_blank" rel="noopener">Zobrazit obrázek v plné velikosti</a>
+
+Hlášení **Script je umístěn správně** znamená, že kód na stránce odpověděl na kontrolu. Pokud se zobrazí **Script nebyl nalezen**, porovnejte uloženou adresu s adresou zveřejněné stránky a zkontrolujte, že se na ní načítá celý kód. U adres, které už obsahují `?` nebo `#`, nemusí kontrola fungovat správně.
 
 ## **Jak to funguje?**
 
-🔹 Trackovací kód využívá **cookie „fr\_code“**, která **ukládá informaci o affiliate partnerovi**.
+Po příchodu přes partnerský odkaz se kód partnera uloží do souboru cookie `fr_code`, pokud to prohlížeč umožní. Při každém zápisu nastaví skript platnost cookie na **60 dní**. Pokud je v odkazu jiný kód než v cookie, skript použije kód z odkazu.
 
-🔹 **Platnost cookie** je **60 dní** – pokud zákazník nakoupí do této doby, provize se správně započítá.
-
-💡 **Tip:** Ověřte správné fungování trackovacího kódu pomocí anonymního okna v prohlížeči nebo testovací objednávky.
-
-![Nasazení affiliate trackovacího kódu](/assets/articles/71ec4cebdeb935a4.png)
+**Kontrola skriptu nepotvrzuje připsání provize.** FAPI Rewards vyhodnocuje nákup až po zaplacení. Záleží také na <a href="/article/243-nastaveni-provizi-u-produktu" target="_blank" rel="noopener">nastavení provizí u produktu</a>. Pokud zákazník použije <a href="/article/245-nastaveni-slevoveho-kodu-memu-affiliate-parnerovi" target="_blank" rel="noopener">slevový kód přiřazený jinému partnerovi</a>, má tento kód přednost před údajem v cookie.
