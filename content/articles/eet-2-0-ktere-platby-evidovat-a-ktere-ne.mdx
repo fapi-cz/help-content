@@ -1,7 +1,7 @@
 ---
 title: "EET 2.0: které platby evidovat a které ne"
 url: /article/eet-2-0-ktere-platby-evidovat-a-ktere-ne
-description: Přehled nové evidence tržeb od 1. ledna 2027 pro online prodejce. Které platby se evidují, které ne, co zůstává sporné a kdy je potřeba tržbu odeslat.
+description: Přehled nové evidence tržeb od 1. ledna 2027 pro online prodejce. Které platby se evidují, které ne, co zůstává sporné, kdy je potřeba tržbu odeslat a které doklady lze zaevidovat ve FAPI.
 category: Fakturace
 categorySlug: 6-fakturace
 categorySlugs:
@@ -15,8 +15,10 @@ keywords:
   - platba na dálku
   - dobírka
   - hotovost
+  - zálohová faktura
+  - vratka
 order: 358
-updatedAt: 2026-12-22T09:20:00.000Z
+updatedAt: 2026-12-28T08:10:00.000Z
 legacyAnchors:
   - id: koho-se-evidence-tyka
     tag: h2
@@ -58,28 +60,35 @@ legacyAnchors:
     text: Dobrovolná evidence
     occurrence: 0
     headingIndex: 7
+  - id: ktere-doklady-lze-ve-fapi-evidovat
+    tag: h2
+    text: Které doklady lze ve FAPI evidovat
+    occurrence: 0
+    headingIndex: 8
   - id: co-zaridit-u-financni-spravy
     tag: h2
     text: Co zařídit u finanční správy
     occurrence: 0
-    headingIndex: 8
+    headingIndex: 9
   - id: oficialni-zdroje
     tag: h2
     text: Oficiální zdroje
     occurrence: 0
-    headingIndex: 9
+    headingIndex: 10
 redirects: []
 ---
 Od **1. ledna 2027** platí nová evidence tržeb, označovaná jako **EET 2.0**. Zavádí ji [zákon č. 180/2026 Sb., o evidenci tržeb](https://www.zakonyprolidi.cz/cs/2026-180). Nejde o obnovení původní EET z let 2016–2022, ale o nový zákon s jinými pravidly.
 
-Pro online prodejce je nejdůležitější jedno pravidlo: **eviduje se platba, ne doklad.** Rozhoduje, kde a jak zákazník skutečně zaplatil. Platby přijaté na dálku, tedy přes platební bránu, QR kódem na webu nebo převodem podle faktury, se podle informací finanční správy neevidují. Evidence se týká plateb přijatých při osobním kontaktu se zákazníkem.
+Pro online prodejce je nejdůležitější jedno pravidlo: **eviduje se platba, ne doklad.** Rozhoduje, kde a jak zákazník skutečně zaplatil. Platby přijaté na dálku, tedy přes platební bránu, QR kódem na webu nebo převodem podle faktury, se podle informací finanční správy neevidují. Evidence se týká plateb přijatých při osobním kontaktu se zákazníkem nebo ve vaší provozovně.
 
 :::caution
-**FAPI do EET nic neodesílá automaticky.** O tom, zda konkrétní platba evidenci podléhá, rozhodujete vy. Tržbu pak zaevidujete sami tlačítkem **Evidovat do EET** v detailu uhrazeného dokladu. Postup najdete v návodu <a href="/article/eet-2-0-evidence-dokladu-do-eet" target="_blank" rel="noopener">EET 2.0: evidence dokladu do EET</a>.
+**FAPI do EET nic neodesílá automaticky.** O tom, zda konkrétní platba evidenci podléhá, rozhodujete vy. Tržbu pak zaevidujete sami tlačítkem **Evidovat do EET** v detailu uhrazeného dokladu, každý doklad zvlášť. Tlačítko se zobrazí, až ve FAPI nastavíte <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">propojení s EET</a>. Postup evidence najdete v návodu <a href="/article/eet-2-0-evidence-dokladu-do-eet" target="_blank" rel="noopener">EET 2.0: evidence dokladu do EET</a>.
 :::
 
 :::note
 Článek shrnuje zákon a zveřejněné výklady finanční správy známé k 21. 12. 2026. **Nenahrazuje daňové poradenství.** U situací, které označujeme jako sporné, se poraďte se svým daňovým poradcem nebo se obraťte na finanční správu.
+
+Odstavce uvozené slovy **Ve FAPI** popisují jen to, co FAPI technicky umožňuje. Neříkají, zda konkrétní platba evidenci podléhá.
 :::
 
 **V článku najdete:**
@@ -91,7 +100,8 @@ Pro online prodejce je nejdůležitější jedno pravidlo: **eviduje se platba, 
 - [Kdy je potřeba tržbu zaevidovat](#kdy-je-potreba-trzbu-zaevidovat)
 - [Zálohy, doplatky a splátky](#zalohy-doplatky-a-splatky)
 - [Vratky a opravy](#vratky-a-opravy)
-- [Dobrovolnou evidenci](#dobrovolna-evidence)
+- [Dobrovolná evidence](#dobrovolna-evidence)
+- [Které doklady lze ve FAPI evidovat](#ktere-doklady-lze-ve-fapi-evidovat)
 - [Co zařídit u finanční správy](#co-zaridit-u-financni-spravy)
 - [Oficiální zdroje](#oficialni-zdroje)
 
@@ -121,6 +131,8 @@ Na způsobu placení přitom nezáleží. Kontaktní platbou může být hotovos
 **Rozhoduje skutečná úhrada, ne údaj na faktuře.** Fakturu se způsobem úhrady „převodem“, kterou zákazník zaplatí hotově na místě, evidovat musíte. Fakturu „hotově“, kterou zákazník nakonec uhradí převodem na dálku, evidovat nemusíte.
 
 ## Přehled podle typu úhrady
+
+Tabulka shrnuje povinnost podle zákona a zveřejněných výkladů finanční správy. Co z toho lze zaevidovat ve FAPI, popisuje část [Které doklady lze ve FAPI evidovat](#ktere-doklady-lze-ve-fapi-evidovat).
 
 | Jak zákazník zaplatil | Eviduje se? | Poznámka |
 | --- | --- | --- |
@@ -155,19 +167,25 @@ Podrobnější příklady najdete na stránce [Evidence tržeb v praxi](https://
 U těchto situací nemáme jednoznačné oficiální stanovisko. Uvádíme, kam dostupné zdroje směřují. **Rozhodnutí je na vás a doporučujeme ho probrat s daňovým poradcem.**
 
 - **Dobírka zaplacená kartou kurýrovi nebo na výdejním místě dopravce.** Zákonná výjimka pro dobírku mluví jen o hotovosti a web finanční správy tuto situaci neřeší. Důvodová zpráva k zákonu naznačuje, že se taková platba u prodejce neeviduje. Výslovné potvrzení finanční správy ale chybí.
-- **Platební odkaz nebo platební brána zaplacená na telefonu přímo u pultu.** Technicky jde o online platbu. Podle důvodové zprávy k zákonu je to ale kontaktní platba, pokud zákazník zboží nebo službu na místě zároveň přebírá. Stejně finanční správa odpověděla u objednávky přes web zaplacené QR kódem v provozovně. Pro platbu při osobním kontaktu mimo provozovnu, například u stolku na konferenci, výslovné stanovisko chybí.
+- **Platební odkaz nebo platební brána zaplacená na telefonu přímo u pultu.** Technicky jde o online platbu. Podle důvodové zprávy k zákonu je ale taková platba ve vaší provozovně kontaktní, pokud tam zákazník objednané zboží nebo službu zároveň přebírá. Stejně finanční správa odpověděla u objednávky přes web zaplacené QR kódem v provozovně. Pro platbu při osobním kontaktu mimo provozovnu, například u stolku na konferenci, výslovné stanovisko chybí.
 - **Které služby dopravců jsou „poštovní službou“.** Výjimka pro hotovostní dobírku platí jen pro poštovní služby. Provozovatele najdete v [evidenci Českého telekomunikačního úřadu](https://ctu.gov.cz/vyhledavaci-databaze/evidence-provozovatelu-poskytujicich-nebo-zajistujicich-postovni-sluzby-od-2024). Žádný oficiální zdroj ale nepotvrzuje, že poštovní službou je každá služba dopravce s výběrem dobírky.
-- **Předplatné a opakované platby kartou.** Žádný oficiální zdroj je výslovně nezmiňuje. Z definice kontaktní platby vyplývá, že se neevidují, protože probíhají na dálku bez osobního kontaktu.
+- **Předplatné a opakované platby kartou.** Žádný oficiální zdroj je výslovně nezmiňuje. Z definice kontaktní platby dovozujeme, že se neevidují, protože probíhají na dálku bez osobního kontaktu. Jde o náš výklad, ne o stanovisko finanční správy.
 - **Ojedinělý příjem.** Pokud běžně prodáváte online a hotovost přijmete výjimečně, může jít o ojedinělý příjem, který se neeviduje. Zákon hranici neurčuje. Podle finanční správy rozhoduje, zda váš obchodní model s takovým příjmem počítá.
 
-Závazné posouzení konkrétní tržby zákon neumožňuje. S dotazem se můžete obrátit na infolinku finanční správy 953 109 109, kterou uvádí web [eet.gov.cz](https://eet.gov.cz/).
+Se závazným posouzením, zda je konkrétní platba evidovanou tržbou, zákon nepočítá. S dotazem se můžete obrátit na infolinku finanční správy 953 109 109, kterou uvádí web [eet.gov.cz](https://eet.gov.cz/).
 
 ## Kdy je potřeba tržbu zaevidovat
 
 - **Nejpozději v okamžiku, kdy platbu přijmete.** U platby kartou, QR kódem nebo převodem při osobním kontaktu je to okamžik, kdy zákazník platbu zadá, ne až připsání peněz na účet.
-- **Zákon nezná lhůtu „do konce dne“ ani „do vystavení faktury“.** Lhůta 48 hodin platí jen pro případ, kdy se tržbu nepodaří odeslat kvůli výpadku spojení nebo poruše.
-- **Zákon dovoluje evidovat i předem**, pokud je tržba dostatečně určitá. Finanční správa uvádí jako příklad vystavení dodacího listu před rozvozem zboží. Když zákazník nakonec nezaplatí, evidence se stornuje. **Ve FAPI evidence předem možná není:** tlačítko pro evidenci se nabídne až u uhrazeného dokladu. Doklad proto označte jako zaplacený ve chvíli, kdy platbu přijímáte, a hned poté ji zaevidujte.
+- **Zákon nezná lhůtu „do konce dne“ ani „do vystavení faktury“.** Lhůta 48 hodin platí jen pro případ, kdy se údaje nepodaří odeslat kvůli výpadku spojení nebo poruše. I tehdy je potřeba odeslat je bez odkladu po odstranění příčiny, nejpozději do 48 hodin od platby.
+- **Zákon dovoluje evidovat i předem**, pokud je tržba dostatečně určitá. Finanční správa uvádí jako příklad vystavení dodacího listu před rozvozem zboží. Když zákazník nakonec nezaplatí, evidence se stornuje.
 - **Pozdější zaevidování kontaktní platby je vaše právní riziko.** Zákon za neodeslání nebo pozdní odeslání údajů umožňuje uložit pokutu do 500 000 Kč. Povinnost tržbu odeslat přitom trvá i po zmeškání lhůty.
+
+**Ve FAPI:**
+
+- **Evidence předem možná není.** Tlačítko **Evidovat do EET** se nabídne až u uhrazeného dokladu. Doklad proto <a href="/article/219-jak-oznacit-objednavku-jako-zaplacenou" target="_blank" rel="noopener">označte jako zaplacený</a> ve chvíli, kdy platbu přijímáte, a hned poté ji zaevidujte.
+- V okně evidence je pole **Datum a čas přijetí platby**. Evidujete-li platbu se zpožděním, uveďte v něm okamžik, kdy jste ji skutečně přijali. Čas v budoucnosti FAPI nepřijme.
+- Když EET na odeslání neodpoví, zůstane evidence ve stavu **Čeká na potvrzení** a FAPI ji odesílá znovu samo. Podrobnosti jsou v návodu <a href="/article/eet-2-0-evidence-dokladu-do-eet" target="_blank" rel="noopener">EET 2.0: evidence dokladu do EET</a>.
 
 :::caution
 **Leden 2027 „bez sankcí“ není v zákoně.** Finanční správa [veřejně přislíbila](https://financnisprava.gov.cz/cs/financni-sprava/novinky/novinky-2026/eet-2-0-je-ve-zkusebnim-provozu), že v lednu 2027 poběží pilotní režim a sankce ukládat nebude. Jde o příslib, ne o zákonný nárok. Povinnost evidovat platí od 1. ledna 2027 a odeslané údaje jsou ostré, ne testovací.
@@ -175,28 +193,61 @@ Závazné posouzení konkrétní tržby zákon neumožňuje. S dotazem se může
 
 ## Zálohy, doplatky a splátky
 
-Každá platba se posuzuje samostatně. Zaplatí-li zákazník zálohu převodem a doplatek hotově při předání, eviduje se jen doplatek. Stejné pravidlo platí pro splátky.
+**Podle zákona** se každá platba posuzuje samostatně. Zaplatí-li zákazník zálohu převodem na dálku a doplatek hotově při předání, eviduje se jen doplatek. Stejné pravidlo platí pro splátky.
 
 Záloha přijatá při osobním kontaktu je podle zákona evidovanou tržbou stejně jako jiná kontaktní platba.
 
-**Jak je to ve FAPI:**
+**Ve FAPI:**
 
-- **Zálohovou fakturu samotnou ve FAPI evidovat nelze.** Když zálohu přijmete hotově nebo osobně kartou, označte zálohovou fakturu jako zaplacenou a zaevidujte doklad, který FAPI k této úhradě vystaví, tedy doklad o přijetí platby nebo daňový doklad.
-- Doklad o přijetí platby a faktura vystavená ze stejné zálohy popisují **jednu a tu samou platbu**. FAPI ji proto dovolí zaevidovat jen jednou.
-- Splátky jsou samostatné doklady a evidují se každá zvlášť.
-- Doklad o přijetí platby, fakturu a zjednodušený daňový doklad lze evidovat až ve chvíli, kdy jsou označené jako zaplacené.
+- **Zálohovou fakturu samotnou evidovat nelze**, ani když je zaplacená. Když zálohu přijmete hotově nebo osobně kartou, označte zálohovou fakturu jako zaplacenou a zaevidujte doklad, který k ní po zaplacení vznikne, tedy doklad o přijetí platby nebo daňový doklad.
+- Doklad o přijetí platby a faktura vystavená ze stejné zálohy popisují **jednu a tu samou platbu**. FAPI ji proto dovolí zaevidovat jen jednou, u jednoho z těchto dokladů.
+- <a href="/article/47-prodej-na-splatky" target="_blank" rel="noopener">Splátky</a> jsou samostatné doklady a každou evidujete zvlášť, vždy po jejím uhrazení.
+- FAPI odesílá vždy **celkovou částku dokladu** v Kč včetně DPH a v okně evidence ji nelze změnit. Zaevidovat jen část částky jednoho dokladu proto nejde.
 
 ## Vratky a opravy
 
-- **Vracíte zákazníkovi evidovanou tržbu kontaktně** (v hotovosti nebo osobně)? Evidujte ji jako zápornou tržbu. Ve FAPI k tomu slouží opravný daňový doklad a tlačítko **Evidovat vratku do EET**. Opravný daňový doklad kvůli tomu nemusí být označený jako zaplacený, původní platba ale musí mít potvrzenou evidenci.
-- **Vracíte peníze převodem na účet**, nebo vracíte platbu, která evidovanou tržbou nebyla? Vratku podle metodiky finanční správy evidovat nemusíte.
-- **Zaevidovali jste tržbu omylem nebo se špatnými údaji?** Oprava se provádí novým záznamem s opačnou částkou. Ve FAPI k tomu slouží tlačítko **Stornovat evidenci**.
+**Podle zákona a metodiky finanční správy:**
+
+- **Vracíte zákazníkovi evidovanou tržbu kontaktně** (v hotovosti nebo osobně)? Vratka se eviduje jako záporná tržba při vrácení peněz.
+- **Vracíte peníze převodem na účet**, nebo vracíte platbu, která evidovanou tržbou nebyla? Vratku evidovat nemusíte.
+- **Zaevidovali jste tržbu omylem nebo se špatnými údaji?** Oprava se provádí novým záznamem s opačnou částkou.
+
+**Ve FAPI:**
+
+- Vratku evidujete z detailu <a href="/article/127-jak-vytvorit-opravny-danovy-doklad" target="_blank" rel="noopener">opravného daňového dokladu</a> tlačítkem **Evidovat vratku do EET**. Opravný daňový doklad kvůli tomu nemusí být označený jako zaplacený. Samotné vystavení opravného daňového dokladu do EET nic neodešle.
+- Tlačítko se nabídne jen tehdy, když má platba původního dokladu **potvrzenou evidenci** v EET. Vratku platby, kterou jste přes FAPI nezaevidovali, proto ve FAPI zaevidovat nejde.
+- FAPI odešle celkovou částku opravného daňového dokladu v Kč včetně DPH, tedy zápornou částku.
+- Chybnou evidenci opravíte u potvrzeného záznamu tlačítkem **Stornovat evidenci**. Po potvrzeném stornu můžete platbu zaevidovat znovu.
 
 Postup pro oba případy je v návodu <a href="/article/eet-2-0-evidence-dokladu-do-eet" target="_blank" rel="noopener">EET 2.0: evidence dokladu do EET</a>.
 
 ## Dobrovolná evidence
 
-Zaevidovat můžete i tržbu, která evidenci nepodléhá. Finanční správa uvádí, že takový postup nebude rozporovat a že při pochybnostech zaevidováním chybu neuděláte. Chybou je naopak odeslat stejnou tržbu bezdůvodně vícekrát bez storna.
+Zaevidovat můžete i tržbu, která evidenci nepodléhá. Finanční správa uvádí, že takový postup nebude rozporovat a že při pochybnostech zaevidováním chybu neuděláte. Za pochybení naopak důvodová zpráva k zákonu označuje, když údaje o stejné tržbě odešlete bezdůvodně vícekrát a neopravíte to stornem.
+
+**Ve FAPI** stejnou platbu podruhé zaevidovat nejde, dokud její evidence platí nebo čeká na potvrzení. Dobrovolně také nezaevidujete vratku platby, která potvrzenou evidenci nemá.
+
+## Které doklady lze ve FAPI evidovat
+
+Tato část popisuje jen technická pravidla FAPI. O tom, zda platba evidenci podléhá, nevypovídá.
+
+Řádek **EET** se v detailu dokladu zobrazí, když má účet nastavené <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">propojení s EET</a>, účet i dodavatel na dokladu mají českou adresu a doklad je vystavený, tedy má číslo.
+
+| Doklad | Lze ho evidovat? |
+| --- | --- |
+| Doklad o přijetí platby, faktura, zjednodušený daňový doklad | **Ano**, jakmile je označený jako zaplacený. Tlačítkem **Evidovat do EET** se eviduje tržba. |
+| Opravný daňový doklad | **Ano**, i když není označený jako zaplacený. Tlačítkem **Evidovat vratku do EET** se eviduje vratka, ale jen když má platba původního dokladu potvrzenou evidenci. |
+| Zálohová faktura | **Ne.** Eviduje se až doklad o přijetí platby nebo daňový doklad, který k ní po zaplacení vznikne. |
+| Neuhrazený doklad | **Ne**, s výjimkou opravného daňového dokladu. |
+| Stornovaný doklad | **Ne.** |
+
+Dále platí:
+
+- **Každou platbu lze zaevidovat jen jednou.** Když už má doklad potvrzenou evidenci nebo evidenci, která čeká na potvrzení, tlačítko se nezobrazí. V řádku **EET** je místo něj věta **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** Tlačítko se vrátí po potvrzeném stornu evidence.
+- **Eviduje se vždy celková částka dokladu** v Kč včetně DPH.
+- **Každý doklad evidujete ručně a zvlášť.** Automatická ani hromadná evidence ve FAPI není.
+
+Když doklad evidovat nejde, uvidíte důvod přímo v řádku **EET**. Další podmínky odeslání a všechna hlášení popisuje návod <a href="/article/eet-2-0-evidence-dokladu-do-eet" target="_blank" rel="noopener">EET 2.0: evidence dokladu do EET</a>.
 
 ## Co zařídit u finanční správy
 
@@ -204,11 +255,13 @@ Pokud kontaktní platby přijímáte, potřebujete před první evidovanou tržb
 
 1. **Aktivovat evidenci tržeb** v Daňové informační schránce plus (DIS+) na portálu MOJE daně.
 2. **Oznámit evidenční jednotky.** Evidenční jednotkou je provozovna, internetová stránka nebo aplikace, dopravní prostředek, případně vy sami, pokud podnikáte mimo tyto jednotky. Kdo přijímá platby jen na dálku, internetovou stránku oznamovat nemusí. Jakmile ale aspoň v jedné jednotce evidované tržby přijímáte, oznamují se všechny jednotky, přes které přijímáte tržby, tedy i web.
-3. **Získat pokladní certifikát.** Je zdarma a stáhnete ho v části Správa pokladních certifikátů EET.
+3. **Získat pokladní certifikát.** Je zdarma a získáte ho na portálu MOJE daně (DIS+) v části Správa pokladních certifikátů EET.
 
 Úřední postup popisuje stránka [Jak začít evidovat](https://eet.gov.cz/cs/zacinam-s-eet/jak-zacit-evidovat). Jak certifikát nahrát do FAPI, najdete v návodu <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">EET 2.0: propojení FAPI s evidencí tržeb</a>.
 
-Zákon o evidenci tržeb neukládá povinnost vystavit účtenku a potvrzovací kód (POK) na dokladu být nemusí. Povinnost vydat doklad vám ale může plynout z jiných předpisů, například ze zákona o DPH.
+**Ve FAPI** může mít účet jen jedno propojení s EET, tedy jeden certifikát, jednu evidenční jednotku a jedno označení pokladního zařízení. Propojení je dostupné jen účtům s českou adresou.
+
+Zákon o evidenci tržeb neukládá povinnost vystavit účtenku a potvrzovací kód (POK) na dokladu být nemusí. Povinnost vydat doklad vám ale může plynout z jiných předpisů, například ze zákona o DPH. Ve FAPI najdete POK v detailu dokladu v části **Evidence EET**.
 
 ## Oficiální zdroje
 

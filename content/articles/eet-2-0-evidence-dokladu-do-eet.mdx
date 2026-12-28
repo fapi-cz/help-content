@@ -16,7 +16,7 @@ keywords:
   - storno evidence
   - opravný daňový doklad
 order: 360
-updatedAt: 2026-12-22T20:27:00.000Z
+updatedAt: 2026-12-28T08:10:28.000Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -99,7 +99,7 @@ Platbu do nové evidence tržeb (EET 2.0) odešlete ve FAPI z detailu konkrétn�
 - [Stavy evidence](#2-zkontrolujte-stav-evidence)
 - [Opakované pokusy a upozornění](#opakovane-pokusy-a-upozorneni)
 - [Vratky](#vratky)
-- [Storno chybné evidence](#storno-chybne-evidence)
+- [Storno chybné evidence a mazání dokladu](#storno-chybne-evidence)
 - [Zálohy, doklady o platbě a splátky](#zalohova-faktura-doklad-o-platbe-a-faktura)
 - [Důvody odmítnutí](#duvody-odmitnuti-a-co-s-nimi)
 - [Současná omezení](#soucasna-omezeni)
@@ -115,59 +115,57 @@ Platbu do nové evidence tržeb (EET 2.0) odešlete ve FAPI z detailu konkrétn�
 
 Na dokladu, který už nějakou evidenci má, zůstává řádek i po odebrání propojení. Je v něm text **Účet nemá propojení s EET. Nejprve ho nastavte v Nastavení → Propojení aplikací.** a tlačítko **Nastavit propojení**.
 
-Zda v něm FAPI nabídne tlačítko pro evidenci, záleží na druhu a stavu dokladu:
+Zda FAPI v řádku nabídne tlačítko pro evidenci, záleží na druhu a stavu dokladu:
 
 | Doklad | Kdy ho lze evidovat |
 | --- | --- |
 | Doklad o přijetí platby, faktura (daňový doklad), zjednodušený daňový doklad | Jen když je **uhrazený**. Eviduje se tržba. |
-| Opravný daňový doklad | I když není označený jako uhrazený. Eviduje se [vratka](#vratky). Tlačítko se nabídne jen tehdy, když má původní platba potvrzenou evidenci. |
+| Opravný daňový doklad | I když není označený jako uhrazený. Eviduje se [vratka](#vratky), a to jen tehdy, když má původní platba potvrzenou evidenci. |
 | Zálohová faktura | **Nelze.** Eviduje se až doklad, který vznikne po jejím zaplacení, viz [Zálohová faktura, doklad o platbě a faktura](#zalohova-faktura-doklad-o-platbe-a-faktura). |
 
-Když doklad evidovat nejde, tlačítko se nezobrazí a v řádku **EET** je místo něj důvod:
+Když doklad evidovat nejde, tlačítko se nezobrazí a v řádku **EET** je důvod:
 
-- **Doklad je stornovaný, do EET ho proto evidovat nelze.**
-- **Zálohovou fakturu do EET evidovat nelze. Zaevidujte doklad o přijetí platby nebo daňový doklad, který k ní po zaplacení vznikne.**
 - **Doklad není uhrazený. Do EET se eviduje až přijatá platba, doklad proto nejprve označte jako zaplacený.**
+- **Zálohovou fakturu do EET evidovat nelze. Zaevidujte doklad o přijetí platby nebo daňový doklad, který k ní po zaplacení vznikne.**
+- **Doklad je stornovaný, do EET ho proto evidovat nelze.**
+- **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** U opravného daňového dokladu **Tato vratka už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** Platba už potvrzenou nebo čekající evidenci má. Tlačítko se znovu nabídne po potvrzeném [stornu evidence](#storno-chybne-evidence), nebo když evidence skončí ve stavu **Zamítnuto**.
 - U opravného daňového dokladu: **Platba, kterou tento opravný daňový doklad vrací, nemá potvrzenou evidenci v EET, vratka se proto do EET neeviduje.**
 
 Tlačítko dále vyžaduje aktivní tarif a oprávnění, se kterým můžete doklad například stornovat nebo označit jako uhrazený.
 
-Pro samotné odeslání navíc platí:
+Při odeslání FAPI ještě kontroluje:
 
-- V ostrém provozu musí být DIČ dodavatele na dokladu, pokud je vyplněné, stejné jako **DIČ poplatníka** v propojení s EET. V testovacím prostředí FAPI DIČ neporovnává.
-- Doklad musí mít celkovou částku v Kč. U běžného dokladu kladnou, u opravného daňového dokladu zápornou, nejvýše 99 999 999,99 Kč.
-- Testovací doklad lze evidovat jen v testovacím prostředí EET.
+- **DIČ.** V ostrém provozu musí být DIČ dodavatele na dokladu, pokud je vyplněné, stejné jako **DIČ poplatníka** v propojení s EET. V testovacím prostředí FAPI DIČ neporovnává.
+- **Částku.** Doklad musí mít celkovou částku v Kč. U běžného dokladu kladnou, u opravného daňového dokladu zápornou, nejvýše 99 999 999,99 Kč.
+- **Režim dokladu.** Testovací doklad lze evidovat jen v testovacím prostředí EET.
 
 ## 1. Zaevidujte platbu
 
 1. Otevřete <a href="https://web.fapi.cz/invoice/" target="_blank" rel="noopener">Faktury</a> a detail dokladu, jehož platbu právě přijímáte.
 2. Pokud doklad ještě není uhrazený, označte ho tlačítkem **Označit jako zaplacené**. Postup je v návodu <a href="/article/219-jak-oznacit-objednavku-jako-zaplacenou" target="_blank" rel="noopener">Jak označit objednávku jako zaplacenou</a>. U zálohové faktury pak otevřete doklad, který FAPI k její úhradě vystavilo.
-3. V řádku **EET** klikněte na **Evidovat do EET**. Dokud doklad žádnou evidenci nemá, je v řádku text **Doklad zatím nebyl do EET odeslán.**
-4. Otevře se okno, ve kterém FAPI připomíná pravidla:
-   - **Evidence se týká plateb přijatých při osobním kontaktu se zákazníkem nebo v provozovně prodávajícího, tedy hotově, kartou nebo QR kódem na místě.**
-   - **Platby na dálku (platební brána, bankovní převod, QR kód na webu) evidovat nemusíte.**
-   - **Tržbu je potřeba zaevidovat nejpozději v okamžiku přijetí platby.**
-   - **FAPI odešle do EET celkovou částku dokladu v Kč včetně DPH.**
-5. Zkontrolujte pole **Datum a čas přijetí platby**. Podrobnosti najdete [níže](#datum-a-cas-prijeti-platby).
-6. Potvrďte tlačítkem **Evidovat do EET**.
+3. V řádku **EET** klikněte na **Evidovat do EET**. Dokud doklad žádnou evidenci nemá, je nad tlačítkem text **Doklad zatím nebyl do EET odeslán.**
+4. Otevře se okno, ve kterém FAPI připomíná, kterých plateb se evidence týká a že do EET odešle celkovou částku dokladu v Kč včetně DPH. Zkontrolujte v něm pole **Datum a čas přijetí platby**. Podrobnosti najdete [níže](#datum-a-cas-prijeti-platby).
+5. Potvrďte tlačítkem **Evidovat do EET**.
 
 FAPI platbu ihned odešle a vrátí vás na detail dokladu s jednou z těchto zpráv:
 
 | Zpráva | Co znamená |
 | --- | --- |
 | **EET evidenci potvrdila. Potvrzovací kód (POK) najdete na dokladu v části Evidence EET.** | Tržba je zaevidovaná. |
-| **EET evidenci zatím nepotvrdila. FAPI ji odešle znovu automaticky, stav uvidíte na dokladu v části Evidence EET.** | Evidence čeká na potvrzení. **Doklad neevidujte znovu**, FAPI pokusy opakuje samo. |
+| **EET evidenci zatím nepotvrdila. FAPI ji odešle znovu automaticky, stav uvidíte na dokladu v části Evidence EET.** | Evidence čeká na potvrzení. Nemusíte dělat nic, FAPI pokusy [opakuje samo](#opakovane-pokusy-a-upozorneni). |
 | **Testovací prostředí EET evidenci potvrdilo. Nejde o evidenci tržby podle zákona.** | Propojení používá testovací prostředí. Záznam nemá právní účinek. |
 | Chybové hlášení s důvodem | Evidence buď vůbec nevznikla, nebo vznikla a skončila ve stavu **Zamítnuto**. Poznáte to podle toho, zda v části **Evidence EET** přibyl záznam. Význam hlášení najdete v části [Důvody odmítnutí](#duvody-odmitnuti-a-co-s-nimi). |
+
+Dokud je evidence potvrzená nebo čeká na potvrzení, tlačítko **Evidovat do EET** se na dokladu nezobrazuje. V řádku **EET** je místo něj text **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** Stejnou platbu tak nezaevidujete dvakrát.
 
 ## Datum a čas přijetí platby
 
 Do EET se odesílá okamžik, kdy jste platbu přijali. Podle zákona je to okamžik přijetí platby, nebo okamžik, kdy zákazník zadal příkaz k platbě, pokud k tomu došlo dřív.
 
-- FAPI pole předvyplní časem úhrady dokladu. Pokud má úhrada jen datum bez času, předvyplní aktuální čas.
+- FAPI pole předvyplní časem úhrady dokladu včetně sekund. Pokud má úhrada jen datum bez času, předvyplní aktuální čas.
 - U pole je nápověda **Nepovinné. Když pole vymažete, použije se čas úhrady dokladu. Pokud u úhrady čas chybí, použije se aktuální čas.**
 - Čas nesmí být v budoucnosti.
-- Každá evidence z vašeho pokladního zařízení musí mít **jiný čas**. Při evidenci dvou plateb přijatých krátce po sobě proto zadejte u každé přesný čas, který se liší aspoň o sekundu.
+- Každá evidence z vašeho pokladního zařízení musí mít **jiný čas**. Evidenci se stejným časem, jaký už má jiná čekající nebo potvrzená evidence vašeho účtu, FAPI odmítne ještě před odesláním a do EET nic neodešle. Při evidenci dvou plateb přijatých krátce po sobě proto zadejte u každé přesný čas, který se liší aspoň o sekundu.
 
 U opravného daňového dokladu se pole jmenuje **Datum a čas vrácení platby**, viz [Vratky](#vratky).
 
@@ -194,14 +192,18 @@ Jakmile má doklad aspoň jeden záznam, zobrazuje se v jeho detailu část **Ev
 | **Druh** | **Tržba**, **Vratka** nebo **Storno**. Záznam z testovacího prostředí má navíc označení **TEST**. |
 | **Částka** | Částka odeslaná do EET v Kč. U vratky a u storna tržby je záporná. |
 | **Datum a čas** | Datum a čas odeslaný do EET: u tržby čas přijetí platby, u vratky čas jejího vrácení, u storna čas storna. |
-| **Stav** | **Čeká na potvrzení**, **Potvrzeno** nebo **Zamítnuto**. U nepotvrzeného záznamu je pod stavem důvod a postup nápravy, u čekajícího záznamu uvozený textem **Poslední chyba:**. Pokud EET odpověděla chybou, následuje řádek **Odpověď EET:** se zněním a kódem chyby. U příčin, které se řeší v propojení, je tu i odkaz **Nastavení propojení s EET**. |
+| **Stav** | **Čeká na potvrzení**, **Potvrzeno** nebo **Zamítnuto**. U nepotvrzeného záznamu je pod stavem důvod. |
 | **POK** | Potvrzovací kód, který EET vydala. |
+
+V posledním sloupci je u nepotvrzeného záznamu tlačítko **Odeslat znovu** a u potvrzené tržby nebo vratky tlačítko **Stornovat evidenci**.
 
 Co jednotlivé stavy znamenají:
 
 - **Potvrzeno** – EET tržbu přijala a vydala potvrzovací kód (POK). Tím je evidence dokončená.
-- **Čeká na potvrzení** – EET zatím neodpověděla nebo hlásí dočasnou chybu. FAPI odesílá stejné údaje znovu automaticky. Nemusíte dělat nic, jen stav později zkontrolujte.
+- **Čeká na potvrzení** – EET zatím neodpověděla nebo hlásí dočasnou chybu. FAPI odesílá stejné údaje znovu automaticky. Nemusíte dělat nic, jen stav později zkontrolujte. Důvod pod stavem je uvozený textem **Poslední chyba:**.
 - **Zamítnuto** – EET evidenci odmítla, nebo ji FAPI nemohlo odeslat, například kvůli vypršenému certifikátu. **Automaticky se znovu neodesílá.** FAPI o zamítnutí vytvoří upozornění. Odstraňte příčinu podle textu u záznamu a použijte tlačítko **Odeslat znovu**.
+
+Pokud EET odpověděla chybou, je pod důvodem řádek **Odpověď EET:** se zněním a kódem chyby. U příčin, které se řeší v propojení, je tu i odkaz **Nastavení propojení s EET**.
 
 Pod tabulkou se u testovacích záznamů zobrazuje upozornění **Záznamy označené TEST byly odeslány do testovacího prostředí EET. Nejde o evidenci tržeb podle zákona.**
 
@@ -209,14 +211,12 @@ Aktuální stav uvidíte po novém otevření nebo obnovení detailu dokladu.
 
 ## Opakované pokusy a upozornění
 
-**Automatické pokusy.** U evidence ve stavu **Čeká na potvrzení** zkouší FAPI odeslání znovu samo. První další pokus následuje po minutě, rozestupy se pak zdvojnásobují až na jednu hodinu a dál zůstávají hodinové. Pokusy nejsou časově omezené. Pokračují, dokud EET evidenci nepotvrdí nebo neodmítne. Údaje o tržbě včetně času zůstávají stejné.
+**Automatické pokusy.** Evidenci ve stavu **Čeká na potvrzení** odesílá FAPI znovu samo. První další pokus následuje po minutě, rozestupy se pak zdvojnásobují až na jednu hodinu a dál zůstávají hodinové. Pokusy nejsou časově omezené. Pokračují, dokud EET evidenci nepotvrdí nebo dokud evidence neskončí ve stavu **Zamítnuto**. Údaje o tržbě včetně času zůstávají stejné.
 
-**Tlačítko Odeslat znovu.** Zobrazuje se u každého záznamu, který není potvrzený.
+**Tlačítko Odeslat znovu.** Zobrazuje se u každého záznamu, který není potvrzený. Odesílá vždy původní údaje, čas ani částku jím nezměníte.
 
 - U stavu **Čeká na potvrzení** jím vyvoláte okamžitý pokus a nemusíte čekat na další automatický.
-- U stavu **Zamítnuto** je to jediný způsob, jak evidenci odeslat znovu. Použijte ho po odstranění příčiny, například po nahrání platného certifikátu.
-
-Odesílají se vždy původní údaje. Čas ani částku tímto tlačítkem nezměníte.
+- U stavu **Zamítnuto** ho použijte po odstranění příčiny, například po nahrání platného certifikátu. Sama se zamítnutá evidence znovu neodešle.
 
 **Upozornění.** FAPI vytváří ve zvonečku tato upozornění:
 
@@ -232,9 +232,7 @@ Kliknutím na upozornění se dostanete na doklad, kde je důvod i postup nápra
 Hranice 24 a 48 hodin v těchto upozorněních **nejsou zákonné lhůty**. Jen vás upozorňují, že evidence čeká nezvykle dlouho. V zákoně se 48 hodin týká jen případu, kdy se tržbu nepodařilo odeslat kvůli výpadku nebo poruše. Neznamená, že lze každou tržbu zaevidovat až do 48 hodin po platbě. Povinnost tržbu odeslat trvá i po uplynutí této lhůty.
 :::
 
-**Historie změn.** V <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">Historii změn</a> dokladu přibude po potvrzení záznam podle druhu evidence: **Tržba byla zaevidována do EET.**, **Vratka byla zaevidována do EET.** nebo **Storno bylo zaevidováno do EET.** Je u něj potvrzovací kód (POK) a částka, u testovacího záznamu také poznámka **TEST – testovací prostředí EET, nejde o evidenci tržby podle zákona.**
-
-Při prvním neúspěšném pokusu a při zamítnutí přibude záznam **Tržbu se nepodařilo zaevidovat do EET.**, **Vratku se nepodařilo zaevidovat do EET.** nebo **Storno se nepodařilo zaevidovat do EET.** s důvodem, případně i s kódem a zněním odpovědi EET.
+**Historie změn.** V <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">Historii změn</a> dokladu přibude po potvrzení záznam **Tržba byla zaevidována do EET.**, **Vratka byla zaevidována do EET.** nebo **Storno bylo zaevidováno do EET.** Při prvním neúspěšném pokusu a při zamítnutí přibude záznam **Tržbu se nepodařilo zaevidovat do EET.**, **Vratku se nepodařilo zaevidovat do EET.** nebo **Storno se nepodařilo zaevidovat do EET.** Odkaz **(více informací)** u záznamu zobrazí potvrzovací kód (POK) a částku, u neúspěchu důvod a případně kód a znění odpovědi EET. Záznam z testovacího prostředí má poznámku **TEST – testovací prostředí EET, nejde o evidenci tržby podle zákona.**
 
 ## Vratky
 
@@ -242,14 +240,10 @@ Vracíte-li zákazníkovi peníze za platbu, kterou jste zaevidovali, eviduje se
 
 1. K původnímu dokladu vystavte <a href="/article/127-jak-vytvorit-opravny-danovy-doklad" target="_blank" rel="noopener">opravný daňový doklad</a>. Kvůli evidenci ho nemusíte označovat jako uhrazený.
 2. V jeho detailu klikněte v řádku **EET** na **Evidovat vratku do EET**.
-3. Otevře se okno, ve kterém FAPI připomíná pravidla vratky:
-   - **Vratka se do EET eviduje jen tehdy, když má platba původního dokladu potvrzenou evidenci v EET.**
-   - **Vratku je potřeba zaevidovat nejpozději v okamžiku vrácení platby.**
-   - **FAPI odešle do EET celkovou částku opravného daňového dokladu v Kč včetně DPH, tedy zápornou částku.**
-4. V poli **Datum a čas vrácení platby** uveďte okamžik, kdy jste peníze vrátili. U pole je nápověda **Nepovinné. Když pole vymažete, použije se čas úhrady opravného daňového dokladu, jinak aktuální čas.**
-5. Potvrďte tlačítkem **Evidovat vratku do EET**.
+3. V okně, které se otevře, uveďte v poli **Datum a čas vrácení platby** okamžik, kdy jste peníze vrátili. U pole je nápověda **Nepovinné. Když pole vymažete, použije se čas úhrady opravného daňového dokladu, jinak aktuální čas.** FAPI do EET odešle celkovou částku opravného daňového dokladu v Kč včetně DPH, tedy zápornou částku.
+4. Potvrďte tlačítkem **Evidovat vratku do EET**.
 
-Tlačítko **Evidovat vratku do EET** FAPI nabídne jen tehdy, když má **původní platba potvrzenou evidenci** ve stejném prostředí. Jinak je v řádku **EET** místo tlačítka text **Platba, kterou tento opravný daňový doklad vrací, nemá potvrzenou evidenci v EET, vratka se proto do EET neeviduje.**
+Tlačítko **Evidovat vratku do EET** FAPI nabídne jen tehdy, když má **původní platba potvrzenou evidenci** ve stejném prostředí. Jinak je v řádku **EET** místo tlačítka text **Platba, kterou tento opravný daňový doklad vrací, nemá potvrzenou evidenci v EET, vratka se proto do EET neeviduje.** Po zaevidování je v řádku text **Tato vratka už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.**
 
 :::note
 Podle metodiky finanční správy se vratka evidovat nemusí, pokud původní platba evidovanou tržbou nebyla nebo pokud peníze vracíte jinak než kontaktně, například převodem na účet. Samotné vystavení opravného daňového dokladu ve FAPI do EET nic neodešle.
@@ -261,23 +255,25 @@ Zaevidovali jste platbu omylem, u špatného dokladu nebo se špatnou částkou 
 
 1. V části **Evidence EET** klikněte u potvrzeného záznamu na **Stornovat evidenci**.
 2. Potvrďte dotaz **Opravdu chcete tuto evidenci stornovat? Do EET se odešle nový záznam s opačnou částkou, u tržby tedy záporná tržba. Původní záznam v EET zůstane a storno nelze vzít zpět.**
-3. V tabulce přibude záznam druhu **Storno** s aktuálním časem. Původní záznam v ní zůstává.
+3. V tabulce přibude záznam druhu **Storno** s aktuálním časem. Původní záznam v ní zůstává, tlačítko **Stornovat evidenci** už u něj není.
 
 Pravidla storna:
 
-- Stornovat lze jen záznam druhu **Tržba** nebo **Vratka** ve stavu **Potvrzeno** a každý záznam jen jednou.
-- Storno samotné stornovat nelze.
+- Stornovat lze jen záznam druhu **Tržba** nebo **Vratka** ve stavu **Potvrzeno** a každý záznam jen jednou. Storno samotné stornovat nelze.
+- Storno má stejné stavy jako tržba. Pokud zůstane ve stavu **Čeká na potvrzení** nebo **Zamítnuto**, platí pro něj [opakované pokusy a tlačítko Odeslat znovu](#opakovane-pokusy-a-upozorneni).
+- Po potvrzeném stornu se v řádku **EET** znovu nabídne tlačítko **Evidovat do EET** a platbu dokladu můžete **zaevidovat znovu** se správnými údaji.
 - Na stavu dokladu storno nezávisí. Evidenci stornujete i u dokladu, který mezitím přestal být uhrazený nebo byl stornován.
-- Po potvrzeném stornu můžete platbu dokladu **zaevidovat znovu** se správnými údaji.
 - Storno neslouží k vrácení peněz zákazníkovi. Na to je určená [vratka](#vratky).
 
 :::caution
 **Úprava, storno ani smazání dokladu ve FAPI evidenci v EET nezmění.** Pokud zaevidovaný doklad později upravíte, stornujete nebo smažete, FAPI evidenci samo neopraví ani nestornuje. Totéž platí, když u něj zrušíte úhradu. Potřebnou opravu proveďte tlačítkem **Stornovat evidenci** dřív, než doklad smažete.
 :::
 
-**Mazání zaevidovaného dokladu.** Má-li doklad v ostrém provozu potvrzenou evidenci, která ještě nebyla stornována, doplní FAPI do potvrzení smazání upozornění **Doklad je zaevidovaný v EET. Smazáním dokladu se záznam z EET neodstraní, evidence tam zůstane. Pokud tam být nemá, nejprve ji na dokladu stornujte tlačítkem „Stornovat evidenci“.** Doklad smazat můžete, záznam v EET ale zůstane. Podobně FAPI upozorní u dokladu odeslaného přes Peppol. Při hromadném mazání, které je možné jen u testovacích dokladů, uvede v potvrzení počet takových dokladů: **Počet označených dokladů zaevidovaných v EET nebo odeslaných přes Peppol:** *(počet)*. **Smazáním ve FAPI se evidence v EET ani odeslání přes Peppol nezruší.**
+**Mazání zaevidovaného dokladu.** Co FAPI při mazání udělá, záleží na stavu evidence:
 
-Doklad, jehož evidence **čeká na potvrzení**, smazat nelze. V jeho detailu je místo tlačítka **Smazat** text **Doklad teď nelze smazat, protože jeho evidence v EET čeká na potvrzení. Počkejte, až ji EET potvrdí nebo zamítne. Potvrzenou evidenci, která v EET zůstat nemá, před smazáním dokladu stornujte.**
+- **Evidence čeká na potvrzení.** Doklad smazat nelze. V jeho detailu je místo tlačítka **Smazat** text **Doklad teď nelze smazat, protože jeho evidence v EET čeká na potvrzení. Počkejte, až ji EET potvrdí nebo zamítne. Potvrzenou evidenci, která v EET zůstat nemá, před smazáním dokladu stornujte.**
+- **Evidence je v ostrém provozu potvrzená a nebyla stornována.** Doklad smazat můžete, záznam v EET ale zůstane. FAPI na to upozorní v potvrzení smazání: **Doklad je zaevidovaný v EET. Smazáním dokladu se záznam z EET neodstraní, evidence tam zůstane. Pokud tam být nemá, nejprve ji na dokladu stornujte tlačítkem „Stornovat evidenci“.** Obdobně upozorní u dokladu odeslaného přes Peppol.
+- **Hromadné mazání.** Hromadně lze mazat jen testovací doklady. Pokud je mezi označenými doklad s potvrzenou evidencí nebo doklad odeslaný přes Peppol, doplní FAPI do potvrzení obecné upozornění **Mezi označenými doklady jsou doklady zaevidované v EET nebo odeslané přes Peppol. Smazáním ve FAPI se evidence v EET ani odeslání přes Peppol nezruší.**
 
 ## Zálohová faktura, doklad o platbě a faktura
 
@@ -289,7 +285,7 @@ Zákon přitom zálohu přijatou při osobním kontaktu za evidovanou tržbu pov
 2. Otevřete doklad, který FAPI k této úhradě vystavilo, tedy doklad o přijetí platby nebo daňový doklad.
 3. V jeho řádku **EET** klikněte na **Evidovat do EET**.
 
-Doklad o přijetí platby a faktura vystavená ze stejné zálohy popisují **jednu platbu**. Zaevidovat ji proto můžete jen u jednoho z nich. Při pokusu o druhou evidenci zobrazí FAPI hlášení **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** a větou **Blokující evidence je u dokladu č.** doplní, u kterého dokladu evidence je.
+Doklad o přijetí platby a faktura vystavená ze stejné zálohy popisují **jednu platbu**. Zaevidovat ji proto můžete jen u jednoho z nich. Jakmile má jeden z nich potvrzenou nebo čekající evidenci, u druhého FAPI tlačítko nenabídne a v řádku **EET** zobrazí text **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** Evidenci najdete v části **Evidence EET** u dokladu, u kterého jste ji provedli.
 
 **Splátky** jsou samostatné doklady a každou evidujete zvlášť, vždy po jejím uhrazení.
 
@@ -301,36 +297,26 @@ Doklad o přijetí platby a faktura vystavená ze stejné zálohy popisují **je
 
 ### Hlášení FAPI před odesláním
 
-Tato hlášení znamenají, že evidence nevznikla a FAPI do EET nic neodeslalo. Hlášení o chybějícím propojení, stornovaném dokladu, zálohové faktuře, neuhrazeném dokladu a o vratce k platbě bez potvrzené evidence uvidíte obvykle už v řádku **EET** místo tlačítka.
+Tato hlášení znamenají, že evidence nevznikla a FAPI do EET nic neodeslalo. K hlášení může FAPI připojit větu **Blokující evidence je u dokladu č.** nebo **Jde o platbu původního dokladu č.** s číslem dokladu, u kterého máte stav zkontrolovat.
 
 | Hlášení | Co udělat |
 | --- | --- |
-| **Účet nemá propojení s EET. Nejprve ho nastavte v Nastavení → Propojení aplikací.** | <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">Nastavte propojení</a> a akci zopakujte. |
-| **Evidence do EET je dostupná jen tehdy, když má účet i dodavatel na dokladu českou adresu.** | Zkontrolujte stát ve fakturačních údajích účtu a v adrese dodavatele na dokladu. |
-| **Doklad zatím nemá číslo. Nejprve ho vystavte.** | Doklad vystavte, aby získal číslo. |
-| **Doklad je stornovaný, do EET ho proto evidovat nelze.** | Stornovaný doklad evidovat nelze. Platbu evidujte u platného dokladu. |
-| **Zálohovou fakturu do EET evidovat nelze. Zaevidujte doklad o přijetí platby nebo daňový doklad, který k ní po zaplacení vznikne.** | Zálohovou fakturu označte jako zaplacenou a zaevidujte doklad, který k úhradě vznikl. Postup je v části [Zálohová faktura, doklad o platbě a faktura](#zalohova-faktura-doklad-o-platbe-a-faktura). |
-| **Doklad není uhrazený. Do EET se eviduje až přijatá platba, doklad proto nejprve označte jako zaplacený.** | Při převzetí platby doklad označte jako zaplacený a evidenci zopakujte. |
 | **Jde o testovací doklad. Testovací doklady lze evidovat jen v testovacím prostředí EET.** | Propojení je v ostrém provozu. Skutečnou platbu evidujte u ostrého dokladu. |
 | **DIČ dodavatele na dokladu se liší od DIČ poplatníka v propojení s EET. V ostrém provozu se musí shodovat.** | Porovnejte DIČ dodavatele na dokladu s údajem **DIČ poplatníka** v propojení. Opravte doklad, nebo nahrajte certifikát správného poplatníka. |
 | **Doklad nemá použitelnou celkovou částku v Kč. Platba musí mít kladnou částku, opravný daňový doklad zápornou, nejvýše 99 999 999,99 Kč.** | Zkontrolujte celkovou částku dokladu. Doklad s nulovou částkou evidovat nelze. |
 | **Zadaný čas přijetí platby je v budoucnosti. Zadejte čas, kdy jste platbu skutečně přijali.** U vratky: **Zadaný čas vrácení platby je v budoucnosti. Zadejte čas, kdy jste platbu skutečně vrátili.** | Opravte datum a čas v okně evidence. |
 | **Stejný čas přijetí platby už má jiná evidence tohoto účtu. EET vyžaduje pro každou tržbu na pokladním zařízení jiný čas, zadejte proto přesný čas přijetí této platby.** U vratky: **Stejný čas vrácení platby už má jiná evidence tohoto účtu. EET vyžaduje pro každý záznam na pokladním zařízení jiný čas, zadejte proto přesný čas vrácení této platby.** | Zadejte přesný čas, který se od jiné evidence liší aspoň o sekundu. |
 | **Ve stejném čase už má tento účet jinou evidenci. EET vyžaduje pro každý záznam na pokladním zařízení jiný čas, odešlete proto storno za okamžik znovu.** | Storno se odesílá s aktuálním časem. Chvíli počkejte a klikněte na **Stornovat evidenci** znovu. |
-| **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** U vratky: **Tato vratka už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** | Platbu ani vratku neevidujte podruhé. Stav zkontrolujte u dokladu, který FAPI v hlášení uvede. Pokud byla první evidence chybná, nejprve ji tam stornujte. |
-| **Platba, kterou tento opravný daňový doklad vrací, nemá potvrzenou evidenci v EET, vratka se proto do EET neeviduje.** | Původní platba evidovaná nebyla, nebo její evidence ještě není potvrzená. V prvním případě se vratka neeviduje, ve druhém počkejte na potvrzení. V detailu opravného daňového dokladu je tento text v řádku **EET** místo tlačítka. |
+| **Tato platba už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** U vratky: **Tato vratka už je v EET zaevidovaná, nebo její evidence čeká na potvrzení.** | Obvykle je tento text v řádku **EET** místo tlačítka. Jako chybu ho uvidíte hlavně při pokusu znovu odeslat zamítnutou evidenci, když stejnou platbu mezitím pokrývá jiná evidence. Platbu ani vratku neevidujte podruhé. Pokud je platná evidence chybná, nejprve ji stornujte. |
 | **Propojení s EET teď používá jiné prostředí nebo jiného poplatníka než tato evidence.** | Záznam vznikl s jiným nastavením propojení. Storno i vratku lze odeslat jen se stejným prostředím a stejným DIČ, jaké měla původní evidence. |
-| **Znovu odeslat lze jen evidenci, která čeká na potvrzení nebo byla zamítnuta.** | Záznam už je potvrzený, není co odesílat. |
-| **Stornovat lze jen potvrzenou evidenci. Evidenci, která čeká na potvrzení nebo byla zamítnuta, odešlete znovu.** | Počkejte na potvrzení, nebo použijte **Odeslat znovu**. |
-| **Storno nelze stornovat. Tržbu nebo vratku místo toho zaevidujte znovu.** | Použijte znovu tlačítko **Evidovat do EET**, u opravného daňového dokladu **Evidovat vratku do EET**. |
-| **Tato evidence už storno má.** | Zkontrolujte záznam druhu **Storno** v části **Evidence EET**. Pokud čeká na potvrzení, použijte u něj **Odeslat znovu**. |
+| **Účet nemá propojení s EET. Nejprve ho nastavte v Nastavení → Propojení aplikací.** | Propojení bylo odebráno. <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">Nastavte ho znovu</a> a akci zopakujte. |
 | **Akci se nepodařilo provést, stav evidence se mezitím změnil. Zkontrolujte část Evidence EET a zkuste to znovu.** | Stránka nebyla aktuální. Obnovte detail dokladu a akci podle nového stavu zopakujte. |
 
-K hlášení může FAPI připojit větu **Blokující evidence je u dokladu č.** nebo **Jde o platbu původního dokladu č.** s číslem dokladu, u kterého máte stav zkontrolovat.
+Důvody, které FAPI zobrazuje v řádku **EET** místo tlačítka, popisuje část [Než začnete](#nez-zacnete). Stejným textem FAPI odpoví i tehdy, když se stav dokladu změní až po otevření okna evidence.
 
 ### Důvody u záznamu v části Evidence EET
 
-U záznamu ve stavu **Čeká na potvrzení** nebo **Zamítnuto** vidíte pod stavem důvod. Stejný text je v Historii změn dokladu a při zamítnutí hned po odeslání také v chybovém hlášení. Pokud EET odpověděla chybou, je u důvodu také řádek **Odpověď EET:** se zněním a kódem chyby. Zprávy samotné EET jsou psané bez diakritiky.
+U záznamu ve stavu **Čeká na potvrzení** nebo **Zamítnuto** vidíte pod stavem důvod. Stejný text je v Historii změn dokladu a při zamítnutí hned po odeslání také v chybovém hlášení. Zprávy samotné EET v řádku **Odpověď EET:** jsou psané bez diakritiky.
 
 **FAPI zkouší znovu samo.** Záznam je ve stavu **Čeká na potvrzení** a nemusíte dělat nic.
 
@@ -339,25 +325,23 @@ U záznamu ve stavu **Čeká na potvrzení** nebo **Zamítnuto** vidíte pod sta
 | **S EET se nepodařilo spojit nebo neodpověděla včas. FAPI evidenci odešle znovu automaticky.** | EET neodpověděla nebo vrátila odpověď, kterou FAPI nedokázalo zpracovat. |
 | **EET teď nemůže evidenci zpracovat. FAPI ji odešle znovu automaticky.** | Dočasná chyba na straně EET, kód −1 nebo 8. |
 
-**Je potřeba váš zásah.** Záznam je ve stavu **Zamítnuto**. Odstraňte příčinu a klikněte u záznamu na **Odeslat znovu**. U příčin v propojení vede k nastavení odkaz **Nastavení propojení s EET**.
+**Je potřeba váš zásah.** Záznam je ve stavu **Zamítnuto**. Postup nápravy je součástí textu důvodu. Odstraňte příčinu a klikněte u záznamu na **Odeslat znovu**.
 
-| Důvod | Co udělat |
+| Důvod začíná slovy | Co udělat |
 | --- | --- |
-| **Účet nemá propojení s EET, evidenci proto nebylo možné odeslat. Nastavte propojení s EET a evidenci odešlete znovu.** | Propojení bylo odebráno. <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">Nastavte ho znovu</a> se stejným prostředím a certifikátem téhož poplatníka. |
-| **Propojení s EET teď používá jiné prostředí nebo jiného poplatníka než tato evidence, proto ji nebylo možné odeslat. Vraťte v propojení původní prostředí a certifikát téhož poplatníka a evidenci odešlete znovu.** | Vraťte původní nastavení propojení. Pokud má nové nastavení zůstat, zaevidujte platbu znovu tlačítkem **Evidovat do EET**. |
-| **Uložený pokladní certifikát se nepodařilo načíst. Nahrajte ho v propojení s EET znovu a evidenci odešlete znovu.** | Nahrajte certifikát v propojení znovu. |
-| **Platnost pokladního certifikátu vypršela, evidence proto nebyla do EET odeslána. Nahrajte v propojení s EET nový certifikát a evidenci odešlete znovu.** | FAPI evidenci do EET vůbec neodeslalo. <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb#platnost-a-vymena-certifikatu" target="_blank" rel="noopener">Nahrajte nový certifikát</a>. V Historii změn je u záznamu údaj **Platnost certifikátu vypršela:** s datem. |
-| **Zprávu pro EET se nepodařilo podepsat uloženým certifikátem. Nahrajte certifikát v propojení s EET znovu a evidenci odešlete znovu.** | Nahrajte certifikát v propojení znovu. |
-| **EET zprávu odmítla kvůli neplatnému kódování (chyba 2). Opakované odeslání nepomůže, napište prosím naší podpoře.** | Evidenci znovu neodesílejte a napište podpoře číslo dokladu. |
-| **EET zprávu odmítla, protože neodpovídá předepsanému formátu (chyba 3). Zkontrolujte v propojení s EET číslo evidenční jednotky a označení pokladního zařízení a evidenci odešlete znovu. Pokud chyba přetrvá, napište naší podpoře.** | Zkontrolujte v propojení číslo evidenční jednotky a označení pokladního zařízení. |
-| **EET odmítla podpis zprávy (chyba 4). Pokladní certifikát vypršel, byl zneplatněn nebo nepatří ke zvolenému prostředí. Nahrajte v propojení s EET platný certifikát a evidenci odešlete znovu.** | Nahrajte platný certifikát, který patří ke zvolenému prostředí. |
-| **EET odmítla DIČ poplatníka, protože nemá správný tvar (chyba 6). Nahrajte v propojení s EET pokladní certifikát vystavený na vaše DIČ a evidenci odešlete znovu.** | Nahrajte pokladní certifikát vystavený na vaše DIČ. |
-| **EET zprávu odmítla, protože je příliš velká (chyba 7). Opakované odeslání nepomůže, napište prosím naší podpoře.** | Evidenci znovu neodesílejte a napište podpoře číslo dokladu. |
-| **EET evidenci zamítla** s číslem jiné chyby v závorce a pokynem **Zkontrolujte propojení s EET a evidenci odešlete znovu. Pokud chyba přetrvá, napište naší podpoře.** | Zkontrolujte propojení a evidenci odešlete znovu. Pokud chyba trvá, napište podpoře číslo dokladu a znění řádku **Odpověď EET:**. |
+| **Účet nemá propojení s EET, evidenci proto nebylo možné odeslat.** | Propojení bylo odebráno. <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb" target="_blank" rel="noopener">Nastavte ho znovu</a> se stejným prostředím a certifikátem téhož poplatníka. |
+| **Propojení s EET teď používá jiné prostředí nebo jiného poplatníka než tato evidence, proto ji nebylo možné odeslat.** | Vraťte v propojení původní prostředí a certifikát téhož poplatníka. Pokud má nové nastavení zůstat, zaevidujte platbu znovu tlačítkem **Evidovat do EET**. |
+| **Platnost pokladního certifikátu vypršela, evidence proto nebyla do EET odeslána.** | FAPI do EET nic neodeslalo. <a href="/article/eet-2-0-propojeni-fapi-s-evidenci-trzeb#platnost-a-vymena-certifikatu" target="_blank" rel="noopener">Nahrajte nový certifikát</a>. V Historii změn je u záznamu údaj **Platnost certifikátu vypršela:** s datem. |
+| **Uložený pokladní certifikát se nepodařilo načíst.** nebo **Zprávu pro EET se nepodařilo podepsat uloženým certifikátem.** | Nahrajte certifikát v propojení znovu. |
+| **EET odmítla podpis zprávy (chyba 4).** | Pokladní certifikát vypršel, byl zneplatněn nebo nepatří ke zvolenému prostředí. Nahrajte platný certifikát. |
+| **EET odmítla DIČ poplatníka, protože nemá správný tvar (chyba 6).** | Nahrajte pokladní certifikát vystavený na vaše DIČ. |
+| **EET zprávu odmítla, protože neodpovídá předepsanému formátu (chyba 3).** | Zkontrolujte v propojení číslo evidenční jednotky a označení pokladního zařízení. |
+| **EET zprávu odmítla kvůli neplatnému kódování (chyba 2).** nebo **EET zprávu odmítla, protože je příliš velká (chyba 7).** | Opakované odeslání nepomůže. <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">Napište na podporu FAPI</a> číslo dokladu. |
+| **EET evidenci zamítla** s číslem jiné chyby v závorce | Zkontrolujte propojení a evidenci odešlete znovu. Pokud chyba trvá, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> číslo dokladu a znění řádku **Odpověď EET:**. |
 
-Zamítnutou evidenci FAPI neodešle znovu, pokud stejnou platbu mezitím pokrývá jiná čekající nebo potvrzená evidence nebo pokud jiná evidence mezitím použila stejný čas platby. V takovém případě zobrazí příslušné hlášení z první tabulky.
+Zamítnutou evidenci FAPI neodešle znovu, pokud stejnou platbu mezitím pokrývá jiná čekající nebo potvrzená evidence nebo pokud jiná evidence mezitím použila stejný čas platby. V takovém případě zobrazí příslušné hlášení z první tabulky. U dokladu se zamítnutou evidencí se v řádku **EET** opět nabízí tlačítko **Evidovat do EET**, kterým platbu zaevidujete novým záznamem s jiným časem.
 
-**Řádek EET na dokladu nevidíte?** Účet nemá propojení s EET a doklad zatím žádnou evidenci nemá, účet nebo dodavatel na dokladu nemá českou adresu, nebo doklad ještě nemá číslo. **Vidíte řádek, ale ne tlačítko?** V řádku je uvedený důvod, viz [Než začnete](#nez-zacnete). Po odebrání propojení je to text **Účet nemá propojení s EET. Nejprve ho nastavte v Nastavení → Propojení aplikací.** s tlačítkem **Nastavit propojení**. Pokud v řádku žádný důvod není, chybí vám oprávnění nebo aktivní tarif. Dřívější záznamy v části **Evidence EET** zůstávají i u stornovaného dokladu.
+**Řádek EET nebo tlačítko na dokladu nevidíte?** Podmínky, za kterých se zobrazují, jsou v části [Než začnete](#nez-zacnete). Dřívější záznamy v části **Evidence EET** zůstávají i u stornovaného dokladu a po odebrání propojení.
 
 Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> a uveďte číslo dokladu a přesné znění chyby. Certifikát ani jeho heslo neposílejte.
 
@@ -370,7 +354,7 @@ Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel=
 - **Poukazy na hodnotu a předplacený kredit.** FAPI neodesílá zvláštní údaje, které zákon vyžaduje u plateb určených k následnému čerpání a u jejich čerpání.
 - **Evidence za jiného poplatníka** (pověření) není podporovaná. FAPI eviduje jen pod DIČ z nahraného certifikátu.
 - **Potvrzovací kód (POK) se netiskne na PDF dokladu.** Zákon jeho uvedení na dokladu nevyžaduje. Kód najdete v detailu dokladu v části **Evidence EET**.
-- **Změny dokladu se do EET nepromítají.** Úprava, storno ani smazání zaevidovaného dokladu evidenci neopraví. Při mazání na to FAPI upozorní a doklad s evidencí, která čeká na potvrzení, smazat nedovolí, viz [Storno chybné evidence](#storno-chybne-evidence).
+- **Změny dokladu se do EET nepromítají.** Úprava, storno ani smazání zaevidovaného dokladu evidenci neopraví, viz [Storno chybné evidence](#storno-chybne-evidence).
 
 ## Pro vývojáře: API a MCP
 
@@ -381,7 +365,7 @@ Evidenci lze ovládat také přes <a href="/article/84-ovladani-fapi-pres-api-ro
 - `POST /eet-registrations/:invoice_id/:registration_id/resend` – odešle znovu evidenci, která čeká na potvrzení nebo byla zamítnuta.
 - `POST /eet-registrations/:invoice_id/:registration_id/cancel` – stornuje potvrzenou evidenci.
 
-Ani přes API se nic neeviduje automaticky a volání pro zaevidování není idempotentní. Platí stejná pravidla jako ve FAPI: zálohovou fakturu evidovat nelze (`document_type_not_registrable`), doklad o přijetí platby, fakturu ani zjednodušený daňový doklad nelze evidovat neuhrazené (`not_paid`) a vratku nelze evidovat k platbě bez potvrzené evidence (`original_payment_not_registered`). Smazání dokladu, jehož evidence čeká na potvrzení, API i MCP odmítnou.
+Ani přes API se nic neeviduje automaticky a volání pro zaevidování není idempotentní. Platí stejná pravidla jako ve FAPI: zálohovou fakturu evidovat nelze (`document_type_not_registrable`), doklad o přijetí platby, fakturu ani zjednodušený daňový doklad nelze evidovat neuhrazené (`not_paid`), platbu s potvrzenou nebo čekající evidencí nelze evidovat podruhé (`already_registered`), dvě evidence nesmí mít stejný čas (`sale_time_conflict`) a vratku nelze evidovat k platbě bez potvrzené evidence (`original_payment_not_registered`). Smazání dokladu, jehož evidence čeká na potvrzení, API i MCP odmítnou.
 
 - **Požadavek, ze kterého evidence nevznikla,** vrací stav 400 a v `data` kód důvodu `reason` spolu s poli `invoice_ids` a `eet_registration_ids`, která ukazují na blokující doklady a evidence.
 - **Vzniklá evidence** se vrací se stavem 200. Její stav je v poli `status` s hodnotami `pending`, `confirmed` a `rejected`. U nepotvrzené evidence je v poli `error_reason` stálý kód příčiny, například `eet_unavailable` nebo `certificate_expired`. Hodnota `test: true` označuje záznam z testovacího prostředí.

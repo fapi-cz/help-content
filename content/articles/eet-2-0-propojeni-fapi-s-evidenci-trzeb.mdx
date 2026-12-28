@@ -17,7 +17,7 @@ keywords:
   - MOJE daně
   - propojení aplikací
 order: 359
-updatedAt: 2026-12-22T20:27:00.000Z
+updatedAt: 2026-12-28T08:07:31.000Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -61,7 +61,7 @@ legacyAnchors:
     headingIndex: 13
 redirects: []
 ---
-Propojení s EET umožní odesílat tržby z dokladů ve FAPI do nové evidence tržeb (EET 2.0), která platí od **1. ledna 2027**. FAPI se k systému finanční správy hlásí vaším **pokladním certifikátem**, který do něj nahrajete.
+Ve FAPI jsme vám zpřístupnili propojení s novou evidencí tržeb (EET 2.0), která platí od **1. ledna 2027**. Po jeho nastavení můžete tržby z dokladů ve FAPI odesílat do EET. FAPI se k systému finanční správy hlásí vaším **pokladním certifikátem**, který do něj nahrajete.
 
 Zda se vás evidence vůbec týká, zjistíte v článku <a href="/article/eet-2-0-ktere-platby-evidovat-a-ktere-ne" target="_blank" rel="noopener">EET 2.0: které platby evidovat a které ne</a>. Kdo přijímá platby jen na dálku, propojení obvykle nepotřebuje.
 
@@ -70,7 +70,7 @@ Zda se vás evidence vůbec týká, zjistíte v článku <a href="/article/eet-2
 :::
 
 :::caution
-Propojení je dostupné jen účtům s **českou fakturační adresou**. Každý účet FAPI může mít **jedno** propojení s EET, tedy jeden certifikát, jednu evidenční jednotku a jedno označení pokladního zařízení.
+Propojení je dostupné jen účtům s **českou fakturační adresou** a evidovat lze jen doklady, na kterých má českou adresu i dodavatel. Každý účet FAPI může mít **jedno** propojení s EET, tedy jeden certifikát, jednu evidenční jednotku a jedno označení pokladního zařízení.
 :::
 
 **V návodu najdete:**
@@ -88,7 +88,7 @@ Propojení je dostupné jen účtům s **českou fakturační adresou**. Každý
 
 ### Co je potřeba vyřídit u finanční správy
 
-Postup je součástí Daňové informační schránky plus (DIS+) na [portálu MOJE daně](https://mojedane.gov.cz/pmd/home/prihlaseni-do-dis). Úřední popis najdete na stránce [Jak začít evidovat](https://eet.gov.cz/cs/zacinam-s-eet/jak-zacit-evidovat).
+Postup je součástí Daňové informační schránky plus (DIS+) na <a href="https://mojedane.gov.cz/pmd/home/prihlaseni-do-dis" target="_blank" rel="noopener">portálu MOJE daně</a>. Úřední popis najdete na stránce <a href="https://eet.gov.cz/cs/zacinam-s-eet/jak-zacit-evidovat" target="_blank" rel="noopener">Jak začít evidovat</a>.
 
 1. Přihlaste se do DIS+ a proveďte **aktivaci EET**. Zpřístupní se vám část Evidence tržeb.
 2. Založte **evidenční jednotku**. Zákon vyžaduje oznámit evidenční jednotky ještě před získáním certifikátu. Každé jednotce přidělí systém finanční správy číslo. To budete ve FAPI potřebovat.
@@ -118,7 +118,9 @@ Certifikátů si můžete vytvořit víc. Pro FAPI doporučujeme samostatný cer
 
 Při uložení FAPI ověří certifikát a zadané údaje zprávou v ověřovacím režimu EET. **Tato zpráva se jako tržba neeviduje.** Propojení se uloží jen tehdy, když EET certifikát i údaje přijme.
 
-Po úspěšném uložení se vrátíte na přehled propojení se zprávou **Propojení s EET bylo ověřeno a uloženo.** V řádku **EET** uvidíte stav **Připojeno** a DIČ poplatníka z certifikátu. Stav **Připojeno** znamená, že je propojení uložené. U EET ho FAPI průběžně neověřuje, hlídá ale konec platnosti uloženého certifikátu: v posledních 30 dnech platnosti přibude pod stavem text **Certifikát vyprší** s datem a po vypršení stav nahradí text **Certifikát vypršel** s datem.
+Po úspěšném uložení se vrátíte na přehled propojení se zprávou **Propojení s EET bylo ověřeno a uloženo.** V řádku **EET** uvidíte stav **Připojeno** a DIČ poplatníka z certifikátu.
+
+Stav **Připojeno** znamená, že je propojení uložené. Spojení s EET FAPI průběžně neověřuje, hlídá ale [konec platnosti uloženého certifikátu](#platnost-a-vymena-certifikatu).
 
 ### Co uvidíte u uloženého propojení
 
@@ -145,7 +147,7 @@ Pokud propojení používá testovací prostředí, zobrazuje FAPI na stránce p
 
 Co v testovacím prostředí platí:
 
-- **Potřebujete testovací certifikát.** Podle dokumentace finanční správy je testovací prostředí určené vývojářům a pracuje s vlastními testovacími certifikáty, které finanční správa zveřejňuje na stránce [Pro vývojáře](https://eet.gov.cz/cs/pro-vyvojare). Certifikát z vašeho portálu MOJE daně patří k ostrému provozu. Když certifikát a prostředí k sobě nepatří, FAPI propojení neuloží a zobrazí hlášení **EET certifikát nebo jeho podpis odmítla. Zkontrolujte, že je certifikát platný a že patří ke zvolenému prostředí.**
+- **Potřebujete testovací certifikát.** Podle dokumentace finanční správy je testovací prostředí určené vývojářům a pracuje s vlastními testovacími certifikáty, které finanční správa zveřejňuje na stránce <a href="https://eet.gov.cz/cs/pro-vyvojare" target="_blank" rel="noopener">Pro vývojáře</a>. Certifikát z vašeho portálu MOJE daně patří k ostrému provozu. Když certifikát a prostředí k sobě nepatří, FAPI propojení neuloží a zobrazí hlášení **EET certifikát nebo jeho podpis odmítla. Zkontrolujte, že je certifikát platný a že patří ke zvolenému prostředí.**
 - **Evidenci si vyzkoušíte na vlastních dokladech.** Testovací certifikáty jsou vystavené na zkušební poplatníky. FAPI proto v testovacím prostředí neporovnává DIČ dodavatele na dokladu s DIČ poplatníka z certifikátu. Shodu DIČ kontroluje jen v ostrém provozu. Ostatní podmínky platí stejně, doklad tedy musí být například uhrazený.
 - **Testovací záznamy neblokují ostrou evidenci.** Platbu dokladu, kterou jste zaevidovali jen v testovacím prostředí, zaevidujete po přepnutí na ostrý provoz běžným postupem. Testovací záznamy na dokladu zůstanou a nesou označení **TEST**.
 - **Testovací doklady FAPI** lze evidovat jen v testovacím prostředí EET.
@@ -198,16 +200,15 @@ Pokud mezitím některá evidence kvůli certifikátu skončila ve stavu **Zamí
 Změna prostředí nebo nahrání certifikátu jiného poplatníka má vliv na už vytvořené evidence. Evidenci, která vznikla s jiným prostředím nebo jiným DIČ, FAPI při dalším pokusu o odeslání označí jako zamítnutou s důvodem **Propojení s EET teď používá jiné prostředí nebo jiného poplatníka než tato evidence, proto ji nebylo možné odeslat. Vraťte v propojení původní prostředí a certifikát téhož poplatníka a evidenci odešlete znovu.** Nedovolí ji ani stornovat. Než propojení změníte, dokončete proto rozpracované evidence na dokladech.
 :::
 
-**Odebrání propojení:** v řádku **EET** klikněte na **Odebrat** a potvrďte dotaz **Opravdu chcete odebrat propojení s EET? Uložený certifikát se smaže a z dokladů nepůjde evidovat tržby, dokud propojení nenastavíte znovu.** FAPI zobrazí zprávu **Propojení s EET bylo odebráno.**
+**Odebrání propojení:** v **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a> klikněte v řádku **EET** na **Odebrat** a potvrďte dotaz **Opravdu chcete odebrat propojení s EET? Uložený certifikát se smaže a z dokladů nepůjde evidovat tržby, dokud propojení nenastavíte znovu.** FAPI zobrazí zprávu **Propojení s EET bylo odebráno.**
 
 - Uložený certifikát se smaže a nelze ho obnovit. Při novém propojení ho nahrajete znovu.
 - Záznamy o dřívějších evidencích na dokladech zůstanou. V řádku **EET** takového dokladu pak FAPI uvádí text **Účet nemá propojení s EET. Nejprve ho nastavte v Nastavení → Propojení aplikací.** a tlačítko **Nastavit propojení**.
-- Evidence, které v tu chvíli čekají na potvrzení, FAPI bez propojení neodešle a označí je jako zamítnuté. Bez propojení nelze evidenci ani odeslat znovu, ani stornovat. Rozpracované evidence proto dokončete před odebráním.
+- Evidence, které v tu chvíli čekají na potvrzení, FAPI bez propojení neodešle a označí je jako zamítnuté s důvodem **Účet nemá propojení s EET, evidenci proto nebylo možné odeslat. Nastavte propojení s EET a evidenci odešlete znovu.** Bez propojení nelze evidenci ani odeslat znovu, ani stornovat. Rozpracované evidence proto dokončete před odebráním.
 
 ## Bezpečnost certifikátu
 
-- FAPI ukládá certifikát i jeho soukromý klíč **šifrovaně**. Po uložení je **nelze zobrazit ani stáhnout**, a to ani přes API. Heslo k souboru FAPI použije jen k jeho otevření při nahrání.
-- Certifikát, jeho heslo ani další přihlašovací údaje propojení FAPI **nezapisuje v čitelné podobě ani do provozních záznamů** o požadavcích.
+- Certifikát ani jeho heslo se po uložení **nikde nezobrazují a nelze je stáhnout**: ani v administraci FAPI, ani přes API nebo MCP. Heslo k souboru FAPI použije jen k jeho otevření při nahrání.
 - Soubor s certifikátem ani heslo **neposílejte podpoře** a nezveřejňujte je.
 - Finanční správa uložení certifikátu u provozovatele cloudové služby připouští. **Odpovědnost za řádnou a včasnou evidenci tržeb ale zůstává na vás.** Zákon vám také ukládá zacházet s certifikátem tak, aby ho nikdo nemohl zneužít, a případné zneužití bez odkladu oznámit.
 - Máte-li podezření na zneužití, certifikát zneplatněte ve Správě pokladních certifikátů EET a do FAPI nahrajte nový.
@@ -241,18 +242,17 @@ Změna prostředí nebo nahrání certifikátu jiného poplatníka má vliv na u
 
 | Hlášení | Co udělat |
 | --- | --- |
-| **Propojení s EET je dostupné jen účtům s českou fakturační adresou.** | V **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a> zkontrolujte stát. |
 | **EET certifikát nebo jeho podpis odmítla. Zkontrolujte, že je certifikát platný a že patří ke zvolenému prostředí.** | Certifikát vypršel, byl zneplatněn, nebo nepatří ke zvolenému prostředí. S certifikátem z portálu MOJE daně zvolte **Ostrý provoz**. Jinak vytvořte nový certifikát. |
-| **DIČ v certifikátu neodpovídá poplatníkovi registrovanému v EET.** | Vytvořte ve Správě pokladních certifikátů EET nový certifikát a nahrajte ho. Pokud potíž trvá, napište podpoře. |
-| **Číslo evidenční jednotky nemá tvar, který EET očekává. Zkontrolujte ho na portálu MOJE daně.** | Opište číslo jednotky přesně podle DIS+. Nepoužívejte IČO ani vlastní číslování. |
+| **DIČ v certifikátu neodpovídá poplatníkovi registrovanému v EET.** | Vytvořte ve Správě pokladních certifikátů EET nový certifikát a nahrajte ho. Pokud potíž trvá, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište podpoře</a>. |
+| **Číslo evidenční jednotky nemá tvar, který EET očekává. Zkontrolujte ho na portálu MOJE daně.** | Opište číslo jednotky přesně podle DIS+. Nepoužívejte identifikační číslo provozovny (IČP) ani vlastní číslování. |
 | **EET teď nemůže požadavek zpracovat. Zkuste to prosím později.** | Dočasná chyba na straně EET. Uložení zopakujte později. |
 | **S EET se nepodařilo spojit. Zkuste to prosím později.** | EET neodpověděla včas nebo vrátila odpověď, kterou FAPI nedokázalo zpracovat. Uložení zopakujte později. |
-| **EET ověření propojení zamítla. Zkontrolujte certifikát, číslo evidenční jednotky a zvolené prostředí.** | Projděte znovu všechny údaje. Pokud potíž trvá, napište podpoře přesné znění hlášení. |
+| **EET ověření propojení zamítla. Zkontrolujte certifikát, číslo evidenční jednotky a zvolené prostředí.** | Projděte znovu všechny údaje. Pokud potíž trvá, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište podpoře</a> přesné znění hlášení. |
 | **Propojení s EET právě ukládá jiný požadavek. Zkuste to prosím za chvíli znovu.** | Propojení se ve stejné chvíli ukládá odjinud, například z jiného okna prohlížeče nebo přes API. Chvíli počkejte a uložení zopakujte. |
 
 Dokud FAPI některé z těchto hlášení zobrazuje, **propojení se neuložilo** a platí předchozí stav.
 
-**Řádek EET v přehledu propojení nevidíte?** Účet nemá českou fakturační adresu. Opravte stát v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>.
+**Řádek EET v přehledu propojení nevidíte?** Účet nemá českou fakturační adresu, a propojení s EET proto nejde nastavit. Opravte stát v **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information" target="_blank" rel="noopener">Fakturační údaje</a>.
 
 Pokud potřebujete pomoci, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište na podporu FAPI</a> a uveďte přesné znění chyby. Certifikát ani jeho heslo neposílejte.
 
@@ -267,7 +267,7 @@ V <a href="/article/84-ovladani-fapi-pres-api-rozhrani" target="_blank" rel="noo
 
 Účet může mít jen jedno propojení s EET. Pokud už existuje, druhé vytvoření API odmítne s důvodem `errors.alreadyExists` a v `data.connection_id` vrátí ID existujícího propojení. Ke změně použijte `PUT /connections/:id`.
 
-Odmítnutý požadavek vrací stav 400 a v `data.reason` kód důvodu, například `certificate.unreadable`, `errors.certificateRejected` nebo `errors.locked`.
+Odmítnutý požadavek vrací stav 400 a v `data.reason` kód důvodu, například `certificate.unreadable`, `errors.certificateRejected`, `errors.country` nebo `errors.locked`.
 
 V <a href="/article/320-co-je-mcp" target="_blank" rel="noopener">FAPI MCP</a> slouží ke stejným operacím nástroje `connections_list`, `connections_show`, `connections_create`, `connections_update` a `connections_delete`. Certifikát se předává stejně jako v API. Nástroje certifikát ani soukromý klíč nikdy nevracejí.
 
