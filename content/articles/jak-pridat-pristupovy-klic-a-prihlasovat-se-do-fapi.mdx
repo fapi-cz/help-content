@@ -1,7 +1,7 @@
 ---
-title: Jak přidat přístupový klíč a přihlašovat se do FAPI
+title: Jak přidat přístupový klíč (passkey) a používat ho pro 2FA
 url: /article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi
-description: Přidejte si ve FAPI přístupový klíč a přihlašujte se otiskem prstu, obličejem nebo PINem zařízení. Postup přidání, přihlášení, odebrání i řešení potíží.
+description: Jak uložit přístupový klíč pro FAPI, zapnout ho jako druhý krok po zadání hesla a kdy se můžete přihlašovat samotným klíčem.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -9,112 +9,99 @@ categorySlugs:
 keywords:
   - přístupový klíč
   - passkey
+  - dvoufázové ověření
+  - 2FA
   - přihlášení bez hesla
   - otisk prstu
+  - Face ID
   - PIN
+  - Bitwarden
   - přihlášení
 order: 308
-updatedAt: 2026-10-30T10:41:52.130Z
+updatedAt: 2026-12-28T06:56:44Z
 redirects: []
 ---
-Přístupový klíč (passkey) vám umožní přihlásit se do FAPI **otiskem prstu, rozpoznáním obličeje nebo PINem zařízení**, bez zadávání hesla do FAPI při každém přihlášení. Nejprve si klíč přidáte ke svému přihlášení a při další návštěvě zvolíte **Použít přístupový klíč**.
+Přístupovým klíčem (passkey) potvrdíte přihlášení do FAPI otiskem prstu, obličejem nebo PINem. **Pro dvoufázové ověření klíč nejprve uložíte a potom ho zapnete jako druhý krok.** Pokud už klíč ve FAPI máte, přejděte rovnou na [zapnutí 2FA](#zapnuti-2fa).
 
-Přístupový klíč pro přihlášení není API klíč pro propojení aplikací. Pokud hledáte ten, pokračujte návodem [Jak získat API klíč](/article/128-jak-ziskat-api-klic).
-
-**V návodu najdete:**
-
-- [Co potřebujete předem](#nez-zacnete)
+- [Kam si klíč uložit a jak vás chrání](#nez-zacnete)
 - [Jak přidat přístupový klíč](#pridani-klice)
-- [Jak se klíčem přihlásit](#prihlaseni-klicem)
-- [Správu a odebrání klíče](#sprava-klicu)
-- [Co dělat, když přihlášení nefunguje](#potize)
+- [Jak zapnout ověření klíčem po zadání hesla](#zapnuti-2fa)
+- [Jak se přihlásit s 2FA nebo bez něj](#prihlaseni-klicem)
+- [Jak používat více zařízení a odebrat klíč](#sprava-klicu)
+- [Co dělat, když klíč nefunguje](#potize)
 
-<h2 id="nez-zacnete">Než začnete</h2>
+<h2 id="nez-zacnete">Kam si klíč uložit a jak vás chrání</h2>
 
-Připravte si:
+Kdo zjistí vaše heslo, sám druhý krok nepotvrdí. Prohlížeč navíc hlídá, pro který web klíč vznikl, takže ho nenabídne napodobenině FAPI na cizí doméně. Otisk prstu, snímek obličeje ani PIN se do FAPI neposílají. Podrobnosti najdete v [přehledu zabezpečení přístupových klíčů](https://support.apple.com/cs-cz/102195).
 
-- Přístup do svého účtu FAPI a **současné heslo do FAPI**. To je potřeba pro potvrzení přidání i odebrání klíče. Pokud se zatím přihlašujete jen přes externí službu a heslo nemáte, nejprve si ho nastavte v **Můj účet →** [Přihlášení a heslo](https://web.fapi.cz/account-settings/).
-- Zařízení a prohlížeč s podporou přístupových klíčů. FAPI otevírejte přes zabezpečenou adresu [**https://web.fapi.cz**.](https://web.fapi.cz.)
-- Možnost potvrdit svou totožnost způsobem, který zařízení nabídne — například otiskem prstu, obličejem nebo PINem. Biometrie není jediná možnost.
+Podle zařízení a prohlížeče můžete zvolit například tato úložiště.
 
-:::caution
-Klíč přidávejte pouze na zařízení, kterému důvěřujete. Každý, kdo může zařízení nebo úložiště klíče odemknout, může použít i uložený přístupový klíč. Heslo do FAPI ani PIN zařízení nikomu neposílejte.
-:::
+- **[Hesla od Applu](https://support.apple.com/cs-cz/guide/iphone/iphf538ea8d0/ios)** s Klíčenkou na iCloudu pro zařízení Apple.
+- **[Správce hesel Google](https://support.google.com/chrome/answer/13168025?hl=cs)** na Androidu nebo v Chromu.
+- **[Windows Hello](https://support.microsoft.com/en-gb/accounts-billing/security/create-save-passkey)** pro uložení klíče na počítači s Windows.
+- **[Bitwarden](https://bitwarden.com/help/storing-passkeys/)** nebo **[1Password](https://support.1password.com/save-use-passkeys/)**, pokud chcete mít klíč v trezoru správce hesel.
+
+Používejte jen zařízení a trezor, které můžete odemknout pouze vy. Přístupový klíč slouží k přihlášení člověka. Pro propojení aplikací použijte <a href="/article/128-jak-ziskat-api-klic" target="_blank" rel="noopener">API klíč</a>.
 
 <h2 id="pridani-klice">Jak přidat přístupový klíč</h2>
 
-1. Přihlaste se do FAPI dosavadním způsobem.
-2. Vpravo nahoře otevřete **Můj účet** a přejděte na [Přihlášení a heslo](https://web.fapi.cz/account-settings/).
-3. V části **Přístupové klíče** klikněte na [Spravovat přístupové klíče](https://web.fapi.cz/passkey/).
+Připravte si současné heslo do FAPI. Pokud jste se dosud přihlašovali jen přes <a href="/article/96-prihlaseni-pres-externi-sluzbu" target="_blank" rel="noopener">Google nebo Apple</a>, můžete si heslo nastavit přes <a href="https://web.fapi.cz/password-recovery/" target="_blank" rel="noopener">Zapomenuté heslo?</a>.
 
-![Sekce Přístupové klíče v nastavení přihlášení s vyznačeným tlačítkem Spravovat přístupové klíče.](/assets/passkeys/passkey-sprava.png)
+1. V **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> najděte **Přístupové klíče** a klikněte na <a href="https://web.fapi.cz/passkey/" target="_blank" rel="noopener">Spravovat klíče</a>. Při povinném nastavení 2FA můžete rovnou zvolit **Přidat přístupový klíč**.
+2. Do pole **Název přístupového klíče** napište označení, podle kterého ho poznáte, třeba „Pracovní notebook“. Název může mít nejvýše 100 znaků.
+3. Do pole **Současné heslo** vyplňte heslo do FAPI a klikněte na **Přidat přístupový klíč**.
+4. V nabídce prohlížeče vyberte úložiště a potvrďte vytvoření klíče. PIN případně zadejte až do výzvy zařízení.
+5. Při běžném přidání zkontrolujte název klíče v přehledu. Před prvním použitím u něj uvidíte **Zatím nepoužit**. Při povinném nastavení 2FA se vrátíte rovnou na výběr metody.
 
-1. Do pole **Název přístupového klíče** napište vlastní označení, podle kterého klíč později poznáte, například „Pracovní notebook“. Název může mít nejvýše 100 znaků.
-2. Do pole **Současné heslo** zadejte své heslo do FAPI — nikoli PIN zařízení.
-3. Klikněte na **Přidat přístupový klíč**.
+![Tlačítko Spravovat klíče v části Přístupové klíče.](/assets/dvoufazove-overeni/sprava-klicu.png)
 
-![Formulář pro přidání klíče s vyznačeným názvem, současným heslem a tlačítkem Přidat přístupový klíč.](/assets/passkeys/passkey-pridani.png)
+<a href="/assets/dvoufazove-overeni/sprava-klicu.png" target="_blank" rel="noopener">Zobrazit správu klíčů v plném rozlišení</a>
 
-[Zobrazit formulář v plném rozlišení](/assets/passkeys/passkey-pridani.png)
+![Formulář s poli Název přístupového klíče a Současné heslo a s tlačítkem Přidat přístupový klíč.](/assets/passkeys/passkey-pridani.png)
 
-1. Dokončete vytvoření klíče v dialogu prohlížeče nebo zařízení. Pokud vám nabídne více míst uložení, vyberte, kam chcete klíč uložit, a potvrďte vytvoření způsobem, který zařízení nabídne. Podoba dialogu a dostupné možnosti se liší podle zařízení, prohlížeče a správce klíčů.
-2. Po dokončení zkontrolujte, že je klíč uvedený v přehledu ve FAPI pod zvoleným názvem. Dokud se jím poprvé nepřihlásíte, u posledního přihlášení uvidíte **Zatím nepoužit**.
+<a href="/assets/passkeys/passkey-pridani.png" target="_blank" rel="noopener">Zobrazit formulář v plném rozlišení</a>
 
-:::note
-Klíče patří k vašemu přihlášení a fungují pro všechny účty FAPI, které s ním máte propojené. Pro každý propojený účet proto nemusíte vytvářet další klíč.
-:::
+<h2 id="zapnuti-2fa">Jak zapnout ověření klíčem po zadání hesla</h2>
+
+Před prvním zapnutím zkontrolujte <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#pred-zapnutim" target="_blank" rel="noopener">propojení přes API a FAPI Pocket</a>. Samotné uložení klíče 2FA nezapíná.
+
+- **Zapínáte 2FA poprvé?** V <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> klikněte na <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Nastavit 2FA</a> a vyberte **Přístupový klíč**. Pokud už před sebou máte výběr metod, vyberte klíč rovnou.
+- **Máte už jinou metodu?** Otevřete <a href="https://web.fapi.cz/two-factor/" target="_blank" rel="noopener">Spravovat 2FA</a>, zvolte **Přidat ověřování přístupovým klíčem** a vyberte, jak potvrdíte změnu.
+
+1. Zadejte **Současné heslo do FAPI** a klikněte na **Pokračovat**. Při přidání ke stávající metodě nejdřív <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#sprava" target="_blank" rel="noopener">ověřte změnu dosavadní metodou</a>.
+2. Klikněte na **Ověřit a zapnout 2FA** nebo **Ověřit a přidat metodu**. Vyberte uložený klíč a potvrďte výzvu zařízení. Na ověření máte pět minut.
+3. Uložte si nových <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">10 záložních kódů</a>. Zobrazí se jen jednou a nahradí případnou starší sadu. FAPI vás na všech zařízeních odhlásí z webové aplikace. Stávající propojení s <a href="/article/95-fapi-pocket" target="_blank" rel="noopener">FAPI Pocket</a> zůstane funkční.
 
 <h2 id="prihlaseni-klicem">Jak se přihlásit přístupovým klíčem</h2>
 
-1. Na zařízení, kde máte klíč dostupný, otevřete [přihlášení do FAPI](https://web.fapi.cz/sign/in).
-2. Klikněte na **Použít přístupový klíč**. E-mailovou adresu ani heslo do FAPI předem vyplňovat nemusíte.
+**Se zapnutým 2FA** začněte na <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">přihlašovací stránce</a> e-mailem a heslem. Teprve na obrazovce **Dvoufázové ověření** klikněte na **Použít přístupový klíč** a potvrďte přihlášení na zařízení. Po přihlášení v <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> uvidíte u 2FA stav **Zapnuto** a metodu **Přístupový klíč**.
 
-![Přihlašovací formulář FAPI s vyznačeným tlačítkem Použít přístupový klíč pod běžným přihlášením heslem.](/assets/passkeys/passkey-prihlaseni.png)
+![Druhý krok přihlášení s tlačítkem Použít přístupový klíč a odkazy na další aktivní metody.](/assets/dvoufazove-overeni/klic.png)
 
-[Zobrazit přihlášení v plném rozlišení](/assets/passkeys/passkey-prihlaseni.png)
+<a href="/assets/dvoufazove-overeni/klic.png" target="_blank" rel="noopener">Zobrazit přihlášení klíčem v plném rozlišení</a>
 
-1. V nabídce prohlížeče nebo zařízení vyberte svůj klíč pro FAPI. Pokud je nabídnuto více přihlášení, zvolte to, které chcete použít.
-2. Potvrďte přihlášení například otiskem prstu, obličejem nebo PINem zařízení. Po úspěšném ověření se otevře FAPI.
-3. V **Můj účet → Přihlášení a heslo →** [Spravovat přístupové klíče](https://web.fapi.cz/passkey/) můžete zkontrolovat údaj **Poslední přihlášení** u použitého klíče.
+**Pokud 2FA nemáte zapnuté a nikdo ho po vás nevyžaduje**, můžete uložený klíč použít samostatně. Na <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">úvodní přihlašovací stránce</a> rovnou zvolte **Použít přístupový klíč**, vyberte klíč pro FAPI a potvrďte přihlášení. E-mail a heslo v tomto případě vyplňovat nemusíte.
 
-**Přihlášení heslem zůstává dostupné.** Když klíč nemáte po ruce, použijte na stejné přihlašovací stránce pole **E-mailová adresa**, **Heslo** a tlačítko **Přihlásit se**.
+![Tlačítko Použít přístupový klíč na první obrazovce pro přihlášení bez povinného či zapnutého 2FA.](/assets/passkeys/passkey-prihlaseni.png)
 
-<h2 id="sprava-klicu">Správa a odebrání přístupových klíčů</h2>
+<a href="/assets/passkeys/passkey-prihlaseni.png" target="_blank" rel="noopener">Zobrazit první obrazovku v plném rozlišení</a>
 
-Ve [správě přístupových klíčů](https://web.fapi.cz/passkey/) najdete u každého klíče **Název**, datum **Vytvořeno** a **Poslední přihlášení**. Další klíč přidáte stejným postupem jako první, například pro jiné zařízení nebo úložiště.
+<h2 id="sprava-klicu">Jak používat více zařízení a odebrat klíč</h2>
 
-Pokud jste zařízení ztratili nebo klíč už nechcete používat:
+Ve <a href="https://web.fapi.cz/passkey/" target="_blank" rel="noopener">správě klíčů</a> můžete přidat více klíčů a sledovat u nich **Poslední přihlášení**. **Pro druhý krok platí jen jeden klíč**, který jste při nastavení 2FA ověřili. Pokud ho váš správce synchronizuje, můžete stejný klíč používat na telefonu i počítači. Další samostatně uložený klíč ho při 2FA nezastoupí.
 
-1. Přihlaste se do FAPI heslem nebo jiným dostupným klíčem.
-2. Otevřete **Můj účet → Přihlášení a heslo →** [Spravovat přístupové klíče](https://web.fapi.cz/passkey/).
-3. V části **Odebrat přístupový klíč** vyberte v poli **Klíč k odebrání** příslušný klíč.
-4. Zadejte **Současné heslo** do FAPI a klikněte na **Odebrat přístupový klíč**.
-5. Zkontrolujte potvrzení **Přístupový klíč byl odebrán.** a to, že klíč už v přehledu není.
+1. Chcete-li odebrat nepoužívaný klíč, otevřete <a href="https://web.fapi.cz/passkey/" target="_blank" rel="noopener">Spravovat klíče</a> a v poli **Klíč k odebrání** vyberte jeho název.
+2. Zadejte **Současné heslo**, klikněte na **Odebrat přístupový klíč** a zkontrolujte, že klíč z přehledu zmizel. Přestane fungovat pro všechny propojené účty i na zařízeních, kam se synchronizoval. Položku ve správci hesel případně smažte zvlášť.
+
+**Chcete klíč pro 2FA vyměnit a oba máte pod kontrolou?** Aktivní klíč nelze přímo odebrat. Nejprve [uložte nový klíč](#pridani-klice) do jiného zařízení nebo úložiště. U dobrovolného 2FA pak na nezbytnou dobu <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#sprava" target="_blank" rel="noopener">vypněte 2FA</a>, znovu se přihlaste a [zapněte ochranu s novým klíčem](#zapnuti-2fa). Potom odeberte starý klíč a znovu přidejte ostatní metody. U povinného 2FA <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">požádejte o pomoc podporu FAPI</a>.
 
 :::caution
-Odebráním zrušíte přístup tohoto klíče do FAPI i ze zařízení, do kterých se synchronizoval. Přihlášení heslem zůstane dostupné. Odebrání ve FAPI nemaže uloženou položku ze správce klíčů vašeho zařízení.
+**Při ztrátě klíče nebo podezření na zneužití 2FA nevypínejte.** Vypnutím se uložené klíče nesmažou a při dobrovolném 2FA by k přihlášení mohl znovu stačit i ztracený klíč. <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">Kontaktujte podporu FAPI</a>.
 :::
 
-<h2 id="potize">Když přidání nebo přihlášení nefunguje</h2>
+<h2 id="potize">Co dělat, když klíč nefunguje</h2>
 
-### Tlačítko pro přístupový klíč se nezobrazuje
-
-Zkontrolujte, že jste na [**https://web.fapi.cz**](https://web.fapi.cz) a používáte prohlížeč s podporou přístupových klíčů. V nepodporovaném prostředí FAPI tlačítko pro přihlášení klíčem nezobrazí; ve správě klíčů ukáže upozornění na potřebný prohlížeč a zabezpečené připojení. Pro přihlášení můžete použít heslo.
-
-### Dialog jste zavřeli nebo vypršela jeho platnost
-
-Spusťte přidání nebo přihlášení znovu a dokončete potvrzení v dialogu zařízení. Při přidávání znovu zadejte současné heslo do FAPI.
-
-### FAPI hlásí, že na zařízení už klíč máte
-
-Pro přihlášení použijte existující klíč. Pokud chcete přidat další, použijte jiné zařízení nebo úložiště klíčů, které vám prohlížeč nabídne.
-
-### Na jiném zařízení svůj klíč nevidím
-
-Dostupnost klíče na dalším zařízení závisí na zvoleném úložišti, jeho synchronizaci a nabídce prohlížeče. Přihlaste se heslem a podle potřeby přidejte další klíč přímo na tomto zařízení.
-
-### Nemám klíč ani si nepamatuji heslo
-
-Na [přihlašovací stránce](https://web.fapi.cz/sign/in) použijte "**Zapomenuté heslo?"**. Pokud se přesto do účtu nedostanete, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">kontaktujte podporu FAPI</a> a popište, ve kterém kroku postup končí. Neposílejte heslo, PIN ani snímek obsahující tajné údaje.
-
-Po úspěšném přidání klíč uvidíte v přehledu a při příštím přihlášení ho vyberete přes **Použít přístupový klíč**. Heslo do FAPI si ponechte jako záložní způsob přístupu.
+- **Po kliknutí se nic neděje.** Zkontrolujte adresu **web.fapi.cz**, podporu přístupových klíčů v prohlížeči a zámek obrazovky. Používáte-li správce hesel, přihlaste se do správného trezoru, odemkněte ho a zkontrolujte povolení přístupových klíčů v rozšíření.
+- **Klíč už na zařízení máte.** Použijte uložený klíč. Pokud jste dialog zavřeli nebo vypršel, spusťte ověření znovu.
+- **Telefon jste ztratili nebo na novém zařízení klíč nevidíte.** Zkontrolujte synchronizaci správce. Při přihlášení zvolte dříve zapnutou <a href="/article/dvoufazove-overeni-pomoci-overovaci-aplikace" target="_blank" rel="noopener">ověřovací aplikaci</a>, <a href="/article/dvoufazove-overeni-e-mailem" target="_blank" rel="noopener">kód e-mailem</a> nebo <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">záložní kód</a>. Ztracené zařízení uzamkněte a odeberte mu přístup k trezoru.
+- **Žádnou možnost nemáte k dispozici.** <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">Napište podpoře FAPI</a>, kde se přihlášení zastavilo. Heslo, PIN ani ověřovací kódy neposílejte.

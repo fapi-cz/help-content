@@ -1,7 +1,7 @@
 ---
 title: Přihlášení přes externí službu
 url: /article/96-prihlaseni-pres-externi-sluzbu
-description: Kromě obvyklého přihlašování pomocí uživatelského jména a hesla můžete pro přístup do FAPI využít také přihlášení přes externí službu. Při tomto způsobu přihlaš
+description: Jak propojit přihlášení do FAPI s Googlem nebo Applem a kdy budete potřebovat druhý krok či heslo do FAPI.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -11,15 +11,11 @@ keywords:
   - Nastavení
 sourceUrl: https://napoveda.fapi.cz/article/96-prihlaseni-pres-externi-sluzbu
 order: 126
-updatedAt: 2026-11-05T09:14:07.335774+00:00
+updatedAt: 2026-12-28T06:50:17Z
 ---
 Kromě obvyklého přihlašování pomocí uživatelského jména a hesla můžete pro přístup do FAPI využít také _přihlášení přes externí službu_.
 
-Při tomto způsobu přihlašování ověřuje FAPI vaši identitu u jiné služby, ke které jste přihlášeni. Výhody jsou zřejmé:
-
--   Nemusíte si pamatovat přístupové údaje do FAPI.
--   Pro přístup do FAPI nemusíte vyplňovat své uživatelské jméno a heslo.
--   Přihlášení je rychlé a pohodlné.
+Při tomto způsobu přihlašování ověřuje FAPI vaši identitu u jiné služby, ke které jste přihlášeni. Pokud využíváte <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa" target="_blank" rel="noopener">dvoufázové ověření (2FA)</a>, může po přihlášení přes externí službu následovat ještě ověření ve FAPI.
 
 Potřebujete účet u některé z podporovaných služeb: **Google nebo Apple**.
 
@@ -40,7 +36,7 @@ U účtu Apple není z technických důvodů dodatečné ruční propojení mo
 
 ### Správa propojení s účtem externí služby
 
-V nabídce **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Přihlášení a heslo</a> najdete tabulku s přehledem externích služeb a stavem propojení.
+V nabídce **Můj účet →** <a href="https://web.fapi.cz/account-settings/" target="_blank" rel="noopener">Zabezpečení</a> najdete tabulku s přehledem externích služeb a stavem propojení.
 
 ![Tabulka přihlášení přes externí službu s vyznačeným tlačítkem Propojit u Googlu.](/assets/external-login/external-login-settings.webp)
 
@@ -60,7 +56,9 @@ Na <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">přihla�
 
 ![Aktuální přihlašovací tlačítka Google a Apple ve FAPI.](/assets/external-login/external-login-options.webp)
 
-Pokud jste do účtu vybrané služby přihlášeni, budete ihned poté přihlášeni i do svého účtu FAPI.
+Potvrďte přihlášení u zvolené služby. Pokud máte ve FAPI zapnuté 2FA, dokončete druhý krok <a href="/article/jak-pridat-pristupovy-klic-a-prihlasovat-se-do-fapi" target="_blank" rel="noopener">přístupovým klíčem</a>, <a href="/article/dvoufazove-overeni-pomoci-overovaci-aplikace" target="_blank" rel="noopener">ověřovací aplikací</a> nebo <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#zalozni-kody" target="_blank" rel="noopener">záložním kódem</a> podle nabízených možností.
+
+**Máte jako jedinou metodu 2FA nastavený e-mail?** Vraťte se na <a href="https://web.fapi.cz/sign/in" target="_blank" rel="noopener">přihlašovací stránku</a> a zadejte e-mail a heslo do FAPI. <a href="/article/dvoufazove-overeni-e-mailem" target="_blank" rel="noopener">Ověřovací kód e-mailem</a> lze použít jen po zadání hesla do FAPI.
 
 :::caution
 Pro přihlašování do FAPI můžete vedle externích služeb současně používat i uživatelské jméno a heslo.
