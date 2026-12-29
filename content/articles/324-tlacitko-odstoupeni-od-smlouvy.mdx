@@ -15,7 +15,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/324-tlacitko-odstoupeni-od-smlouvy
 order: 127
-updatedAt: 2026-11-26T13:52:52.812Z
+updatedAt: 2026-12-29T07:27:13Z
 legacyAnchors:
   - id: Videonpovda-R32vc
     tag: h2
@@ -109,7 +109,7 @@ Celý postup najdete také ve [videonápovědě](https://youtu.be/Lbxbk56318A).
 
 Zákazník může odstoupit od smlouvy dvěma způsoby:
 
-- přes [**přehledovou stránku objednávky**](/article/102-prehled-objednavky), pokud mu její odkaz posíláte po vytvoření objednávky;
+- přes <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">**přehledovou stránku objednávky**</a>, pokud mu její odkaz posíláte po vytvoření objednávky;
 - přes veřejný odkaz na formulář, pokud jej máte ve FAPI zpřístupněný a zveřejněný například na webu nebo v obchodních podmínkách.
 
 ### Veřejný formulář
@@ -140,10 +140,12 @@ zákazník si objedná více produktů, ale chce vrátit pouze jeden z nich. Ve 
 
 Po odeslání formuláře se zákazníkovi zobrazí potvrzení, že odstoupení od smlouvy bylo přijato.
 
-FAPI zároveň odešle e-mail:
+FAPI odesílá e-mail:
 
 - zákazníkovi jako potvrzení o přijetí odstoupení,
-- obchodníkovi jako upozornění, že zákazník odstoupil od smlouvy.
+- vám jako upozornění, pokud má pro něj k dispozici [e-mailovou adresu](#E-mail-pro-oznmen-odstoupen-boGw2).
+
+V potvrzení pro zákazníka i v oznámení pro vás je pod seznamem položek **Cena původního dokladu po započtení případné slevy**. Jde o cenu celého dokladu, i když zákazník vrací jen část objednávky. **Nejde o výpočet částky k vrácení.**
 
 V e-mailu pro obchodníka najdete mimo jiné:
 
@@ -163,7 +165,7 @@ Jakmile zákazník odešle odstoupení od smlouvy, zobrazí se informace také p
 Najdete ji:
 
 - ve zvonečku s upozorněním,
-- [v historii změn](/article/283-jak-zjistit-jake-akce-probehly-u-dokladu) u objednávky/faktury.
+- <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">v historii změn</a> u objednávky/faktury.
 
 V historii změn uvidíte, že zákazník odstoupil od smlouvy, včetně položek a případné poznámky.
 
@@ -180,8 +182,8 @@ Typicky může následovat například:
 - komunikace se zákazníkem,
 - zaslání instrukcí k vrácení zboží,
 - kontrola vráceného zboží,
-- [vystavení opravného daňového dokladu](/article/127-jak-vytvorit-opravny-danovy-doklad),
-- [vrácení peněz zákazníkovi](/article/147-jak-na-vraceni-penez-klientovi).
+- <a href="/article/127-jak-vytvorit-opravny-danovy-doklad" target="_blank" rel="noopener">vystavení opravného daňového dokladu</a>,
+- <a href="/article/147-jak-na-vraceni-penez-klientovi" target="_blank" rel="noopener">vrácení peněz zákazníkovi</a>.
 
 Pokud zákazník odstoupí pouze od části objednávky, je potřeba při vystavení opravného daňového dokladu ponechat pouze položky, kterých se odstoupení týká.
 
@@ -231,15 +233,13 @@ Naopak pokud u některého produktu odstoupení umožnit nechcete, zkontrolujte 
 
 Druhé nastavení najdete přímo v prodejním formuláři.
 
-Přejděte do úpravy prodejního formuláře a otevřete:
+Otevřete **Prodej →** <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a> a upravte příslušný formulář. V 6. kroku **Vzhled** přejděte do části **Souhlasy v objednávkovém formuláři**.
 
-**6. krok Vzhled → Souhlasy v objednávkovém formuláři**
+V poli **Lhůta pro odstoupení** zadejte počet dní. Hodnota **0** vypne možnost odstoupení přes formulář i u produktů, u kterých je povolená. Změnu potvrďte tlačítkem **Uložit formulář**.
 
-Zde můžete nastavit, zda bude u objednávek vytvořených přes tento formulář možnost odstoupení od smlouvy dostupná.
+![Pole Lhůta pro odstoupení s hodnotou 14 dní v prodejním formuláři.](/assets/navody/lhuta-odstoupeni.png)
 
-Toto nastavení je nadřazené nastavení u produktů.
-
-**To znamená: pokud odstoupení vypnete v prodejním formuláři, zákazník možnost odstoupení neuvidí ani u produktů, které mají odstoupení povolené.**
+<a href="/assets/navody/lhuta-odstoupeni.png" target="_blank" rel="noopener">Zobrazit obrázek v plné velikosti</a>
 
 :::note
 ## Nastavení lhůty pro odstoupení
@@ -251,19 +251,21 @@ Výchozí hodnota je **14 dní**.
 
 Lhůtu můžete upravit podle potřeby, například na 30 dní nebo jiný počet dnů.
 
-Lhůta se počítá do konce dne. Pokud je tedy nastavena lhůta 14 dní, FAPI ji počítá do půlnoci posledního dne této lhůty.
+FAPI počítá lhůtu od data úhrady. Pokud její konec připadne na víkend nebo svátek, který FAPI pro danou zemi zohledňuje, posune ho na nejbližší pracovní den. Poslední den může zákazník žádost podat až do konce dne.
 
 :::note
 ## E-mail pro oznámení odstoupení
 :::
 
-V nastavení prodejního formuláře můžete určit e-mailovou adresu, na kterou vám bude chodit oznámení o odstoupení od smlouvy.
+Do pole **E-mail pro upozornění na odstoupení** ve stejné části formuláře zadejte adresu, na kterou chcete dostávat oznámení. Změnu uložte.
 
 Pokud e-mail nenastavíte přímo u formuláře, FAPI použije e-mail z Nastavení fakturace; není-li nastavený ani ten, použije první e-mailovou adresu přiřazenou k účtu.
 
-FAPI rovněž odešle email s potvrzením zákazníkovi.
+Pokud vám nebo zákazníkovi zpráva nepřišla, otevřete <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">Historii změn</a> u dokladu. U záznamu **Zprávu se nepodařilo doručit.** klikněte na **(více informací)**. Podle předmětu a příjemce poznáte, o kterou zprávu jde. Podívejte se také, <a href="/article/199-nedoruceny-e-mail" target="_blank" rel="noopener">jak dohledat nedoručený e-mail</a>.
 
-![](/assets/uploads/ad190afeff69d484c51b8366.webp)
+![Hlášení Zprávu se nepodařilo doručit s odkazem (více informací) v historii dokladu.](/assets/navody/nedorucene-potvrzeni.png)
+
+<a href="/assets/navody/nedorucene-potvrzeni.png" target="_blank" rel="noopener">Zobrazit obrázek v plné velikosti</a>
 
 :::caution
 ## Doporučená kontrola po zapnutí funkce
@@ -290,10 +292,10 @@ Ve FAPI nastavíte:
 - lhůtu pro odstoupení,
 - e-mail, na který vám přijde oznámení.
 
-Po odeslání odstoupení se zákazníkovi odešle potvrzení a obchodník obdrží upozornění. Další zpracování, například vystavení opravného daňového dokladu nebo vrácení peněz, probíhá ručně podle vašeho interního postupu.
+Po přijetí žádosti FAPI odesílá zákazníkovi potvrzení a obchodníkovi upozornění. Další zpracování, například vystavení opravného daňového dokladu nebo vrácení peněz, probíhá ručně podle vašeho interního postupu.
 
 :::danger
 **TIP:** FAPI též umožňuje vložit do vašeho tlačítka např. na váš web **odkaz na veřejný formulář pro odstoupení od smlouvy:**
 
-[https://napoveda.fapi.cz/article/331-verejny-formular-pro-odstoupeni-od-smlouvy](/article/331-verejny-formular-pro-odstoupeni-od-smlouvy)
+<a href="/article/331-verejny-formular-pro-odstoupeni-od-smlouvy" target="_blank" rel="noopener">Veřejný formulář pro odstoupení od smlouvy</a>
 :::
