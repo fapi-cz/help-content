@@ -15,7 +15,7 @@ keywords:
   - Peppol
   - Slovensko
 order: 309
-updatedAt: 2026-12-17T08:05:12.454Z
+updatedAt: 2026-12-29T07:27:13Z
 legacyAnchors:
   - id: nez-zacnete
     tag: h2
@@ -168,6 +168,10 @@ FAPI propojuje odesílání faktur se službou [**eFaktúra.sk**](https://efaktu
 :::caution
 **API klíč je přístupový údaj.** Neposílejte ho podpoře ani ho nezveřejňujte na snímcích obrazovky. Použijte klíč z vlastního účtu eFaktúry, nikoli API klíč FAPI.
 :::
+
+**Pro vývojáře:** Propojení s eFaktúrou můžete při splnění [stejných předpokladů](#nez-zacnete) spravovat také přes <a href="/article/84-ovladani-fapi-pres-api-rozhrani" target="_blank" rel="noopener">FAPI API</a> nebo <a href="/article/320-co-je-mcp" target="_blank" rel="noopener">FAPI MCP</a>. Pro <a href="https://web.fapi.cz/api-doc/#api-Connections-Create" target="_blank" rel="noopener">založení propojení</a> použijte označení `e-invoice`. V MCP odpovídá této operaci `connections_create`. Nejdřív ale přes `connections_list` s filtrem `application` nastaveným na `e-invoice` ověřte, zda už propojení existuje.
+
+Pokud už je služba připojená a měníte klíč, použijte <a href="https://web.fapi.cz/api-doc/#api-Connections-Update" target="_blank" rel="noopener">úpravu propojení</a> nebo v MCP `connections_update` s ID stávajícího propojení. Klíč eFaktúry předejte v `credentials.api_key` jen zabezpečenou cestou, **nevkládejte ho do chatu**. Pokud váš nástroj bezpečné předání neumožňuje, zadejte klíč přímo ve FAPI podle [postupu výše](#pripojeni). Uložené propojení samo nepotvrzuje odeslání ani doručení faktury.
 
 ## 2. Odešlete fakturu
 
