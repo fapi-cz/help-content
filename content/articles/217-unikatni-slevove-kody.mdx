@@ -1,7 +1,7 @@
 ---
 title: Unikátní slevové kódy
 url: /article/217-unikatni-slevove-kody
-description: Ve FAPI můžete vytvářet unikátní slevové kódy, které zákazníkům umožní snížit cenu objednávky zadáním kódu do objednávkového formuláře. Slevový kód je samostatn
+description: Jak vytvořit jeden slevový kód, omezit počet použití a vygenerovat více kódů najednou přes API nebo MCP.
 category: Automatizace
 categorySlug: 202-automatizace
 categorySlugs:
@@ -13,15 +13,15 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/217-unikatni-slevove-kody
 order: 169
-updatedAt: 2026-07-13T11:11:04Z
+updatedAt: 2026-12-29T07:27:13Z
 ---
-Ve FAPI můžete vytvářet unikátní slevové kódy, které zákazníkům umožní snížit cenu objednávky zadáním kódu do objednávkového formuláře. Slevový kód je samostatný objekt, který se propojuje s prodejním formulářem, ve kterém chcete slevu uplatnit. Můžete vytvořit libovolné množství slevových kódů.
+Ve FAPI můžete vytvářet unikátní slevové kódy, které zákazníkům umožní snížit cenu objednávky zadáním kódu do objednávkového formuláře. Slevový kód je samostatný objekt, který se propojuje s prodejním formulářem, ve kterém chcete slevu uplatnit. Potřebujete pro každého zákazníka jiný kód? Přejděte na [hromadné generování](#hromadne-generovani-unikatnich-slevovych-kodu).
 
 ## **Postup pro vytvoření slevového kódu:**
 
 ### **Přístup k sekci Slevové kódy:**
 
-V administraci FAPI přejděte do nabídky **Prodej** a vyberte možnost **Slevové kódy**.
+Ve FAPI otevřete **Prodej →** <a href="https://web.fapi.cz/discount-code/discount-codes?projectId=all" target="_blank" rel="noopener">Slevové kódy</a>.
 
 ### **Vytvoření nového slevového kódu:**
 
@@ -29,17 +29,18 @@ Klikněte na tlačítko **Vytvořit slevový kód**.
 
 Vyplňte následující údaje:
 
--   **Kód:** Zadejte unikátní kombinaci písmen (bez diakritiky), číslic a pomlček.
+-   **Název slevového kódu:** Zadejte interní název, podle kterého kód poznáte v přehledu.
+-   **Slevový kód:** Zadejte unikátní kombinaci písmen (bez diakritiky), číslic a pomlček.
 -   **Typ slevy:** Zvolte mezi procentuální slevou nebo pevnou částkou.
--   **Hodnota slevy vč. DPH:** Rozhodněte, zda je hodnota slevy uvedena včetně DPH.
--   **Začátek a konec platnosti:** Nastavte časové období, během kterého bude kód platný.
--   **Maximální počet použití:** Omezte počet možných použití kódu, pokud je to potřeba. Pro jednorázový slevový kód zadejte počet použití 1.
+-   **Výše slevy:** U pevné částky zadejte hodnotu v příslušné měně. Pokud se zobrazí volba **Hodnota slevy včetně DPH**, zkontrolujte ji. U procentní slevy vyplňte pole **Sleva v procentech**.
+-   **Platnost:** Vyberte, zda chcete slevu omezit časem, počtem použití, obojím, nebo ji ponechat bez omezení.
+-   **Maximální počet použití:** Omezte počet možných použití kódu, pokud je to potřeba. Pro jednorázový kód vyberte **Omezení počtem použití** a zadejte **1**.
 
 ### **Přiřazení slevového kódu k prodejním formulářům:**
 
 V úpravě slevového kódu můžete přidat seznam formulářů, u kterých bude slevový kód platný.
 
-Alternativně můžete slevový kód vložit přímo do konkrétního prodejního formuláře na záložce **Položky a ceny** v sekci **Slevové kódy**.
+Kód můžete přiřadit i přímo ve formuláři podle návodu <a href="/article/78-slevove-kody" target="_blank" rel="noopener">Slevové kódy</a>.
 
 ### **Uložení slevového kódu:**
 
@@ -47,4 +48,16 @@ Po vyplnění všech potřebných údajů klikněte na tlačítko **Uložit slev
 
 ## Hromadné generování unikátních slevových kódů
 
-Pokud potřebujete hromadně generovat slevové kódy, nabízíme jednoduché a efektivní řešení. Tuto službu si můžete snadno objednat na následující stránce: [Objednat hromadné generování slevových kódů](https://page.fapi.cz/10559/generovani-slevovych-kodu).
+Chcete třeba rozdat 30 účastníkům kurzu slevu 10 % na další nákup? Vytvořte 30 různých kódů a u každého nastavte jedno použití. Limit se vztahuje na jednotlivé kódy, ne na celou sadu.
+
+**Pokud chcete generování objednat u FAPI**, tlačítko **Hromadně generovat slevové kódy** v přehledu otevře <a href="https://page.fapi.cz/10559/generovani-slevovych-kodu" target="_blank" rel="noopener">objednávku hromadného generování kódů</a>. Samotným kliknutím kódy nevzniknou.
+
+![Tlačítko Hromadně generovat slevové kódy vedle tlačítka pro vytvoření jednoho kódu.](/assets/navody/hromadne-kody.png)
+
+<a href="/assets/navody/hromadne-kody.png" target="_blank" rel="noopener">Zobrazit obrázek v plné velikosti</a>
+
+**Pokud používáte <a href="/article/84-ovladani-fapi-pres-api-rozhrani" target="_blank" rel="noopener">FAPI API</a> nebo <a href="/article/320-co-je-mcp" target="_blank" rel="noopener">FAPI MCP</a>**, můžete si v jednom požadavku vytvořit **1 až 500 kódů** se stejnou slevou a platností. Zadejte název sady, počet kódů, typ a výši slevy, platnost a alespoň jeden svůj prodejní formulář. Každý kód se přiřadí ke všem vybraným formulářům a FAPI v nich povolí použití slevových kódů.
+
+V API použijte <a href="https://web.fapi.cz/api-doc/#api-DiscountCodes-Generate" target="_blank" rel="noopener">hromadné generování kódů</a>, v MCP nástroj `discount_codes_generate`. Pro jednorázové kódy nastavte v MCP `validityType` na `maximum_use` a `maximumUse` na `1`.
+
+V **Prodej →** <a href="https://web.fapi.cz/discount-code/discount-codes?projectId=all" target="_blank" rel="noopener">Slevové kódy</a> zkontrolujte podle názvu sady počet vytvořených kódů a u jednoho z nich platnost a přiřazené formuláře. Pokud nedostanete potvrzení o výsledku, zkontrolujte přehled ještě před opakováním požadavku, ať nevytvoříte další sadu.
