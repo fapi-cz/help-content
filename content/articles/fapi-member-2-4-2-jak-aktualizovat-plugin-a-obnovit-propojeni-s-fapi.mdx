@@ -1,13 +1,15 @@
 ---
-title: "FAPI Member 2.4.2: jak aktualizovat plugin a obnovit propojení s FAPI"
+title: "Jak nainstalovat FAPI Member 2.4.3 a propojit ho s FAPI"
 url: /article/fapi-member-2-4-2-jak-aktualizovat-plugin-a-obnovit-propojeni-s-fapi
-description: Stáhněte si FAPI Member 2.4.2 pro WordPress a obnovte automatické zakládání a prodlužování členství pomocí nového API klíče.
+description: Stáhněte si FAPI Member 2.4.3 pro WordPress. Zjistěte, jak plugin nahrát, aktivovat a kdy potřebujete nový API klíč pro automatické zakládání a prodlužování členství.
 category: FAPI Member
 categorySlug: 129-fapi-member
 categorySlugs:
   - 129-fapi-member
   - 10-propojeni-s-externimi-systemy
 keywords:
+  - FAPI Member 2.4.3
+  - neplatná hlavička pluginu
   - FAPI Member 2.4.2
   - stažení ZIP
   - aktualizace pluginu WordPress
@@ -15,29 +17,33 @@ keywords:
   - obnovení propojení
   - prodloužení členství
 order: 325
-updatedAt: 2026-12-29T16:35:36Z
+updatedAt: 2026-12-29T18:28:32Z
 ---
 
-**Po aktualizaci na FAPI Member 2.4.2 znovu propojte web s FAPI.** Ve WordPressu vytvoříte API klíč, kterým web ověří, kdo smí měnit členství. Dokud klíč neuložíte také ve FAPI, po zaplacení se členství automaticky nezaloží ani neprodlouží. Dosavadní přístupy zůstávají v platnosti.
+**[Stáhnout FAPI Member 2.4.3 pro WordPress (ZIP, 2,2 MB)](https://downloads.wordpress.org/plugin/fapi-member.2.4.3.zip)**
+
+Verze 2.4.3 opravuje chybu s neplatnou hlavičkou při aktivaci pluginu po nahrání ZIPu. Plugin můžete nainstalovat ručně, i když ho v katalogu WordPressu nenajdete.
+
+**Máte už funkční propojení ve verzi 2.4.2?** Nahrajte novou verzi podle prvního kroku. Stávající klíč zůstává platný, kroky 2 a 3 přeskočte.
+
+**Přecházíte z verze 2.3 nebo starší, případně propojujete web poprvé?** Od verze 2.4 používá FAPI Member vlastní API klíč. Díky němu web ověří, kdo smí měnit členství. Dokud klíč neuložíte také ve FAPI, po zaplacení se členství automaticky nezaloží ani neprodlouží. Dosavadní přístupy zůstávají v platnosti.
 
 :::danger
-**Ještě před aktualizací** otevřete ve FAPI [Nastavení → Propojení aplikací](https://web.fapi.cz/settings/connections). U **FAPI Member** klikněte u svého webu na **Upravit**. Pokud propojujete web poprvé, zvolte **Připojit**. Zkontrolujte, že formulář nabízí **FAPI Member 2.4 a vyšší**. Zatím nic neukládejte.
+**Před přechodem na verzi 2.4** otevřete ve FAPI [Nastavení → Propojení aplikací](https://web.fapi.cz/settings/connections). U **FAPI Member** klikněte u svého webu na **Upravit**. Pokud propojujete web poprvé, zvolte **Připojit**. Zkontrolujte, že formulář nabízí **FAPI Member 2.4 a vyšší**. Zatím nic neukládejte.
 
-Pokud volba chybí, s aktualizací počkejte. Máte už verzi 2.4.2 a volbu nevidíte? Napište na [podporu FAPI](mailto:podpora@fapi.cz) a uveďte adresu webu. Klíč neposílejte.
+Pokud volba chybí, s aktualizací počkejte. Máte už verzi 2.4 nebo vyšší a volbu nevidíte? Napište na [podporu FAPI](mailto:podpora@fapi.cz) a uveďte adresu webu. Klíč neposílejte.
 :::
 
-## 1. Stáhněte a nahrajte plugin do WordPressu
-
-Pokud plugin v nabídce WordPressu nevidíte, stáhněte si ho přímo z WordPress.org.
-
-**[Stáhnout FAPI Member 2.4.2 pro WordPress (ZIP, 2,2 MB)](https://downloads.wordpress.org/plugin/fapi-member.2.4.2.zip)**
+## 1. Nahrajte plugin do WordPressu
 
 Potřebujete WordPress 5.9 nebo novější, PHP 8.1 nebo novější a oprávnění instalovat pluginy. Před aktualizací zálohujte web i databázi. **Původní plugin nemažte.**
 
 1. V administraci WordPressu otevřete **Pluginy → Přidat plugin → Nahrát plugin**.
-2. Vyberte stažený soubor `fapi-member.2.4.2.zip` bez rozbalování a klikněte na **Instalovat**.
-3. Při aktualizaci porovnejte verze a u nové verze **2.4.2** zvolte **Nahradit aktuální nahraným**. Při první instalaci klikněte na **Aktivovat plugin**.
-4. V části **Pluginy → Přehled pluginů** ověřte, že je FAPI Member 2.4.2 aktivní.
+2. Vyberte stažený soubor `fapi-member.2.4.3.zip` bez rozbalování a klikněte na **Instalovat**.
+3. Při aktualizaci porovnejte verze a u nové verze **2.4.3** zvolte **Nahradit aktuální nahraným**. Při první instalaci klikněte na **Aktivovat plugin**.
+4. V části **Pluginy → Přehled pluginů** ověřte, že je FAPI Member 2.4.3 aktivní. Pokud u něj vidíte **Aktivovat**, klikněte na tento odkaz. Takto můžete plugin zapnout i po předchozí chybě s hlavičkou.
+
+Až bude FAPI Member znovu dostupný v katalogu WordPressu, můžete u něj v přehledu pluginů povolit automatické aktualizace.
 
 ## 2. Vytvořte klíč ve WordPressu
 
