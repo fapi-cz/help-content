@@ -11,7 +11,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/331-verejny-formular-pro-odstoupeni-od-smlouvy
 order: 229
-updatedAt: 2026-11-26T16:16:32.858993+00:00
+updatedAt: 2026-12-29T07:27:13Z
 legacyAnchors:
   - id: Kde-najdete-veejn-odkaz-61mM5
     tag: h2
@@ -102,7 +102,7 @@ Zákazník otevře váš veřejný odkaz a nejdříve vyhledá objednávku. Vypl
 
 - **E-mail** použitý v objednávce,
 - **Variabilní symbol nebo číslo objednávky**,
-- **Jméno a příjmení**, pouze pokud je zadal už v objednávce. Pokud tyto údaje v objednávce nebyly, zákazník je do formuláře nevyplňuje.
+- **Jméno a příjmení** jsou nepovinné. Pokud je zákazník vyplní, musí odpovídat údajům v objednávce.
 
 FAPI údaje porovná s objednávkou. Když objednávku nenajde nebo údaje neodpovídají, zákazník ji přes formulář neotevře.
 
@@ -129,7 +129,7 @@ Do výběru se nezahrnuje doprava, sleva, zaokrouhlení ani poplatky za platbu. 
 Formulář nemusí žádost umožnit, například když:
 
 - objednávka není zaplacená,
-- na prodejním formuláři není odstoupení povoleno,
+- v prodejním formuláři je **Lhůta pro odstoupení** nastavená na **0** dní,
 - uplynula nastavená lhůta,
 - od všech způsobilých položek už bylo odstoupeno,
 - jde o firemní objednávku s IČO a odstoupení pro firmy nemáte povolené,
@@ -155,10 +155,15 @@ Po úspěšném odeslání FAPI:
 2. zaznamená událost u faktury jako **„Zákazník odstupuje od smlouvy.“**;
 3. vytvoří upozornění ve FAPI;
 4. pošle zákazníkovi e-mail **Potvrzení přijetí odstoupení od smlouvy**;
+5. odešle vám oznámení **Nové odstoupení od smlouvy**, pokud má pro něj k dispozici e-mailovou adresu.
 
-![](/assets/uploads/ad190afeff69d484c51b8366.webp)
+V potvrzení pro zákazníka i v oznámení pro vás je pod seznamem položek **Cena původního dokladu po započtení případné slevy**. Jde o cenu celého dokladu, i když zákazník vrací jen část objednávky. **Nejde o výpočet částky k vrácení.**
 
-1. pošle vám e-mail **Nové odstoupení od smlouvy** na adresu určenou v nastavení.
+Pokud některá zpráva nepřijde, otevřete <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">Historii změn</a> u dokladu. U hlášení **Zprávu se nepodařilo doručit.** otevřete **(více informací)** a zkontrolujte příjemce a předmět. Další postup najdete v návodu <a href="/article/199-nedoruceny-e-mail" target="_blank" rel="noopener">jak dohledat nedoručený e-mail</a>.
+
+![Hlášení Zprávu se nepodařilo doručit s odkazem (více informací) v historii dokladu.](/assets/navody/nedorucene-potvrzeni.png)
+
+<a href="/assets/navody/nedorucene-potvrzeni.png" target="_blank" rel="noopener">Zobrazit obrázek v plné velikosti</a>
 
 Zákazníkovi se po odeslání zobrazí potvrzení, že žádost byla zaznamenána a další zpracování proběhne na vaší straně.
 
