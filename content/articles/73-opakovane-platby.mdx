@@ -13,7 +13,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/73-opakovane-platby
 order: 14
-updatedAt: 2026-12-08T08:31:17Z
+updatedAt: 2026-12-29T08:15:07Z
 legacyAnchors:
   - id: Nejdleitj-pravidlo-T4zJn
     tag: h3
@@ -129,18 +129,15 @@ Samotné zobrazení peněženky ani uhrazení objednávky nepotvrzuje, že je na
 
 ## Nastavení opakovaných plateb v prodejním formuláři
 
-Automatické strhávání z karty lze používat pouze společně s pravidelnou fakturací.
+Automatické strhávání z karty můžete nastavit pro předplatné i pro splátky. V jednom formuláři zvolte jen jednu z těchto možností.
 
-V prodejním formuláři se volba „Zapnout automatické strhávání z karty“ zobrazí pouze tehdy, když:
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** otevřete formulář k úpravě. V kroku **3. Platba, doprava a fakturace** vyberte platební bránu, která podporuje automatické strhávání. U Pays ani u propojení GoPay přes API v2 se volba nezobrazí.
+2. Podle toho, co prodáváte, nastavte jednu z možností:
+   - **Předplatné:** v části <a href="/article/67-pravidelna-fakturace" target="_blank" rel="noopener">Pravidelná fakturace</a> zaškrtněte **Vystavovat pravidelné faktury** a nastavte periodu.
+   - **<a href="/article/47-prodej-na-splatky" target="_blank" rel="noopener">Prodej na splátky</a>:** v části **Splátky** zaškrtněte **Umožnit platbu na splátky**. Zadejte počet splátek a nastavte jejich periodu. Volbu **Vystavovat pravidelné faktury** nechte vypnutou.
+3. Ve zvolené části zaškrtněte **Zapnout automatické strhávání z karty**. V obou případech zvolte interval delší než 7 dní, například jeden měsíc. Klikněte na **Uložit formulář**.
 
-- je v prodejním formuláři nastavená platební brána
-- je zapnuté vystavování pravidelných faktur (volba „Vystavovat pravidelné faktury“)
-
-Potom stačí zaškrtnout „Zapnout automatické strhávání z karty“.
-
-Doporučení: v prodejním formuláři ponechte jako způsob platby pouze platbu kartou.
-
-Pokud zákazník první objednávku zaplatí jinak (např. bankovním převodem), automatické strhávání z karty se neaktivuje.
+Takto vypadá nastavení pro předplatné:
 
 ![Opakované platby při pravidelné fakturaci](/assets/articles/6a18d5114d2570e1.png)
 
@@ -154,7 +151,7 @@ Pokud první objednávka proběhla kartou ve chvíli, kdy ještě nebylo zapnut�
 
 Aby se karta napojila pro další automatické strhávání, je potřeba toto:
 
-1. V prodejním formuláři zapněte **automatické strhávání z karty** (a ověřte, že je u formuláře aktivní pravidelná fakturace).
+1. U předplatného zkontrolujte v prodejním formuláři nastavení pravidelné fakturace a zapněte **automatické strhávání z karty**.
 2. U klienta musí následně proběhnout **alespoň jedna další úhrada kartou** v okamžiku, kdy už je strhávání zapnuté (typicky úhrada následující faktury kartou přes přehled objednávky).
 3. Po této kartové úhradě se karta „napojí“ a další platby už mohou být strhávané automaticky.
 

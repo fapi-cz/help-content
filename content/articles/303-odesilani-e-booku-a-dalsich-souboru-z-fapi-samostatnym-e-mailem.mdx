@@ -17,7 +17,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/303-odesilani-e-booku-a-dalsich-souboru-z-fapi-samostatnym-e-mailem
 order: 233
-updatedAt: 2026-12-17T07:38:15.247Z
+updatedAt: 2026-12-29T08:15:07Z
 legacyAnchors:
   - id: -Jak-to-nastavit-jWPiH
     tag: h2
@@ -112,24 +112,28 @@ Další postup použijte, pouze pokud chcete posílat zvláštní zprávu mimo b
 ### 2\. Přejděte do prodejního formuláře
 
 -   V nabídce **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** otevřete formulář, přes který zákazníci objednávají e-book.
--   Jděte do **kroku č. 4 Akce**
+-   Přejděte do kroku **4. <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">Akce</a>**.
 
 
 
 ### 3\. Nastavte akci u konkrétní položky
 
--   Najděte níže sekci **Akce a vytvořte novou událost vázanou na položku**
--   Vyberte akci **odeslat e-mail klientovi** nebo **odeslat e-mail na zadanou adresu**
--   Pro událost zvolte **Zaplacení položky** a vyberte konkrétní prodávanou položku.
--   Zvolte vámi vytvořenou e-mailovou šablonu s odkazem na soubor. Nastavení uložte a otestujte objednávku s touto položkou i bez ní.
+1. V části **Akce** přidejte událost **Zaplacení položky** a vyberte e-book, který nabízíte jako doplněk.
+2. Zvolte akci **odeslat e-mail klientovi**. FAPI použije e-mailové adresy uvedené u klienta na dokladu. Adresu kupujícího do akce nevyplňujete.
+3. Vyberte vlastní šablonu s odkazem na e-book a klikněte na **Uložit formulář**.
 
-![Odesílání e-booků a dalších souborů z FAPI samostatným e-mailem](/assets/articles/d909accdfee4d236.png)
+:::caution
+**Pozor na záměnu příjemce.** Na obrázku níže je jiná akce: **odeslat e-mail na zadanou adresu**. Ta posílá zprávu na adresu, kterou do akce sami vyplníte. Hodí se třeba pro <a href="/article/126-zasilani-objednavek-na-jiny-email" target="_blank" rel="noopener">upozornění na objednávku pro kolegu</a>, nikoli pro doručení e-booku kupujícímu.
+:::
+
+![Příklad jiné akce: odeslat e-mail na zadanou adresu s polem E-mailová adresa příjemce](/assets/articles/d909accdfee4d236.png)
 
 ## ✅ Výsledek
 
-E-mail s e-bookem se odešle **pouze zákazníkům, kteří si daný produkt objednali a zaplatili**.
+Pro <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">otestování prodeje</a> použijte formulář v testovacím režimu a klienta, u kterého jsou jen vaše e-mailové adresy. Ověřte, že žádná další akce neosloví cizí příjemce. Vytvořte dvě objednávky. Při ručním označení obou faktur jako zaplacených ponechte zapnuté odesílání zpráv i volbu **Spustit akce**. Pak zkontrolujte schránku:
 
-Pokud si zákazník objedná pouze hlavní produkt bez doplňku, e-mail s e-bookem se mu nepošle.
+- **S e-bookem:** po zaplacení má přijít samostatný e-mail. Otevřete odkaz a ověřte, že stáhnete správný soubor.
+- **Bez e-booku:** po zaplacení hlavního produktu nemá tato samostatná zpráva přijít. Běžný e-mail o zaplacení je jiná zpráva.
 
 :::tip
 💡 _Tip:_ Tento princip můžete použít i na jiné typy bonusů, pdf a odkazy.
