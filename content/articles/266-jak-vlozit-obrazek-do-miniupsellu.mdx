@@ -1,7 +1,7 @@
 ---
 title: Jak vložit obrázek do miniupsellu
 url: /article/266-jak-vlozit-obrazek-do-miniupsellu
-description: Jak vložit obrázek k miniupsellu a upravit jeho velikost? Chcete do svého prodejního formuláře přidat obrázek k miniupsellu, a zároveň si upravit jeho zobrazeno
+description: Jak zobrazit obrázek produktu v miniupsellu pomocí symbolu {image} a upravit jeho velikost na počítači i mobilu.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -13,7 +13,7 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/266-jak-vlozit-obrazek-do-miniupsellu
 order: 261
-updatedAt: 2026-03-10T16:02:03Z
+updatedAt: 2026-12-29T08:48:22Z
 legacyAnchors:
   - id: Jak-vloit-obrzek-k-miniupsellu-a-upravit-jeho-velikost-ZX1vy
     tag: h2
@@ -41,66 +41,58 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 4
 ---
-# Jak vložit obrázek k miniupsellu a upravit jeho velikost?
+## Jak vložit obrázek k miniupsellu a upravit jeho velikost?
 
-Chcete do svého prodejního formuláře přidat **obrázek k miniupsellu**, a zároveň si upravit jeho **zobrazenou velikost**? V tomto návodu vás provedeme celým postupem.
+Obrázek nahrajte k produktu, který nabízíte jako <a href="/article/77-miniupsell-order-bump#vlozeni-miniupsellu-do-prodejniho-formulare" target="_blank" rel="noopener">miniupsell</a>. Ve formuláři pak stačí napsat `{image}` na místo, kde chcete obrázek zobrazit. Změnu velikosti řešte jen tehdy, když vám výchozí rozměry nevyhovují.
 
 ## 1\. Jak vložit obrázek k miniupsellu
 
-1.  U produktu pro miniupsell si obrázek nejdříve nahrajte.
-2.  Otevřete svůj prodejní formulář ve FAPI.
-3.  Přejděte do 2. kroku Položky a ceny, oddíl **Miniupsell**.
+1. V nabídce **Prodej →** <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a> klikněte u doplňkového produktu na **Upravit**. Pokud už má správný obrázek, přejděte ke kroku 3.
+2. V <a href="/article/43-produkty#nastaveni-produktu" target="_blank" rel="noopener">nastavení produktu</a> u pole **Obrázek** klikněte na **Nahrát soubor**, vyberte obrázek a dole klikněte na **Uložit**.
 
+   ![Pole Obrázek s volbou Nahrát soubor](/assets/miniupsell/obrazek.png)
 
+   ![Tlačítko Uložit v nastavení produktu](/assets/miniupsell/ulozit-produkt.png)
 
-Do textového pole, kde upravujete popis miniupsellu, můžete použít zástupné symboly:
+3. V nabídce **Prodej →** <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a> klikněte u formuláře na **Upravit**. Na záložce **Položky a ceny** v části **Miniupsell** zkontrolujte, že máte zaškrtnuté **Nabízet miniupsell** a vybraný produkt s obrázkem.
+4. Do pole **Text miniupsellu** napište například `Přidat {itemName} za {price}`. FAPI místo symbolů doplní název a cenu produktu. Cenu před slevou můžete zobrazit pomocí `{priceBeforeDiscount}`.
+5. Chcete-li obrázek pod nabídkou, napište do pole **Doplňující text** na samostatný řádek `{image}`. Pokud chcete obrázek přímo u zaškrtávacího políčka, vložte symbol místo toho do pole **Text miniupsellu**.
 
--   \{itemName\} - jméno položky
--   \{price\} - cena položky (povinné v textu miniupsellu)
--   \{priceBeforeDiscount\} - cena položky před slevou
--   \{image\} - obrázek produktu
+   ![Vybraný produkt Skicář na cesty a symbol pro obrázek v poli Doplňující text](/assets/miniupsell/miniupsell.png)
 
-![Jak vložit obrázek do miniupsellu](/assets/articles/66679e504d9bed21.png)
+   <a href="/assets/miniupsell/miniupsell.png" target="_blank" rel="noopener">Zvětšit ukázku nastavení miniupsellu</a>
 
-Následně zápis u položky Miniupsellu vypadá třeba takto:
+6. Klikněte na **Uložit formulář**. V náhledu zkontrolujte, že se u nabídky zobrazuje správný obrázek i cena.
 
-![Jak vložit obrázek do miniupsellu](/assets/articles/80a6cf5348db7e3e.png)
+   ![Tlačítko Uložit formulář](/assets/miniupsell/ulozit-formular.png)
 
-
+   ![Zákazník vidí pod nabídkou skicáře za 190 Kč jeho obálku](/assets/miniupsell/vysledek.png)
 
 ## 2\. Jak změnit velikost obrázku v miniupsellu
 
-Výchozí rozměr obrázku je relativně malý. Pokud chcete, aby byl větší (např. přes celou šířku stránky), můžete si jeho velikost **upravit pomocí CSS stylu**.
-
-
+Pomocí <a href="/article/44-prodejni-formular#6-vzhled" target="_blank" rel="noopener">vlastních kaskádových stylů (CSS)</a> můžete změnit velikost obrázků všech miniupsellů v daném formuláři. Následující příklad nastaví šířku na **300 pixelů**. Pokud je v nabídce méně místa, obrázek se zmenší a zachová si poměr stran.
 
 ### Postup:
 
-1.  V prodejním formuláři jděte do sekce **5 – Děkovací stránka**.
+1. V nabídce **Prodej →** <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a> klikněte u formuláře na **Upravit** a otevřete záložku **Vzhled**.
+2. V části **Úprava vzhledu** zaškrtněte **Použít vlastní CSS styly**. Do pole **Vlastní CSS styly** vložte následující pravidlo. Pokud už používáte vlastní styly, nepřepisujte je. V bloku `<style>…</style>` přidejte pravidlo před koncovou značku `</style>`.
 
-![Jak vložit obrázek do miniupsellu](/assets/articles/3fcc1af1b4c29976.png)
+   ```css
+   .fapi-order-form .fapi-order-bump-image {
+     width: 300px;
+     max-width: 100%;
+     height: auto;
+     max-height: none;
+   }
+   ```
 
-2.  Do pole **Trackovací kód** vložte následující kód:
+   ![Zapnutá volba Použít vlastní CSS styly a pravidlo pro obrázky miniupsellů](/assets/miniupsell/vlastni-css.png)
 
-```text
-<style>
-.fapi-item-image {
-  max-width: 300px !important;
-  max-height: 200px !important;
-}
-</style>
-```
+   <a href="/assets/miniupsell/vlastni-css.png" target="_blank" rel="noopener">Zvětšit ukázku vloženého pravidla</a>
 
-3.  Hodnoty `max-width` **300** a `max-height` **200** si upravte podle vlastních preferencí – např. 100% šířku apod.
-
-:::caution
-> **Důležité:**
-> 
-> Změna velikosti se **nezobrazí v náhledu** formuláře ve FAPI. Uvidíte ji až **na stránce, kam máte formulář vložený** (například v Konverzkách nebo na webu).
-:::
+3. Pro jinou šířku změňte hodnotu `300px`. Klikněte na **Uložit formulář**. Výsledek zkontrolujte v náhledu i na stránce, kam jste <a href="/article/305-jak-vlozit-prodejni-formular-na-web" target="_blank" rel="noopener">formulář vložili</a>. Vyzkoušejte také zobrazení na telefonu.
 
 ## Co když se kód vkládá špatně?
 
-Pokud systém, do kterého formulář vkládáte (např. Konverzky), automaticky **mění znaky jako** `<` **nebo** `>`  , ujistěte se, že kód **vkládáte jako HTML**, ne jako text.
-
-V Konverzkách doporučujeme úpravu provádět přímo **ve zdrojovém kódu stránky**.
+- **Obrázek chybí:** Zkontrolujte, že je nahraný u produktu vybraného v miniupsellu, ne jen u hlavního produktu. Bez obrázku se místo `{image}` nic nezobrazí.
+- **Obrázek se nezvětšil:** Zkontrolujte, že jste pravidlo vložili do pole **Vlastní CSS styly**, ne do pole pro adresu souboru nebo do trackovacího kódu. Zkopírujte celé pravidlo včetně obou složených závorek.
