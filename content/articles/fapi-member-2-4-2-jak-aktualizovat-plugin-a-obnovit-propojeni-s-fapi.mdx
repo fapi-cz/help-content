@@ -1,0 +1,73 @@
+---
+title: "FAPI Member 2.4.2: jak aktualizovat plugin a obnovit propojení s FAPI"
+url: /article/fapi-member-2-4-2-jak-aktualizovat-plugin-a-obnovit-propojeni-s-fapi
+description: Stáhněte si FAPI Member 2.4.2 pro WordPress a obnovte automatické zakládání a prodlužování členství pomocí nového API klíče.
+category: FAPI Member
+categorySlug: 129-fapi-member
+categorySlugs:
+  - 129-fapi-member
+  - 10-propojeni-s-externimi-systemy
+keywords:
+  - FAPI Member 2.4.2
+  - stažení ZIP
+  - aktualizace pluginu WordPress
+  - API klíč FAPI Member
+  - obnovení propojení
+  - prodloužení členství
+order: 325
+updatedAt: 2026-12-29T16:35:36Z
+---
+
+**Po aktualizaci na FAPI Member 2.4.2 znovu propojte web s FAPI.** Ve WordPressu vytvoříte API klíč, kterým web ověří, kdo smí měnit členství. Dokud klíč neuložíte také ve FAPI, po zaplacení se členství automaticky nezaloží ani neprodlouží. Dosavadní přístupy zůstávají v platnosti.
+
+:::danger
+**Ještě před aktualizací** otevřete ve FAPI [Nastavení → Propojení aplikací](https://web.fapi.cz/settings/connections). U **FAPI Member** klikněte u svého webu na **Upravit**. Pokud propojujete web poprvé, zvolte **Připojit**. Zkontrolujte, že formulář nabízí **FAPI Member 2.4 a vyšší**. Zatím nic neukládejte.
+
+Pokud volba chybí, s aktualizací počkejte. Máte už verzi 2.4.2 a volbu nevidíte? Napište na [podporu FAPI](mailto:podpora@fapi.cz) a uveďte adresu webu. Klíč neposílejte.
+:::
+
+## 1. Stáhněte a nahrajte plugin do WordPressu
+
+Pokud plugin v nabídce WordPressu nevidíte, stáhněte si ho přímo z WordPress.org.
+
+**[Stáhnout FAPI Member 2.4.2 pro WordPress (ZIP, 2,2 MB)](https://downloads.wordpress.org/plugin/fapi-member.2.4.2.zip)**
+
+Potřebujete WordPress 5.9 nebo novější, PHP 8.1 nebo novější a oprávnění instalovat pluginy. Před aktualizací zálohujte web i databázi. **Původní plugin nemažte.**
+
+1. V administraci WordPressu otevřete **Pluginy → Přidat plugin → Nahrát plugin**.
+2. Vyberte stažený soubor `fapi-member.2.4.2.zip` bez rozbalování a klikněte na **Instalovat**.
+3. Při aktualizaci porovnejte verze a u nové verze **2.4.2** zvolte **Nahradit aktuální nahraným**. Při první instalaci klikněte na **Aktivovat plugin**.
+4. V části **Pluginy → Přehled pluginů** ověřte, že je FAPI Member 2.4.2 aktivní.
+
+## 2. Vytvořte klíč ve WordPressu
+
+1. Otevřete **FAPI Member → Propojení**. Přímo z červeného upozornění se sem dostanete tlačítkem **Nastavit propojení**.
+2. Vyplňte pole **Název propojení**, například `FAPI`, a klikněte na **Vytvořit klíč**.
+3. Zvolte **Kopírovat klíč**. Celý klíč se zobrazí jen jednou. Nechte stránku otevřenou, dokud propojení ve FAPI neuložíte.
+
+[API klíč účtu FAPI](/article/128-jak-ziskat-api-klic) slouží ve WordPressu k výběru prodejních formulářů a kontrole licence. Ten ponechte beze změny.
+
+## 3. Uložte klíč ve FAPI
+
+1. Vraťte se do [Propojení aplikací](https://web.fapi.cz/settings/connections) k otevřenému formuláři pro váš web. Při aktualizaci upravte původní propojení, aby na něj zůstaly navázané akce prodejních formulářů.
+2. U položky **Verze pluginu** zvolte **FAPI Member 2.4 a vyšší**. Do pole **URL adresa webu** patří adresa webu, na kterém jste klíč vytvořili, včetně `https://`.
+3. Do pole **API klíč FAPI Member** vložte zkopírovaný klíč.
+
+:::caution
+**Po uložení už toto propojení nelze přepnout zpět na verzi 2.3.** Máte-li další weby s původním pluginem, ponechte u nich **FAPI Member 2.3 a nižší**, dokud je také neaktualizujete.
+:::
+
+Klikněte na **Uložit**. Po potvrzení **Propojení s pluginem FAPI Member bylo uloženo** se vraťte do WordPressu a klikněte na **Mám uloženo**.
+
+## 4. Ověřte přístup po zaplacení
+
+1. Vyberte formulář, který má při zaplacení [přidat zákazníka do členské sekce](/article/99-fapi-member-zakladani-clenstvi). [Vyzkoušejte objednávku včetně platby](/article/90-testovani-celeho-online-prodejniho-procesu).
+2. Ve WordPressu otevřete **FAPI Member → Členové** a vyhledejte e-mail z objednávky. Zkontrolujte úroveň a platnost přístupu. Pokud si člen prodloužil stále platný přístup o 30 dní, datum konce se posune o 30 dní.
+
+Pokud někdo zaplatil mezi aktualizací pluginu a uložením klíče, zkontrolujte také jeho členství a [historii akcí u dokladu](/article/283-jak-zjistit-jake-akce-probehly-u-dokladu). Při chybě napište podpoře číslo dokladu a adresu webu.
+
+## Co když potřebuji další klíč?
+
+Pro každý další účet FAPI, Make nebo vlastní prodejní systém vytvořte samostatný klíč. V Make a vlastní aplikaci posílejte s každou novou platbou jedinečné ID události (`event_id`). Při opakování stejného požadavku zachovejte stejný klíč i ID, aby se členství neprodloužilo dvakrát.
+
+Pokud jste klíč nestihli zkopírovat, vytvořte nový. Po ověření spojení zvolte u nepoužívaného klíče **Zrušit klíč**.
