@@ -1,7 +1,7 @@
 ---
 title: Cookies prodejních formulářů
 url: /article/137-cookies-prodejnich-formularu
-description: Přehled cookies a místního úložiště prodejních formulářů FAPI včetně počítání zobrazení a A/A měření.
+description: Jaké cookies a údaje v místním úložišti používá prodejní formulář při upsellu, počítání zobrazení a porovnávání vzhledu chybových hlášek.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -11,21 +11,26 @@ keywords:
   - Nastavení
 sourceUrl: https://napoveda.fapi.cz/article/137-cookies-prodejnich-formularu
 order: 175
-updatedAt: 2026-10-20T13:58:35Z
+updatedAt: 2026-12-30T07:15:16Z
 ---
-FAPI prodejní formulář používá několik cookies:
+Když na webu používáte <a href="/article/44-prodejni-formular" target="_blank" rel="noopener">prodejní formulář FAPI</a>, některé údaje se ukládají do cookies a jiné do místního úložiště prohlížeče. Pokud připravujete přehled pro návštěvníky webu, počítejte s oběma způsoby ukládání.
 
--   **_fapiUpsellOrderId_** _- funkční cookies -_ doba její expirace je jedna hodina. Cookie slouží pouze pro funkci Upsell a bez ní prodejní formulář nebude fungovat správně. (nově funkčnost upsellu bez cookies řeší nasazení javascriptu fapi.js na všechny upsell stránky viz. [Upsell](/article/76-upsell))
--   ***\_nss*** *\- funkční cookies -* ochrana proti CSFR útoku
--   ***FAPISESSID*** - *funkční cookies -* pro správné fungování prodjeního formuláře
+**K čemu slouží jednotlivé cookies?**
+
+- `fapiUpsellOrderId` pomáhá přiřadit dodatečnou nabídku k původní objednávce. Platnost má jednu hodinu. Aby se číslo objednávky předalo i bez této cookie, vložte na stránky s nabídkou skript `fapi.js` podle <a href="/article/76-upsell" target="_blank" rel="noopener">návodu k upsellu</a>.
+- `_nss` pomáhá chránit formulář před podvrženými požadavky, pokud prohlížeč neposílá informaci o původu požadavku v hlavičce `Sec-Fetch-Site`.
+- `FAPISESSID` slouží k rozpoznání relace prohlížeče při práci s formulářem.
+
 ## Další úložiště v prohlížeči
 
-Vedle cookies používá prodejní formulář také místní úložiště prohlížeče (`localStorage`). Nejde o stejný způsob ukládání jako cookies.
+V místním úložišti (`localStorage`) se můžete setkat s těmito údaji. Část `<formPath>` v názvu klíče označuje konkrétní formulář.
 
-- **Počet zobrazení formuláře:** klíč `formLastVisit_<formPath>` uchovává čas posledního započteného zobrazení. Další zobrazení stejného formuláře se započítá nejdříve po 30 minutách.
-- **Ověřování správnosti měření (A/A):** obě měřené varianty používají stejné názvy polí a stejné chování formuláře. Náhodné přiřazení se pro daný formulář a původ stránky ukládá do klíče `fapi:experiment:field-label-aa-v1:<formPath>`. Související klíč s příponou `:viewed` zaznamenává potvrzené zařazení zobrazení do měření. Těmto klíčům kód nenastavuje časovou expiraci.
+- **Počet zobrazení formuláře:** klíč `formLastVisit_<formPath>` uchovává čas posledního zobrazení, které formulář odeslal k započtení. Dokud je údaj v prohlížeči uložený, formulář na stejné stránce odesílá další zobrazení k započtení nejdříve po 30 minutách.
+- **Zobrazení chyb u polí (A/B test):** FAPI porovnává dva způsoby, jak upozornit na chybu při vyplňování. Klíč `fapi:experiment:input-validation-ab-v1:<formPath>` obsahuje náhodný identifikátor. Dokud zůstane uložený, návštěvník ve stejném prohlížeči na stejné stránce uvidí stejnou variantu. Klíč s příponou `:viewed` zaznamenává potvrzené zobrazení. Těmto dvěma klíčům FAPI nenastavuje dobu platnosti.
 
-Náhledy ve FAPI a formuláře v testovacím režimu nejsou do A/A měření zařazeny. Pokud potřebné úložiště není dostupné, formulář může fungovat bez přiřazení do měření.
+Do tohoto A/B testu se nezařazují náhledy ve FAPI ani formuláře v <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovacím režimu</a>. Pokud prohlížeč nedovolí identifikátor uložit, formulář se do testu také nezařadí.
+
+Vidíte v úložišti `fapi:experiment:field-label-aa-v1:<formPath>`? Tento klíč pochází z dřívějšího měření A/A. Pro výběr vzhledu chybových hlášek se nepoužívá.
 
 :::note
 Tento článek popisuje technické ukládání ve formuláři FAPI. Při nastavení informací o cookies a dalších úložištích zohledněte také ostatní služby používané na svém webu; nejde o úplný seznam úložišť celého webu.
