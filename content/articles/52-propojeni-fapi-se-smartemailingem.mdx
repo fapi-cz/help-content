@@ -15,7 +15,7 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/52-propojeni-fapi-se-smartemailingem
 order: 45
-updatedAt: 2026-11-23T14:34:36.777Z
+updatedAt: 2026-12-30T08:23:24.577Z
 legacyAnchors:
   - id: Odesln-dat-o-objednvce-do-SmartEmailingu-UbyzC
     tag: h2
@@ -33,7 +33,14 @@ V jednom účtu FAPI můžete mít více samostatně pojmenovaných propojení s
 
 ## Nastavení propojení FAPI se SmartEmailingem
 
-Při spolupráci dvou aplikací se ovládající aplikace (FAPI) přihlašuje do ovládané aplikace (SmartEmailing) pomocí speciálního přístupového údaje, tzv. _API klíče_. Proto je nutné nejprve obě aplikace propojit.
+Nejdřív si připravte **uživatelské jméno a API klíč ze SmartEmailingu**. Klíč vytvořený ve FAPI k tomuto propojení neslouží.
+
+1. Ve SmartEmailingu otevřete **Nastavení → Datové zdroje → API klíče**. Na této stránce najdete i uživatelská jména pro propojení.
+2. Klikněte na **+ Vytvořit API klíč**. Podrobný postup najdete v [návodu SmartEmailingu](https://help.smartemailing.cz/article/1474-api#Jak-vygenerovat-API-kl-G10Ff).
+
+:::caution
+Klíč si hned zkopírujte a bezpečně uložte. Po zavření záložky ho ve SmartEmailingu znovu nezobrazíte.
+:::
 
 Ve FAPI otevřete **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. Pro nové propojení klikněte u položky **SmartEmailing** na <a href="https://web.fapi.cz/settings/create-smartemailing-connection?projectId=all" target="_blank" rel="noopener">**Připojit**.</a> Volitelně vyplňte **Název propojení**, podle kterého připojený účet později poznáte, a přístupové údaje popsané níže. Existující propojení upravíte tlačítkem **Upravit** u jeho řádku.
 
@@ -41,12 +48,10 @@ Ve FAPI otevřete **Nastavení →** <a href="https://web.fapi.cz/settings/conne
 
 <a href="/assets/multi-connections/smartemailing-connection-20261109.webp" target="_blank" rel="noopener">Zobrazit formulář v plné velikosti</a>
 
-- **UŽIVATELSKÉ JMÉNO** - vyplňte své uživatelské jméno, pod kterým se přihlašujete do SmartEmailingu.
-- **API KLÍČ** - vyplňte API klíč, který vygenerujete v aplikaci SmartEmailing v nabídce **Můj účet - API klíče**.
+- **Uživatelské jméno** – zadejte jméno uvedené u API klíčů ve SmartEmailingu.
+- **API klíč** – vložte klíč, který jste si ze SmartEmailingu zkopírovali.
 
-:::caution
-Z bezpečnostních důvodů se API klíč zobrazí pouze bezprostředně po vygenerování. Při pozdější návštěvě stránky <a href="https://web.fapi.cz/account-settings/api-tokens?projectId=all" target="_blank" rel="noopener">**Můj účet - API klíče**</a> již API klíč v čitelné podobě nelze získat.
-:::
+Před uložením zkontrolujte také volbu [Odesílat data o objednávce do SmartEmailingu](#Odesln-dat-o-objednvce-do-SmartEmailingu-UbyzC). Pokud chcete pracovat jen se seznamy kontaktů, tuto volbu vypněte.
 
 Zadané údaje uložte tlačítkem **Uložit**. Další propojení přidáte ve stejném přehledu pomocí **Připojit**; původní propojení kvůli tomu nepřepisujte.
 
@@ -54,7 +59,7 @@ Po uložení se zobrazí informační hláška a u propojení se SmartEmaili
 
 ## Zápis a odebrání kontaktních údajů do/ze SmartEmailingu
 
-Automatické přidání, resp. odebrání kontaktních údajů uvedených v objednávce do/z vybraného seznamu SmartEmailingu nastavíte v prodejním formuláři na záložce **Akce**.
+Automatické přidání, resp. odebrání kontaktních údajů uvedených v objednávce do/z vybraného seznamu SmartEmailingu nastavíte v prodejním formuláři na záložce <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">**Akce**</a>.
 
 Použijte k tomu akci **přidat kontakt do SmartEmailingu**, resp. **odebrat kontakt ze SmartEmailingu**.
 
@@ -128,4 +133,4 @@ Pro nahrání starších objednávek otevřete **Nastavení →** <a href="https
 
 Do zvoleného propojení se vybírají **netestovací objednávky celého účtu FAPI**. Ani tuto synchronizaci neomezuje aktuálně vybraný projekt nebo propojení zvolené v akcích prodejního formuláře.
 
-![Propojení FAPI se SmartEmailingem](/assets/articles/0c885528b80aeeb4.png)
+![Volba Synchronizovat objednávky v nabídce propojení](/assets/articles/smartemailing-synchronizovat-objednavky.png)
