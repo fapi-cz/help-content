@@ -1,7 +1,7 @@
 ---
 title: Přístup k více účtům FAPI z jednoho přihlášení
 url: /article/345-pristup-k-vice-uctum-fapi-z-jednoho-prihlaseni
-description: "Tahle funkce se hodí, když potřebujete mít přístup k vícero FAPI účtům, a nechcete se mezi nimi neustále odhlašovat a přihlašovat. Každý uživatel je definovaný "
+description: Jak přepínat mezi účty FAPI bez odhlašování a co udělat, když vás FAPI v jiné záložce vyzve k obnovení stránky.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -11,19 +11,9 @@ keywords:
   - Nastavení
 sourceUrl: https://napoveda.fapi.cz/article/345-pristup-k-vice-uctum-fapi-z-jednoho-prihlaseni
 order: 296
-updatedAt: 2026-09-11T10:39:00Z
+updatedAt: 2026-12-30T07:18:45Z
 ---
-Tahle funkce se hodí, když potřebujete mít přístup k vícero FAPI účtům, a nechcete se mezi nimi neustále odhlašovat a přihlašovat.
-
-
-
-Každý uživatel je definovaný e-mailovou adresou může mít přístup i do dalších FAPI účtů.
-
-
-
-Stačí danou e-mailovou adresu přidat i do dalších FAPI účtů, kam má mít daný uživatel přístup. Takto nasdílíte přístup do každého dalšího FAPI účtu.
-
-
+Pokud máte pod stejnou e-mailovou adresou přístup do několika účtů FAPI, můžete mezi nimi přepínat bez odhlašování. **Před přepnutím uložte rozpracované změny ve všech otevřených záložkách FAPI.**
 
 :::tip
 **Můžete postupovat i podle této videonápovědy:**
@@ -33,14 +23,24 @@ Stačí danou e-mailovou adresu přidat i do dalších FAPI účtů, kam má mí
 
 
 
-Uživatele do FAPI účtu přidáte přes [Můj účet \> Uživatelské účty](https://web.fapi.cz/account/?projectId=all) \> [Přidat uživatele účtu](https://web.fapi.cz/account/create?projectId=all).
+V každém účtu, do kterého má mít kolega přístup, otevřete **Můj účet →** <a href="https://web.fapi.cz/account/?projectId=all" target="_blank" rel="noopener">Uživatelské účty</a> **→** <a href="https://web.fapi.cz/account/create?projectId=all" target="_blank" rel="noopener">Přidat uživatele účtu</a>. Zadejte vždy stejnou e-mailovou adresu, nastavte <a href="/article/23-uzivatelske-pristupy-a-opravneni" target="_blank" rel="noopener">oprávnění pro daný účet</a> a klikněte na **Uložit**.
 
 ![Přístup k více účtům FAPI z jednoho přihlášení](/assets/articles/4d8b384efda21852.png)
 
-Jakmile pak jakýkoliv uživatel má přístupy do 2 a více FAPI účtů, tak po najetí myší do pravého horního rohu s nabídkou **Můj účet …** budou v horní části nabídky vidět všechny dostupné FAPI účty.
-
-
-
-Mezi jednotlivými účty se pak dá rychle přepínat kliknutím na název daného FAPI účtu.
+Jakmile máte přístup alespoň ke dvěma účtům, otevřete vpravo nahoře nabídku se svým jménem (**Můj účet**). V seznamu klikněte na název účtu, ve kterém chcete pracovat.
 
 ![Přístup k více účtům FAPI z jednoho přihlášení](/assets/articles/58ff8d1ce6fbd4bb.png)
+
+<h2 id="obnoveni">Co dělat, když v jiné záložce nejde uložit změny</h2>
+
+Po přepnutí účtu se v původní záložce může objevit hlášení **V jiné záložce jste přepnuli uživatele.** Na této stránce už nemůžete pokračovat v úpravách.
+
+1. Pokud jste něco rozepsali, před obnovením si zkopírujte potřebný text. Neuložené změny se mohou ztratit.
+2. V upozornění klikněte na **Obnovit stránku**.
+3. V nabídce se svým jménem zkontrolujte, ve kterém účtu jste. Pokud chcete dokončit práci v původním účtu, nejdřív se do něj přepněte.
+
+![Upozornění na přepnutí uživatele s tlačítkem Obnovit stránku.](/assets/articles/obnovit-stranku-po-prepnuti.png)
+
+<a href="/assets/articles/obnovit-stranku-po-prepnuti.png" target="_blank" rel="noopener">Zobrazit upozornění v plné velikosti</a>
+
+Po delší nečinnosti se místo upozornění může objevit <a href="/article/prihlaseni-do-fapi-a-dvoufazove-overeni-2fa#necinnost" target="_blank" rel="noopener">výzva k opětovnému přihlášení</a>.
