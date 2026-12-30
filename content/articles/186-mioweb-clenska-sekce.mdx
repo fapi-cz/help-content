@@ -13,9 +13,9 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/186-mioweb-clenska-sekce
 order: 112
-updatedAt: 2026-07-13T10:51:37Z
+updatedAt: 2026-12-22T08:20:07Z
 ---
-Nejdříve připojte přes Nastavení \> Propojení \> Mioweb členská sekce váš Mioweb.
+Nejdříve v nabídce **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a> vyberte **Mioweb členská sekce**.
 
 ![Ovládání členské sekce v Miowebu](/assets/articles/416c8ddeea9d84da.png)
 
@@ -23,7 +23,7 @@ Nejdříve připojte přes Nastavení \> Propojení \> Mioweb členská sekce v�
 
 Po kliknutí na PŘIPOJIT je potřeba zadat dva údaje:
 
--   URL ADRESA WEBU – sem zadejte adresu webu, kde máte členské sekce (např. www.testovaci-web.cz)
+-   URL ADRESA WEBU – sem zadejte adresu webu, kde máte členské sekce (např. `www.example.com`)
 -   API KLÍČ MIOWEB ČLENSKÉ SEKCE – sem zadejte kód, který je vpravo nahoře v administraci členských sekcí v Miowebu
 
 ![Ovládání členské sekce v Miowebu](/assets/articles/c8097384aa7f53b5.png)
@@ -46,14 +46,20 @@ Po úspěšném připojení se zobrazí žlutá info hláška o uložení novéh
 
 Jakmile máte připojené členské sekce z Miowebu, můžete je začít používat při práci ve FAPI. Akce spojené s členskými sekcemi jsou dostupné v:
 
--   Prodej \> Prodejní formuláře \> Krok 4 Akce ve všech prodejních formulářích
--   Prodej \> Produkty \> Prodávat jako voucher \> Dostupné v akcích u produktů prodávaných jako voucher
+-   **Prodej →** <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a> → **Akce** v editaci formuláře
+-   **Prodej →** <a href="https://web.fapi.cz/templates/items?projectId=all" target="_blank" rel="noopener">Produkty</a> → nastavení prodeje produktu jako voucheru
 
 
 
 
-V prodejním formuláři se nastavuje akce běžným způsobem. Podrobnou nápovědu [najdete zde](/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla). Nastavuje se:
+V <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">automatizačním pravidle prodejního formuláře</a> nastavte:
 
 -   spouštěcí událost (např. zaplacení objednávky)
 -   konkrétní akce (co se má stát, např. otevřít konkrétní členskou sekci v Miowebu)
 -   volitelně pak počet dnů, na jak dlouho se má sekce zpřístupnit
+
+**Kdo posílá e-mail členovi?**
+
+Při akci **přidat do Mioweb členské sekce** v prodejním formuláři FAPI požádá Mioweb také o odeslání e-mailu. Úspěšné přidání člena samo o sobě nepotvrzuje, že zpráva dorazila.
+
+Akci **odeslat e-mail klientovi** přidejte jen tehdy, když chcete poslat ještě vlastní zprávu z FAPI. Nevypnete tím požadavek na e-mail z Miowebu. Při <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">zkušební objednávce</a> proto ověřte zvlášť přístup do sekce a zprávy v doručené poště.
