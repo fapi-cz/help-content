@@ -1,7 +1,7 @@
 ---
 title: Přestaly vám chodit kopie e-mailů z FAPI, i když jste nic neměnili?
 url: /article/246-prestaly-mi-chodit-kopie-emailu-z-fapi
-description: Stává se, že vše vypadá nastavené správně, ale přesto vám (nebo vašim klientům) přestaly doručovat kopie e-mailů s doklady. Než nás kontaktujete, doporučujeme p
+description: Jak v historii dokladu rozlišit svou kopii od zprávy pro zákazníka, kde ověřit adresu pro kopie a podle čeho e-mail najít ve schránce.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -13,46 +13,38 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/246-prestaly-mi-chodit-kopie-emailu-z-fapi
 order: 265
-updatedAt: 2025-04-03T13:27:27Z
+updatedAt: 2026-12-26T08:37:56Z
 ---
-Stává se, že vše vypadá nastavené správně, ale přesto vám (nebo vašim klientům) přestaly doručovat kopie e-mailů s doklady. Než nás kontaktujete, doporučujeme projít si několik rychlých kroků – často se problém vyřeší hned na místě.
+FAPI posílá vaši kopii faktury a zprávu pro zákazníka zvlášť. Pokud v historii vidíte, že e-mail dorazil zákazníkovi, ještě to neznamená, že dorazila i vaše kopie.
 
+## 1. Zkontrolujte stav odeslaného e-mailu ve FAPI
 
+1. V části **Faktury →** <a href="https://web.fapi.cz/invoice/?projectId=all" target="_blank" rel="noopener">Přehled faktur</a> klikněte na číslo dokladu, jehož kopii postrádáte.
+2. Dole v části <a href="/article/283-jak-zjistit-jake-akce-probehly-u-dokladu" target="_blank" rel="noopener">Historie změn</a> rozbalte u e-mailu odkaz **(více informací)**, pokud je k dispozici. Podle polí **Příjemce** a **Předmět** najděte svou kopii.
 
-#### ✅ 1. Zkontrolujte stav odeslaného e-mailu ve FAPI
+![Rozbalený záznam o nedoručení v historii změn s poli Příjemce a Předmět](/assets/docs-gap/oprava-adresy/historie-nedoruceni.png)
 
-Otevřete si libovolný doklad, například poslední vystavenou fakturu, a dole v historii změn zjistíte, zda byl e-mail úspěšně doručen.
+<a href="/assets/docs-gap/oprava-adresy/historie-nedoruceni.png" target="_blank" rel="noopener">Zobrazit detail historie v plné velikosti</a>
 
--   Pokud **nebyl**, zobrazí se u něj chybová hláška – a najdete na ni také upozornění ve zvonečku (notifikace).
--   Pokud **ano**, přejděte na další krok.
-
-![Přestaly vám chodit kopie e-mailů z FAPI, i když jste nic neměnili?](/assets/articles/731e024f2f9e54ec.png)
-
-![Přestaly vám chodit kopie e-mailů z FAPI, i když jste nic neměnili?](/assets/articles/a0fbf97f8395dfc7.png)
-
-#### ✅ 2. Prohlédněte důkladně svou e-mailovou schránku
-
-Někdy se stává, že e-mail zapadne do složky **Spam**, **Hromadné**, **Promo** nebo jiné. Zvláště pokud zprávy z adresy `fakturace@fapi.cz` běžně neotevíráte, může je poskytovatel označit jako nechtěné.
+- **Doklad byl doručen e-mailem.** Pokud je u zprávy vaše adresa, pokračujte kontrolou schránky v kroku 2.
+- **Zprávu se nepodařilo doručit.** Přejděte ke kroku 3.
+- **Záznam o své kopii nevidíte?** V části **Nastavení →** <a href="https://web.fapi.cz/settings/emails?projectId=all" target="_blank" rel="noopener">Notifikace a reporty</a> ověřte volbu **Posílat kopii faktury na náš e-mail**. Pokud není zaškrtnutá, FAPI vám kopie automaticky neposílá. Pokud je zaškrtnutá, zkontrolujte adresu v části **Nastavení →** <a href="https://web.fapi.cz/settings/basic-information?projectId=all" target="_blank" rel="noopener">Fakturační údaje</a> v poli **E-mail**.
 
 :::caution
-🟡 **TIP**: Pro zajištění spolehlivého doručování je dobré e-maily z `fakturace@fapi.cz` :
-
--   pravidelně otevírat,
--   případně si tuto adresu přidat do kontaktů či seznamu důvěryhodných odesílatelů.
+Volba **Odeslat doklad e-mailem** v detailu faktury slouží k odeslání zprávy zákazníkovi. Pokud vám chybí jen vaše kopie, doklad tímto způsobem znovu neposílejte.
 :::
 
-#### ❗ 3. Co když se e-mail opravdu nedoručil?
+## 2. Prohlédněte důkladně svou e-mailovou schránku
 
-Pokud FAPI hlásí chybu při doručování (např. „neexistující e-mail“ nebo „plná schránka“), je důležité tuto chybu nepřehlédnout.
+Ve schránce pro kopie hledejte podle čísla dokladu nebo adresy odesílatele `fakturace@fapifaktura.cz`. V předmětu najdete **Kopie zálohové faktury** nebo **Kopie dokladu** a číslo dokladu.
 
-➡ V případě, že je chyba trvalého rázu (například neaktivní e-mailová adresa), kontaktujte nás prosím na **podpora@fapi.cz**.
+Projděte také složky **Spam**, **Hromadné** a **Promo**. Pokud zprávu najdete ve spamu, označte ji jako vyžádanou a přidejte si odesílatele mezi důvěryhodné kontakty.
 
-Do předmětu napište: **„Neaktivní e-mailová adresa“** a my se na to s vámi rádi podíváme.
+## 3. Co když se e-mail opravdu nedoručil?
 
+Pod ikonou zvonku můžete najít <a href="/article/79-upozorneni" target="_blank" rel="noopener">upozornění</a> **E-mail se nepodařilo doručit**. V historii daného dokladu ověřte, které adresy se chyba týká. Přesná příčina se nemusí zobrazit.
 
+![Upozornění na nedoručený e-mail pod ikonou zvonku](/assets/releases/2026-12-17/zvonek.png)
 
-Chcete, aby vám nebo vašim klientům už nikdy důležité e-maily nezapadly?
-
--   Otevírejte je pravidelně.
--   Přidejte si FAPI adresu do kontaktů.
--   A kdykoli si nejste jistí, jsme tu pro vás.
+- **Jde o vaši kopii?** Zkontrolujte, zda v adrese není překlep a zda schránka není plná. Pokud kopii stále nemůžete najít, <a href="mailto:podpora@fapi.cz" target="_blank" rel="noopener">napište nám</a> číslo dokladu a text případné chyby. U neaktivní adresy uveďte do předmětu **Neaktivní e-mailová adresa**.
+- **Jde o zprávu pro zákazníka?** Ověřte s ním správnou adresu a postupujte podle návodu <a href="/article/199-nedoruceny-e-mail" target="_blank" rel="noopener">Nedoručený e-mail</a>.
