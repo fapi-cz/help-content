@@ -21,7 +21,7 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/292-dvoji-spusteni-scenare-po-zaplaceni-jak-tomu-predejit-v-make
 order: 267
-updatedAt: 2026-07-13T12:41:55Z
+updatedAt: 2026-12-30T08:23:24.577Z
 legacyAnchors:
   - id: -Jak-na-to-v-Makecom-huXfd
     tag: h3
@@ -29,28 +29,26 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 0
 ---
-Pokud máte v prodejním formuláři ve FAPI nastavenou akci **spuštění programového skriptu** po zaplacení (např. webhook do Make.com), může dojít k tomu, že se daný scénář **spustí dvakrát**:
+Pokud vám po jedné platbě přijde z FAPI do Make víc oznámení, porovnejte nejdřív **ID faktury** v jednotlivých spuštěních scénáře.
 
--   jednou po zaplacení **zálohové faktury**
--   podruhé po vystavení **daňového dokladu k přijaté platbě**
-
-To je záměrné chování systému FAPI – skript se spouští **při každém vystavení faktury s evidovanou platbou**.
-
-Pokud však potřebujete, aby se scénář v Make.com spustil **pouze jednou**, doporučujeme přidat do scénáře **filtr**.
+- **Různá ID:** <a href="/article/163-akce-v-prodejnim-formulari-automatizacni-pravidla" target="_blank" rel="noopener">akce v prodejním formuláři</a> pro spuštění skriptu po zaplacení může poslat samostatné oznámení za zálohovou fakturu a další za navazující doklad. Filtrem vyberete, který doklad má pokračovat do dalšího kroku.
+- **Stejné ID:** filtr podle typu dokladu opakování nerozliší. Zkontrolujte, jestli na stejnou adresu neposíláte oznámení z více pravidel nebo také přes <a href="/article/213-globalni-webhooky" target="_blank" rel="noopener">globální webhook</a>.
 
 ### Jak na to v Make.com
 
-V Make scénáři, hned za triggerem (např. příchozí webhook), přidejte **filtr** a nastavte podmínku, která povolí spuštění jen v případě, že se jedná např. **o zálohovou fakturu** nebo naopak **jen o daňový doklad** – podle toho, co potřebujete.
+Oznámení obsahuje ID dokladu, ale ne jeho typ. Filtr proto přidejte **až za modul, který načte podrobnosti faktury**.
 
-Nejčastěji se filtruje podle:
-
--   typu dokladu (`invoice_type` )
--   nebo podle jiného specifického parametru ve struktuře webhooku
-
-![Dvojí spuštění scénáře po zaplacení – jak tomu předejít v Make](/assets/articles/886266274ff716d2.png)
+1. Ve scénáři s <a href="/article/87-propojeni-aplikaci-pomoci-sluzby-integromat" target="_blank" rel="noopener">propojením FAPI a Make</a> předejte **ID faktury** z modulu **Sledovat notifikace faktury** do modulu **Získat data faktury**.
+2. Ve výstupu modulu **Získat data faktury** zkontrolujte, zda máte k dispozici typ dokladu a jakou má hodnotu. V <a href="/article/84-ovladani-fapi-pres-api-rozhrani" target="_blank" rel="noopener">API FAPI</a> je to pole `type` a pro zálohovou fakturu má hodnotu `proforma`. Pokud výstup typ dokladu neobsahuje, tento filtr nepoužívejte.
+3. Na spojnici mezi modulem **Získat data faktury** a následující akcí [nastavte filtr](https://help.make.com/filtering). Chcete-li zpracovat jen zálohové faktury, nastavte podmínku podle hodnoty, kterou jste pro ně ověřili v předchozím kroku. U objednávky bez zálohové faktury takový filtr nepustí dál žádný doklad.
+4. Uložte filtr i scénář. V historii spuštění ověřte, že u zálohové faktury následující akce proběhla a u navazujícího dokladu se zpracování zastavilo na filtru.
 
 :::tip
 ### **Tip**
 
-Nezapomeňte si ve FAPI zkontrolovat, jaké údaje o dokladu vám webhook odesílá – ty využijete právě při nastavení filtru. Dokumentaci k FAPI webhookům najdete zde: https://napoveda.fapi.cz/article/119-webhooky
+Filtr omezuje **provedení další akce**, ne počet spuštění scénáře. Na obrázku je jiná podmínka: filtr kontroluje, zda chybí **ID předešlé faktury**. To není totéž jako výběr zálohové faktury.
 :::
+
+![Umístění filtru za modulem Získat data faktury a příklad podmínky pro chybějící ID předešlé faktury](/assets/articles/886266274ff716d2.png)
+
+<a href="/assets/articles/886266274ff716d2.png" target="_blank" rel="noopener">Zobrazit nastavení filtru v plné velikosti</a>
