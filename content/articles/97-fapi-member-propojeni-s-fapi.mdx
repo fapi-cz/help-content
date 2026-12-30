@@ -1,7 +1,7 @@
 ---
 title: "FAPI Member: Propojení s FAPI"
 url: /article/97-fapi-member-propojeni-s-fapi
-description: FAPI Member plugin FAPI Member je bezplatný plugin pro redakční systém WordPress, který vám umožní ve WordPressu vytvářet a spravovat členské sekce pro vaše on-
+description: Kterou verzi pluginu zvolit při propojení WordPressu s FAPI, kdy potřebujete klíč FAPI Member a jak připojit web s verzí 2.3 nebo starší.
 category: FAPI Member
 categorySlug: 129-fapi-member
 categorySlugs:
@@ -19,52 +19,40 @@ keywords:
   - Rozšíření a doplňky
 sourceUrl: https://napoveda.fapi.cz/article/97-fapi-member-propojeni-s-fapi
 order: 21
-updatedAt: 2026-12-29T18:28:32Z
+updatedAt: 2026-12-30T07:20:13Z
 ---
-# FAPI Member plugin
+<h2 id="fapi-member-plugin">Kterou verzi FAPI Member používáte?</h2>
 
-:::danger
-**FAPI Member 2.4.3 si můžete nainstalovat i ručně.** [Stáhněte si ZIP a projděte si postup instalace a propojení s FAPI](/article/fapi-member-2-4-2-jak-aktualizovat-plugin-a-obnovit-propojeni-s-fapi). Při přechodu z verze 2.3 nebo starší vytvořte ve WordPressu nový klíč. Pokud už máte funkční propojení ve verzi 2.4.2, klíč zůstává platný. Postup níže popisuje propojení pro verzi 2.3 a nižší.
+Plugin FAPI Member vám umožní spravovat členské sekce ve WordPressu. Pro automatické zpřístupnění kurzu po zaplacení potřebujete propojit web s FAPI a nastavit <a href="/article/99-fapi-member-zakladani-clenstvi" target="_blank" rel="noopener">akci pro založení členství</a>.
+
+<h2 id="instalace-fapi-member-pluginu-do-wordpressu">Instalace a aktualizace pluginu ve WordPressu</h2>
+
+**Instalujete plugin poprvé nebo máte verzi 2.4 a vyšší?** Použijte <a href="/article/fapi-member-2-4-2-jak-aktualizovat-plugin-a-obnovit-propojeni-s-fapi" target="_blank" rel="noopener">návod ke stažení a instalaci FAPI Member 2.4.3 a získání klíče</a>. Najdete v něm i soubor ZIP pro ruční instalaci.
+
+:::caution
+Při přechodu z verze 2.3 nebo starší vytvořte ve WordPressu nový klíč FAPI Member a uložte ho ve FAPI do **stávajícího propojení**. Dokud to neuděláte, automatické zakládání a prodlužování členství nebude fungovat. Po uložení už toto propojení nelze přepnout zpět na verzi 2.3. Pokud už máte funkční propojení ve verzi 2.4.2, klíč zůstává platný.
 :::
 
-FAPI Member je bezplatný plugin pro redakční systém WordPress, který vám umožní ve WordPressu vytvářet a spravovat členské sekce pro vaše on-line kurzy a další digitální obsah. 
+<h2 id="propojeni-fapi-a-fapi-memberu">Jak připojit web s verzí 2.3 nebo starší</h2>
 
-Propojíte-li si FAPI Member s FAPI, budou se zákazníkům přístupy do členské sekce vytvářet automaticky při zaplacení objednávky.
+Tento postup použijte jen pro web, kde už máte starší plugin aktivní a zatím ho neaktualizujete.
 
-## Instalace FAPI Member pluginu do wordpressu
+Ve WordPressu v pluginu **FAPI Member** vyplňte **Uživatelské jméno (e-mail)** a <a href="/article/128-jak-ziskat-api-klic" target="_blank" rel="noopener">API klíč účtu FAPI</a>. Klikněte na **Propojit s FAPI**. Jde o jiný klíč než ten, který vytváříte ve WordPressu od verze 2.4.
 
-Přihlaste se do vaší administrace WordPressu. V levém menu uvidíte položku **Pluginy**. 
-
-![FAPI Member: Propojení s FAPI](/assets/articles/9e4a2ed2b95daafe.png)
-
-Na této stránce nahoře je tlačítko **instalace pluginů**.
-
-![FAPI Member: Propojení s FAPI](/assets/articles/a71be20ad96071cb.png)
-
-Vyhledejte plugin **FAPI Member** a klikněte na tlačítko instalovat. Po instalaci je potřeba plugin ještě aktivovat kliknutím na tlačítko **Aktivovat**.
-
-![FAPI Member: Propojení s FAPI](/assets/articles/07f82e670b7b478d.png)
-
-Po aktivaci pluginu uvidíte v levém menu novou záložku **FAPI Member**.
-
-## Propojení FAPI a FAPI Memberu
-
-Plugin FAPI Member po vás bude vyžadovat **uživatelské jméno** a **API klíč** (přečtěte si, [jak získat API klíč](/article/128-jak-ziskat-api-klic)).
-
-Po vyplnění těchto údajů klikněte na **Propojit s FAPI**.
-
-![FAPI Member: Propojení s FAPI](/assets/articles/f5593670afb96b2e.png)
+![Propojení účtu FAPI ve starší verzi pluginu ve WordPressu.](/assets/articles/f5593670afb96b2e.png)
 
 :::tip
-FAPI member umožňuje připojit více různých FAPI účtů. Prodávat tedy můžete přes vícero různých účtů a ovládat přístup v jediném wordpress webu s jediným FAPI member.
+K jednomu webu můžete připojit i více účtů FAPI.
 :::
 
-Aby nám FAPI automaticky napovídalo, do kterých sekcí a úrovní lze klienty přidávat, musíte proces propojení FAPI s FAPI Member pluginem dokončit i na straně FAPI. 
+Pak dokončete propojení ve FAPI:
 
-Přejděte do **Administarace FAPI** na stránku **Nastavení -\> Propojení aplikací -\>** v tabulce s propojeními vyhledejte **FAPI Member** a klikněte na tlačítko **propojit**.
+1. Otevřete **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a>. U **FAPI Member** klikněte na <a href="https://web.fapi.cz/settings/create-fapi-member-connection" target="_blank" rel="noopener">Připojit</a>. Pokud už web v seznamu máte, klikněte u něj na **Upravit**.
+2. V části **Verze pluginu** vyberte **FAPI Member 2.3 a nižší**. Pole pro klíč FAPI Member se u této volby nezobrazuje.
+3. Do pole **URL adresa webu** zadejte adresu webu včetně `https://` a klikněte na **Uložit**.
 
-Do kolonky zadejte URL adresu svého webu, na němž máte FAPI Member plugin nainstalovaný a klikněte na tlačítko **Uložit**. 
+![Volba FAPI Member 2.3 a nižší, pole pro adresu webu a tlačítko Uložit.](/assets/articles/fapi-member-verze-23.png)
 
-![FAPI Member: Propojení s FAPI](/assets/articles/942614f184f656c1.png)
+<a href="/assets/articles/fapi-member-verze-23.png" target="_blank" rel="noopener">Zobrazit formulář v plné velikosti</a>
 
-A teď už můžete přejit k tvorbě své první členské sekce (viz [FAPI Member: Nastavení členské sekce](/article/98-fapi-member-nastaveni-clenske-sekce)).
+Po potvrzení **Propojení s pluginem FAPI Member bylo uloženo** zkontrolujte adresu webu v seznamu propojení. Potom můžete <a href="/article/98-fapi-member-nastaveni-clenske-sekce" target="_blank" rel="noopener">nastavit členskou sekci</a>.
