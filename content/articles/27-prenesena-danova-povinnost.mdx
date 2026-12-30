@@ -3,7 +3,7 @@ title: Přenesená daňová povinnost
 url: /article/27-prenesena-danova-povinnost
 redirects:
   - "/article/131-prenesena-danova-povinnost"
-description: "Přenesená daňová povinnost je zvláštní režim DPH používaný při fakturaci v rámci EU. Povinnost přiznat a zaplatit DPH se v tomto režimu přenáší na odběratele a "
+description: Jak nastavit přenesenou daňovou povinnost v prodejním formuláři a na ruční faktuře, kdy FAPI ověřuje DIČ ve VIES a co zkontrolovat na dokladu.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -17,70 +17,56 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/27-prenesena-danova-povinnost
 order: 1
-updatedAt: 2026-07-13T09:30:10Z
+updatedAt: 2026-12-30T08:39:12Z
 ---
-_Přenesená daňová povinnost_ je zvláštní režim DPH používaný při fakturaci v rámci EU. Povinnost přiznat a zaplatit DPH se v tomto režimu přenáší na odběratele a na faktuře musí být uvedena věta, že daň je povinen odvést zákazník. Faktura je proto vystavena s nulovou (0 %) sazbou DPH.
+Při **přenesení daňové povinnosti** (reverse charge) přiznává daň z přidané hodnoty (DPH) odběratel místo dodavatele. Ve FAPI můžete nastavit pravidlo pro objednávky z <a href="/article/44-prodejni-formular" target="_blank" rel="noopener">prodejního formuláře</a> nebo zvolit režim pro jednu [ručně vystavenou fakturu](#prenesena-danova-povinnost-u-rucni-fakturace).
 
 :::caution
-Režim přenesení daňové povinnosti se někdy nazývá také _reverse charge_.
-:::
-
-:::tip
-O tom, za jakých okolností byste měli režim přenesené daňové povinnosti použít a jakým způsobem jej nastavit pro váš konkrétní případ, se poraďte se svým účetním nebo daňovým poradcem.
+Samotné zahraniční sídlo nebo vyplněné daňové identifikační číslo (DIČ) ještě neurčuje, zda máte režim použít. Vhodné nastavení pro svůj prodej si ověřte s účetní nebo daňovým poradcem.
 :::
 
 ## Přenesená daňová povinnost v prodejním formuláři
 
-V prodejním formuláři se přenesená daňová povinnost nastavuje na záložce **Platba, doprava a fakturace**, a to prostřednictvím volby **Přenesená daňová povinnost** v sekci **Nastavení fakturace**.
+Volbu uvidíte v režimu **Plátce DPH** nebo **Identifikovaná osoba**. V režimu **Neplátce DPH** se nezobrazuje.
 
-![Přenesená daňová povinnost](/assets/articles/16f2ff8837eb0441.png)
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** klikněte u vybraného formuláře na **Upravit**.
+2. Na záložce **Platba, doprava a fakturace** najděte v části **Nastavení fakturace** volbu **Přenesená daňová povinnost**.
+3. Vyberte pravidlo a klikněte na **Uložit formulář**. Formulář znovu otevřete a zkontrolujte uloženou volbu.
+
+### Jak FAPI vyhodnotí objednávku
+
+FAPI porovnává zemi fakturační adresy zákazníka se zemí dodavatele. Pokud jsou stejné, pravidlo se neuplatní. Výjimkou jsou také **živé akce**. Pokud má tento <a href="/article/43-produkty" target="_blank" rel="noopener">typ produktu</a> alespoň jedna položka, FAPI u celé objednávky vypne přenesení daňové povinnosti i níže popsané osvobození.
+
+U běžné jednorázové objednávky od zahraničního zákazníka **z Evropské unie (EU)** záleží na vybrané možnosti:
+
+| Pravidlo | Jak FAPI rozhodne při vystavení faktury |
+| --- | --- |
+| Nikdy nepoužívat | Režim nepoužije ani při platném DIČ. |
+| Všichni zahraniční klienti | Režim použije i bez identifikačního čísla. |
+| Vyplněné DIČ nebo IČ DPH | Stačí vyplněné DIČ, u slovenského zákazníka IČ DPH. Potvrzení platnosti není podmínkou. |
+| Vyplněné IČO | Rozhoduje vyplněné identifikační číslo osoby (IČO), nikoli DIČ. |
+| Platné DIČ nebo IČ DPH | FAPI ověřuje číslo v evropském systému VIES. Při platném čísle režim použije, při neplatném ne. |
+
+**Příklad:** Prodáváte z Česka na Slovensko. U obou pravidel podle DIČ nebo IČ DPH rozhoduje **slovenské IČ DPH** (identifikační číslo pro DPH). Samotné slovenské DIČ nestačí.
 
 :::caution
-**DOVYSVĚTELNÍ MOŽNOSTÍ K PŘENESENÉ DAŇOVÉ POVINNOSTI**
-
-**Nikdy nepoužívat**
-
--   Přenesená daňová povinnost nebude použita nikdy, bez ohledu na zemi nebo údaje klienta.
-
-**Používat u všech zahraničních klientů**
-
--   Přenesená daňová povinnost bude použita bezpodmínečně u všech objednávek mimo tuzemsko, bez ohledu na vyplněné údaje.
-
-**Používat u zahraničních klientů, kteří vyplní DIČ nebo IČ DPH**
-
--   Přenesená daňová povinnost bude použita, pokud zákazník:
-    -   nakupuje ze Slovenska a zadá IČ DPH,
-    -   nebo je z EU a zadá DIČ,
-    -   nebo je z třetích zemí
-
-
-**Používat u zahraničních klientů, kteří vyplní IČ**
-
--   Přenesená daňová povinnost bude použita, pokud zákazník:
-    -   je z EU a zadá IČ,
-    -   nebo je z třetích zemí
-
-
-**Používat u zahraničních klientů, kteří mají platné DIČ nebo IČ DPH (ověření se provádí v registru VIES)**
-
--   Přenesená daňová povinnost bude použita pouze v případě, že zákazník:
-    -   je ze Slovenska a zadá IČ DPH (platné dle systému VIES)
-    -   nebo má sídlo v EU a zadá DIČ (platné dle systému VIES)
-    -   nebo je z třetích zemí
+**Nedostupný VIES není totéž co neplatné číslo.** Při výpadku může FAPI při vystavení faktury využít dříve uložený výsledek. Pokud žádný použitelný výsledek nemá, použije přenesenou daňovou povinnost. Přijde-li vám e-mail **Kontrola plátce přes DIČ selhala**, ověřte číslo dodatečně a zkontrolujte DPH na faktuře.
 :::
 
-Splnění zadané podmínky pro přenesení daňové povinnosti se vyhodnocuje na základě údajů zadaných do objednávkového formuláře zákazníkem.
+**U zahraniční fakturační adresy mimo EU** se při vystavení faktury z objednávky neuplatní podmínky pro identifikační čísla z tabulky. Při volbě **Nikdy nepoužívat** nebo doručovací adrese v EU se režim nepoužije. U ostatních voleb bez doručovací adresy v EU uvede FAPI na daňovém dokladu osvobození od DPH místo textu „Daň odvede zákazník“. Ověřte si, zda osvobození pro váš prodej skutečně platí.
 
-:::danger
-U klientů ze **Slovenska** se pro určení přenesení daňové povinnosti (u příslušných voleb) nepoužívá údaj _DIČ_, ale **_IČ DPH_**. Neznamená to tedy, že stačí mít správně, buď DIČ nebo IČ DPH, ale konkrétní údaj pro danou zemi.
-
-U klientů z **EU** bude přenesená daňová povinnosti použita u všech, kteří zadají IČ, DIČ nebo IČ DPH. Pokud si nejste jisti, doporučujeme možnost přes ověření v registru VIES.
-
-U klientů **mimo EU** bude přenesená daňová povinnost použita plošně.
-:::
+V <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovacím režimu</a> vytvořte na vlastní e-mail dvě objednávky. Například u pravidla pro všechny zahraniční klienty porovnejte objednávku z jiné země EU s tuzemskou. Jen u té zahraniční hledejte na daňovém dokladu v češtině větu **„Daň odvede zákazník.“** Samotná nulová částka DPH k rozpoznání režimu nestačí.
 
 ## Přenesená daňová povinnost u ruční fakturace
 
-U ručně vystavovaných faktur (nabídka **Faktury - Přehled faktur** - tlačítko **Vystavit fakturu**) nastavíte přenesení daňové povinnosti prostřednictvím volby **Přenesená daňová povinnost** ve formuláři pro ruční fakturaci.
+1. V nabídce **Faktury → <a href="https://web.fapi.cz/invoice/?projectId=all" target="_blank" rel="noopener">Přehled faktur</a>** klikněte na **Vystavit fakturu**.
+2. Vyberte odběratele a zkontrolujte **Datum uskutečnění zdanitelného plnění**. V režimu **Neplátce DPH** při vystavení nové faktury toto pole nenajdete. Bez vyplněného data se volba **Přenesená daňová povinnost** nezobrazí.
+3. Zkontrolujte předvolenou možnost. Pro tento doklad můžete režim výslovně **použít** nebo **nepoužít**. **Osvobození od DPH** je samostatná možnost.
 
-![Přenesená daňová povinnost](/assets/articles/15f23bf2306ac9e7.png)
+Při volbě **Automaticky rozhodnout** FAPI u dokladu s vyplněným datem použije režim, pokud má odběratel sídlo v jiné zemi než dodavatel a je v kartě klienta označený jako **Plátce DPH**.
+
+![Čtyři možnosti přenesené daňové povinnosti při ruční fakturaci](/assets/articles/15f23bf2306ac9e7.png)
+
+<a href="/assets/articles/15f23bf2306ac9e7.png" target="_blank" rel="noopener">Zobrazit možnosti ruční fakturace v plném rozlišení</a>
+
+Chcete-li fakturu před odesláním zkontrolovat, při <a href="/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">ručním vystavení faktury</a> vyberte v nabídce u tlačítka pro vystavení **Pouze vystavit fakturu a nezasílat**. Na vystavené faktuře ověřte údaje odběratele, <a href="/article/154-jak-se-na-dokladu-urcuje-sazba-dph" target="_blank" rel="noopener">sazbu DPH</a> a text o tom, kdo daň odvede.
