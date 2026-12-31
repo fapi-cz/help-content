@@ -3,7 +3,7 @@ title: Jak vytvořit token ve Fio bance
 url: /article/31-jak-vytvorit-token-ve-fio-bance
 redirects:
   - "/article/144-jak-vygenerovat-token-ve-fio-bance"
-description: V tomto článku si popíšeme, jak vytvořit API token pro import plateb z vašeho bankovního účtu u Fio banky. Před nastavením doporučujeme seznámit se s návodem Im
+description: Jak ve Fio bance vytvořit token pro import plateb do FAPI, jaká práva mu přidělit a kdy ho můžete začít používat.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -17,23 +17,30 @@ keywords:
   - Propojení s jinými systémy
 sourceUrl: https://napoveda.fapi.cz/article/31-jak-vytvorit-token-ve-fio-bance
 order: 2
-updatedAt: 2026-07-13T09:30:11Z
+updatedAt: 2026-12-31T08:37:04Z
 ---
-V tomto článku si popíšeme, jak vytvořit _API token_ pro import plateb z vašeho bankovního účtu u Fio banky.
+Pokud chcete do FAPI <a href="/article/30-import-plateb-z-banky" target="_blank" rel="noopener">importovat příchozí platby</a> přímo přes rozhraní Fio banky (API), potřebujete přístupový klíč neboli token. Pro každý účet si vytvořte samostatný token.
 
-Před nastavením doporučujeme seznámit se s návodem [Import plateb z banky](/article/30-import-plateb-z-banky).
+1. Přihlaste se do [Internetbankingu Fio banky](https://ib.fio.cz/ib/login) jako majitel účtu nebo osoba s oprávněním vytvořit token. Vpravo nahoře otevřete **Nastavení** a vyberte záložku **API**.
 
-1.  Po přihlášení do internetového bankovnictví Fio banky klikněte v záhlaví obrazovky na odkaz **Nastavení**.  
-    ![Jak vytvořit token ve Fio bance](/assets/articles/ed339c941cbbf453.png)
-2.  V následujícím dialogovém okně vyberte v menu položku **API**. Pak zvolte Fio účet, ke kterému chcete povolit přístup a stiskněte tlačítko **+Přidat nový token**.  
-    ![Jak vytvořit token ve Fio bance](/assets/articles/897fd813766302ff.png)
-3.  V následujícím dialogovém okně se v poli **Token** zobrazí vygenerovaný token.
-4.  V poli **Práva tokenu** nastavte hodnotu **Pouze sledovat účet**. Pro přehlednost doporučujeme vyplnit také pojmenování tokenu.
-5.  Stiskněte tlačítko **Odeslat**.  
-    ![Jak vytvořit token ve Fio bance](/assets/articles/d87dc85a7f8c14af.png)
-6.   V dalším dialogovém okně potvrďte zadané údaje stiskem tlačítka **Autorizovat**.  
-    ![Jak vytvořit token ve Fio bance](/assets/articles/d01e7a5ce0951588.png)
-7.  Do pole **SMS kód** vyplňte autorizační kód, který vám byl zaslán a stiskněte tlačítko **Odeslat**.  
-    ![Jak vytvořit token ve Fio bance](/assets/articles/9a24363b963f4dd0.png)
-8.  Poslední dialogové okno informuje o úspěšném odeslání vašeho požadavku. Celý proces dokončíte stiskem tlačítka **Zpět**.  
-    ![Jak vytvořit token ve Fio bance](/assets/articles/db46ef22904c11f4.png)
+   ![Záložka API v nastavení Internetbankingu Fio banky](/assets/articles/fio-menu-api.png)
+
+2. Vyberte účet, na který vám zákazníci posílají platby, a přidejte nový token.
+
+   ![Tlačítko Přidat nový token](/assets/articles/fio-pridat-token.png)
+
+3. V právech tokenu zvolte **pouze sledování účtu**. Pro import do FAPI není potřeba povolit zadávání platebních ani inkasních příkazů.
+
+   ![Práva tokenu s vybranou možností Pouze sledovat účet](/assets/articles/fio-prava.png)
+
+4. Nastavte platnost tokenu, nejvýše na **180 dní**. Pokud zvolíte automatické prodlužování, každým přihlášením do Internetbankingu nebo Smartbankingu se platnost prodlouží na 180 dní od přihlášení.
+
+5. Odešlete žádost a potvrďte ji podle pokynů banky kódem z SMS nebo v mobilní aplikaci. Pokud u vás žádosti schvaluje více osob, musí ji potvrdit všechny.
+
+6. Po úspěšné autorizaci zkontrolujte, že se token zobrazil v přehledu. **Než ho použijete, počkejte 5 minut.**
+
+:::caution
+Token chraňte jako heslo. Neposílejte ho e-mailem ani do chatu a nezahrnujte ho do snímků obrazovky.
+:::
+
+Ve FAPI pokračujte podle návodu <a href="/article/30-import-plateb-z-banky#2-nastaveni-importu-plateb-ve-fapi" target="_blank" rel="noopener">Nastavení importu plateb ve FAPI</a>. Pro stejný účet vyberte import přes **API**, zkopírujte token do pole **API token** a nastavení uložte.
