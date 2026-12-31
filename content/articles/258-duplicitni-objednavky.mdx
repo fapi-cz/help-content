@@ -19,13 +19,13 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/258-duplicitni-objednavky
 order: 212
-updatedAt: 2026-07-13T11:43:32Z
+updatedAt: 2026-12-31T08:10:54.676Z
 ---
 ## Jak jim předejít?
 
 ## Pomocí přehledové stránky -
 
-## [https://napoveda.fapi.cz/article/102-prehled-objednavky](/article/102-prehled-objednavky)
+## <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">https://napoveda.fapi.cz/article/102-prehled-objednavky</a>
 
 
 
@@ -64,3 +64,12 @@ Tím je celý proces výrazně pohodlnější a zároveň se výrazně snižuje 
 
 -   Ujistěte se, že zákazníci vědí, že po neúspěšné platbě mohou využít **přehled objednávky**.
 -   Pokud vám někdo píše, že se mu nepodařilo zaplatit, **pošlete mu odkaz na jeho přehledovou stránku** – ne prodejní formulář!
+
+## Co když objednávky posíláte z e-shopu přes API?
+
+**Opakovaným odesláním stejného požadavku `POST /orders` můžete vytvořit další objednávku.** Ani stejné číslo nákupu uložené ve <a href="/article/80-vlastni-pole" target="_blank" rel="noopener">vlastním poli</a> tomu nezabrání.
+
+1. V e-shopu zajistěte, aby se požadavek na vytvoření objednávky pro jeden nákup odeslal jen jednou.
+2. K nákupu si uložte `id` objednávky z odpovědi FAPI. Pokud odpověď nedorazí, před dalším odesláním nejprve ověřte, zda už objednávka ve FAPI vznikla.
+
+Jestli chcete jen zjistit cenu, použijte <a href="/article/84-ovladani-fapi-pres-api-rozhrani" target="_blank" rel="noopener">výpočet bez vytvoření objednávky</a> (`only_calculate` nastavené na `true`).

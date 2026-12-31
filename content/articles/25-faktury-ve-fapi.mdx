@@ -13,7 +13,7 @@ keywords:
   - Fakturace
 sourceUrl: https://napoveda.fapi.cz/article/25-faktury-ve-fapi
 order: 16
-updatedAt: 2026-11-03T13:25:29.752Z
+updatedAt: 2026-12-31T08:10:54.676Z
 redirects:
   - "/article/1092-faktury-ve-fapi"
 ---
@@ -101,7 +101,7 @@ Základní údaje, které obsahuje faktura, zachycuje následující obrázek.
 
 - **typ a číslo dokladu** - na faktuře je specifikován typ dokladu (viz předchozí kapitola) a jeho číslo; číslování dokladů se řídí nastavením <a href="/article/16-ciselne-rady" target="_blank" rel="noopener">číselné řady</a>,
 - **údaje o dodavateli** - fakturační údaje převzaté ze základního nastavení aplikace; k dodavateli se na faktuře vztahuje také **logo** a **podpis/razítko**, které dotvářejí zejména její vzhled,
-- **údaje o odběrateli** - fakturační údaje, které vyplní zákazník v objednávce; pokud je v objednávce vyplněna doručovací adresa, na faktuře se objeví jako adresa **konečného příjemce**,
+- **údaje o odběrateli** - u objednávky z <a href="/article/171-vystavovani-dokladu-s-firemnimi-udaji" target="_blank" rel="noopener">prodejního formuláře</a> vychází FAPI z údajů v objednávce. Při <a href="/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">ručním vystavení faktury</a> zkontrolujte údaje vybraného klienta přímo na dokladu. Pokud je v objednávce vyplněna doručovací adresa, na faktuře se objeví jako adresa **konečného příjemce**,
 - **časové údaje** - specifikují datum vystavení, datum uskutečnění zdanitelného plnění (u plátců DPH) a datum splatnosti, u zaplacených dokladů datum přijetí platby,
 - **způsob platby** - zvolený způsob platby v objednávce při vystavení dokladu, resp. skutečný způsob platby, je-li faktura vystavena až po zaplacení,
 - **platební údaje** - údaje potřebné pro provedení platby bankovním převodem (číslo účtu, variabilní symbol, IBAN, BIC/SWIFT a částka k úhradě),
@@ -110,12 +110,20 @@ Základní údaje, které obsahuje faktura, zachycuje následující obrázek.
 - **součtový řádek** - součet cen položek uvedených v soupisu,
 - **rekapitulace DPH** - přehled základu, výše DPH a celkové částky rozepsaných podle jednotlivých sazeb DPH; rekapitulace DPH je uvedena pouze na fakturách plátců DPH,
 - **poznámka klienta** - text vyplněný zákazníkem v objednávce; název pole v prodejním formuláři i na faktuře je možné upravit v nastavení prodejního formuláře,
-- **uživatelský text** - libovolný text, který si prodejce přeje vkládat na fakturu (může jít např. o upřesnění dodacích podmínek, promo na další produkty a služby apod.); nastavuje se v nabídce **Nastavení - Nastavení fakturace**, popř. v nastavení projektu,
+- **uživatelský text** - libovolný text, který si prodejce přeje vkládat na fakturu (může jít např. o upřesnění dodacích podmínek, promo na další produkty a služby apod.); nastavuje se v nabídce **Nastavení →** <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">Nastavení fakturace</a>, popř. v nastavení projektu,
 - **kontaktní údaje dodavatele** - kontakty, na nichž se může zákazník spojit s prodejcem; přebírají se ze základního nastavení aplikace,
 - **stránkování** - počet stránek ve formátu "X/Y" (X...aktuální stránka faktury, Y...celkový počet stránek faktury)
 - **stav dokladu** - u zaplacených a stornovaných faktur se zobrazuje stav dokladu ve formě "razítka" v záhlaví dokladu
 
 V prostoru pod uživatelským textem se za určitých okolností zobrazují i **systémové texty**, které zákazníkovi podávají další informace o režimu vystavení faktury. Spadají sem například informace o přenesené daňové povinnosti, apod.
+
+### Proč je na faktuře DIČ, i když ho zákazník nevyplnil?
+
+Pokud zákazník uvede českou fakturační adresu a platné IČO, ale nechá DIČ prázdné, FAPI při vystavování faktury z objednávky hledá DIČ podle IČO v údajích z registru ARES. Když ho najde, doplní ho. Už vyplněné DIČ tímto způsobem nepřepisuje.
+
+U slovenské fakturační adresy může FAPI podle platného IČO doplnit z registru chybějící DIČ nebo IČ DPH i po vystavení faktury.
+
+Na rozdíl od <a href="/article/239-naseptavani-a-predvyplneni-prodejniho-formulare-ve-fapi" target="_blank" rel="noopener">našeptávání ve formuláři</a> probíhá toto doplnění až po odeslání objednávky. Pokud registr údaj neposkytne, může pole zůstat prázdné. Výsledek zkontrolujte v údajích odběratele v aktuálním PDF faktury.
 
 ## Vzhled faktury
 
@@ -129,7 +137,7 @@ K individuálnímu přizpůsobení vzhledu faktury skvěle poslouží vložení 
 Legislativa uvedení razítka a podpisu vystavitele na faktuře nevyžaduje.
 :::
 
-Celkový vzhled faktury bezesporu nejvíc ovlivňuje její barva. Barevné schéma faktur nastavíte pomocí volby **BARVA FAKTURY** v nabídce **Nastavení - Nastavení fakturace**.
+Celkový vzhled faktury bezesporu nejvíc ovlivňuje její barva. Barevné schéma faktur nastavíte pomocí volby **BARVA FAKTURY** v nabídce **Nastavení →** <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">Nastavení fakturace</a>.
 
 ![Doklady / Faktury ve FAPI](/assets/articles/c6640dde5d8b4230.png)
 
