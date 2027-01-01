@@ -3,7 +3,7 @@ title: Fakturace do zahraničí
 url: /article/26-fakturace-do-zahranici
 redirects:
   - "/article/346-fakturace-do-zahranici"
-description: Vystavovaní faktur do zahraničí není úplně snadná záležitost. V tomto článku si popíšeme specifika fakturace do zahraničí a ukážeme si, jaká nastavení ve FAPI s
+description: Jak nastavit jazyk formuláře a faktury, povolené státy, měnu a bankovní spojení a co zkontrolovat u DPH při prodeji do zahraničí.
 category: Nastavení
 categorySlug: 5-nastaveni
 categorySlugs:
@@ -17,81 +17,87 @@ keywords:
   - Online prodej
 sourceUrl: https://napoveda.fapi.cz/article/26-fakturace-do-zahranici
 order: 6
-updatedAt: 2026-07-13T09:30:15Z
+updatedAt: 2027-01-01T08:37:52Z
 ---
-Vystavovaní faktur do zahraničí není úplně snadná záležitost. V tomto článku si popíšeme specifika fakturace do zahraničí a ukážeme si, jaká nastavení ve FAPI s nimi souvisí.
+Chcete třeba prodávat z Česka na Slovensko a vystavovat faktury v eurech? **Jazyk formuláře, jazyk faktury a měnu nastavíte zvlášť.** Samotná volba slovenštiny ještě neurčuje, ve které měně zákazník zaplatí.
 
-:::danger
-Níže uvedené skutečnosti představují pouze obecný rámec. Legislativní povinnosti platné pro váš konkrétní případ rozhodně doporučujeme konzultovat s účetním nebo daňovým poradcem.
+Postup platí pro běžný prodejní formulář FAPI. U formuláře pro <a href="/article/173-jak-propojit-fapi-s-mioweb-e-shopem" target="_blank" rel="noopener">e-shop v MioWebu</a> se volby jazyka formuláře a měny nezobrazují.
+
+:::caution
+Než začnete, ověřte si s účetní nebo daňovým poradcem, jaký režim daně z přidané hodnoty (DPH) odpovídá tomu, co prodáváte, komu a do které země.
 :::
 
-Kromě obecných požadavků (např. formálních náležitostí daňových dokladů předepsaných Zákonem o dani z přidané hodnoty) je při fakturaci do zahraničí nutné zohlednit zejména:
-
--   jazyk prodejního formuláře a vystavovaných dokladů,
--   měnu a měnový kurz,
--   údaje pro mezinárodní platební styk (IBAN a BIC/SWIFT) ,
--   režim DPH pro zahraniční klienty.
+- [Jazyk formuláře a faktury](#nastaveni-jazyka)
+- [Povolené státy a měna](#mena-a-menovy-kurz)
+- [DPH a uložení formuláře](#rezim-dph-pro-zahranicni-klienty)
+- [Kontrola kurzu](#kontrola-kurzu)
+- [Bankovní převod](#udaje-pro-mezinarodni-platebni-styk)
+- [Zkušební objednávka](#jak-nastaveni-overite)
+- [Ruční fakturace](#kdyz-vystavujete-fakturu-rucne)
 
 ## Nastavení jazyka
 
-První specifikum fakturace do zahraničí nevychází z legislativy, ale z praxe. Aby vaši zahraniční klienti rozuměli objednávkovému formuláři a vystaveným prodejním dokladům, je zapotřebí přizpůsobit jazyk prodejního formuláře zemi, do které prodáváte. Volbu jazyka provedete v poli **Jazyk** v nastavení prodejního formuláře (záložka **Vzhled**).
+1. V nabídce **Prodej → <a href="https://web.fapi.cz/forms/?projectId=all" target="_blank" rel="noopener">Prodejní formuláře</a>** klikněte u svého formuláře na **Upravit**.
+2. Na záložce **Vzhled** v části **Základní nastavení** vyberte **Jazyk prodejního formuláře**. Tím určíte jazyk polí, která zákazník vyplňuje při objednávce.
+3. V poli **Jazyk faktur** zvolte jazyk vystaveného dokladu. Chcete-li obojí slovensky, vyberte v obou polích **Slovenština**.
 
-![Fakturace do zahraničí](/assets/articles/5bc7b7448e31b79f.png)
-
-Jazyk ručně vystavovaných faktur nastavíte v poli **Jazyk faktur** v nabídce **Nastavení - Nastavení fakturace**.
-
-:::caution
-FAPI aktuálně podporuje tyto jazyky: čeština, slovenština, angličtina, němčina, francouzština, italština, portugalština, ruština, polština, čínština a vietnamština.
-:::
+Nabídky <a href="/article/249-jake-jazyky-lze-ve-fapi-pouzivat" target="_blank" rel="noopener">jazyků formuláře a faktur</a> se liší. Například vietnamštinu můžete vybrat pro formulář, ale ne pro fakturu.
 
 ## Měna a měnový kurz
 
-Fakturaci do zahraničí je obvykle potřeba přizpůsobit i měnu vystavovaných faktur.
+1. Ve stejném formuláři otevřete záložku **Platba, doprava a fakturace**. V části **Nastavení fakturace** zkontrolujte **Povolené státy**. Pro Slovensko zaškrtněte **SR**, i když už máte vybranou **EU**.
+2. Chcete-li na tomto formuláři prodávat jen v eurech, v poli **Nastavení měny** zvolte **vždy** a v poli **Měna** vyberte **EUR**.
+3. Pokud mají zákazníci platit převodem přímo na váš účet, v části **Způsob platby** zaškrtněte **Běžný bankovní převod (1-2 dny)**.
+4. Na záložce **Položky a ceny** zkontrolujte ceny <a href="/article/43-produkty" target="_blank" rel="noopener">produktů</a> pro zvolenou měnu.
 
-Měnu faktur vystavených přes prodejní formulář, určuje parametr **Nastavení měny** v nastavení prodejního formuláře (záložka **Platba, doprava a fakturace**).
+Stejně nastavíte i jinou pevnou měnu, například české koruny (CZK):
 
-![Fakturace do zahraničí](/assets/articles/dfec757c7f80ea9e.png)
+![Volba vždy a pole Měna na příkladu prodeje v českých korunách](/assets/articles/dfec757c7f80ea9e.png)
 
-V případě ruční fakturace se měna nastavuje ve formuláři pro ruční vystavení faktury (pole **Měna**).
-
-![Fakturace do zahraničí](/assets/articles/ba2f4363673a017f.png)
-
-Na daňových dokladech vystavených v cizí měně se vždy uvádí rekapitulace DPH v domácí měně. Proto je třeba nastavit také [měnový kurz](/article/22-kurzy-men), podle kterého se bude přepočet na domácí měnu provádět.
-
-## Údaje pro mezinárodní platební styk
-
-Při fakturaci do zahraničí se dá předpokládat, že budete ze zahraničí přijímat i platby. Pro mezinárodní platební styk je nutné uvádět údaje _IBAN (International Bank Account Number)_ a _BIC/SWIFT (Bank Identifier Code/Society for Worldwide Interbank Financial Telecommunication)_ bankovního účtu, na který přijímáte platby.
-
-:::caution
-Bankovní spojení zadávejte pro **každou měnu**, ve které fakturujete a pro kterou chcete **přijímat platby na bankovní účet** (tedy ne přes platební bránu).
-:::
-
-
-
-Ve FAPI se tyto údaje zadávají v polích **IBAN** a **SWIFT** v nabídce **Nastavení - Způsoby platby** (sekce **Bankovní převod**). Vyplněné údaje se zobrazují na faktuře a je možné je také vložit do zasílaných zpráv pomocí zástupných symbolů.
-
-
-
-![Fakturace do zahraničí](/assets/articles/d49fd9bf718d7087.png)
-
-
+Chcete na jednom formuláři nabízet <a href="/article/20-meny-ve-fapi" target="_blank" rel="noopener">více měn</a>? Vyberte **nechat zvolit zákazníka** a označte alespoň dvě měny, nebo zvolte **automaticky rozhodnout dle sídla zákazníka**.
 
 ## Režim DPH pro zahraniční klienty
 
-Určení správného režimu DPH pro zahraniční klienty je poněkud komplikovanější záležitost. Do hry vstupuje několik faktorů.
+Na záložce **Platba, doprava a fakturace** v části **Nastavení fakturace** najdete volbu <a href="/article/27-prenesena-danova-povinnost" target="_blank" rel="noopener">Přenesená daňová povinnost</a>. Pokud máte ve FAPI nastavený režim neplátce DPH, tato volba se nezobrazuje.
 
-Jedním z nich je, zda příjemce faktury je, či není plátce DPH. Svůj status z hlediska plátcovství DPH dává klient najevo zadáním DIČ (popř. IČ DPH u slovenských subjektů) v objednávkovém formuláři.
+Pro objednávky z jiné země EU vyberte podle doporučení své účetní nebo daňového poradce, kdy má FAPI přenesenou daňovou povinnost použít:
 
-Další proměnná, která vstupuje do rozhodnutí o DPH, je to, jaký produkt nebo služba je předmětem prodeje.
+- **Nikdy nepoužívat** nebo **používat u všech zahraničních klientů** – výběr nezávisí na vyplnění identifikačního čísla.
+- **Vyplněné IČO** nebo **vyplněné DIČ či IČ DPH** – jde o dvě různé volby. Rozhoduje vyplnění příslušného údaje, ne výsledek ověření v evropském systému VIES.
+- **Platné DIČ nebo IČ DPH** – rozhoduje výsledek ověření ve VIES. Neplatné číslo tuto podmínku nesplní.
 
-Ve FAPI můžete v prodejním formuláři nastavit, jakým způsobem se má nakládat s DPH u zahraničních klientů. Jde o tzv. _přenesenou daňovou povinnost_ a příslušné nastavení najdete v podobě stejnojmenného parametru v nastavení prodejního formuláře (záložka **Platba, doprava a fakturace**).
+U slovenského zákazníka se pro obě volby týkající se DIČ používá **IČ DPH**, nikoli slovenské DIČ.
 
-![Fakturace do zahraničí](/assets/articles/16f2ff8837eb0441.png)
+:::caution
+**Výpadek VIES není totéž co neplatné číslo.** Při výpadku může FAPI použít dříve uložený výsledek. Pokud ověření selže a použitelný výsledek chybí, může se doklad vystavit v režimu přenesené daňové povinnosti. Takový doklad zkontrolujte.
+:::
 
-Nastavení ovlivňuje, jak bude účtováno DPH v daňových dokladech pro zahraniční klienty. Při nastavování si musíte být vědomi právních a zákonných požadavků a zvolit nastavení podle předmětu plnění, místa plnění, toho, zda jste jako dodavatel plátce, či neplátce DPH a zda je odběratel nepodnikající fyzická osoba, podnikatel v rámci EU, nebo mimo EU. Vybrat můžete jeden z těchto režimů:
+U zákazníků mimo EU se FAPI neřídí stejnými podmínkami pro identifikační čísla. Záleží také na tom, zda je země doručení v EU. Neodvozujte proto správný režim jen z vyplněného čísla.
 
--   **nikdy nepoužívat** - DPH bude přidáno do každého daňového dokladu. Toto nastavení můžete použít např. tehdy, když je místo plnění v tuzemsku (typicky třeba u seminářů a školení).
--   **používat u všech zahraničních klientů** - U zahraničních klientů nebude DPH na daňovém dokladu nikdy uvedeno. V praxi má tento režim velmi okrajové využití.
--   **používat u zahraničních klientů, kteří vyplní DIČ nebo IČ DPH** - DPH nebude na daňovém dokladu uvedeno, pokud klient v objednávce vyplní pole DIČ, resp. IČ DPH (u slovenských subjektů). Jinými slovy, je-li odběratelem plátce DPH, daňový doklad se vystaví bez DPH.
--   **používat u zahraničních klientů, kteří vyplní IČ** - DPH nebude na daňovém dokladu uvedeno, pokud klient v objednávce vyplní pole IČ. Používá se v případech, kdy má daňová povinnost přecházet na jakoukoli osobu povinnou k dani (podnikatele).
--   **používat u zahraničních klientů, kteří mají platné DIČ nebo IČ DPH (ověření se provádí v registru VIES)** - DPH nebude na daňovém dokladu uvedeno, pokud je DIČ zadané v objednávkovém formuláři nalezeno v registru Evropské databáze VIES (ověření se provádí automaticky ihned po zadání DIČ). Jestliže zadané DIČ není platné, vystaví se daňový doklad s DPH. Při nedostupnosti VIESu se ověření sice nezdaří, ale doklad se vystaví v režimu reverse charge.
+Klikněte na **Uložit formulář**. Poté zkontrolujte nastavení účtu.
+
+## Kontrola kurzu
+
+V nabídce **Nastavení → <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">Nastavení fakturace</a>** zkontrolujte část **Kurzy měn**. Zde určíte, jaký <a href="/article/22-kurzy-men" target="_blank" rel="noopener">kurz pro přepočet</a> má FAPI použít. Při automatické volbě měny zkontrolujte také přiřazení v části **Měny států**. Změny potvrďte tlačítkem **Uložit nastavení**.
+
+## Údaje pro mezinárodní platební styk
+
+Pokud přijímáte platby převodem, zkontrolujte <a href="/article/280-jak-na-zmenu-bankovniho-uctu" target="_blank" rel="noopener">bankovní spojení</a> pro každou nabízenou měnu. I když na jeden účet přijímáte koruny i eura, zadejte ho zvlášť pro CZK a zvlášť pro EUR.
+
+1. V nabídce **Nastavení → <a href="https://web.fapi.cz/settings/importers?projectId=all" target="_blank" rel="noopener">Způsoby platby</a>** najděte část **Bankovní převod**.
+2. U příslušné měny zkontrolujte **IBAN** (mezinárodní číslo účtu) a **BIC/SWIFT** (kód banky) podle údajů své banky. Pokud měna chybí, klikněte na **Přidat**, vyberte měnu a doplňte bankovní spojení.
+3. Klikněte na **Uložit**. Pokud má váš <a href="/article/132-projekty" target="_blank" rel="noopener">projekt</a> vlastní bankovní spojení, zkontrolujte i to.
+
+Do e-mailu s platebními údaji můžete vložit také <a href="/article/335-zastupne-symboly-v-e-mailovych-sablonach-a-upominkach" target="_blank" rel="noopener">zástupné symboly</a> `{iban}` a `{swift}`.
+
+## Jak nastavení ověříte
+
+Na neveřejném formuláři v <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovacím režimu</a> nejprve zkontrolujte příjemce zpráv a navazující akce. Potom proveďte <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">zkušební objednávku</a> na vlastní e-mail. Pro kontrolu údajů k převodu nemusíte posílat peníze.
+
+V příkladu se Slovenskem ověřte, že zákazník může vybrat Slovensko a vidí cenu v EUR. Na vystaveném dokladu zkontrolujte slovenštinu, částku v EUR, režim DPH a při platbě převodem účet pro eura.
+
+## Když vystavujete fakturu ručně
+
+Při <a href="/article/299-jak-vystavit-fakturu-rucne-ve-fapi" target="_blank" rel="noopener">ručním vystavení faktury</a> zkontrolujte přímo na dokladu pole **Měna** a **Jazyk faktury**. Výchozí jazyk pro ruční fakturaci nastavíte v nabídce **Nastavení → <a href="https://web.fapi.cz/settings/?projectId=all" target="_blank" rel="noopener">Nastavení fakturace</a>** v poli **Jazyk faktur**. Změnu potvrďte tlačítkem **Uložit nastavení**.
+
+![Pole Měna při ručním vystavení faktury](/assets/articles/ba2f4363673a017f.png)
