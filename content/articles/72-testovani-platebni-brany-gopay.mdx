@@ -1,9 +1,9 @@
 ---
-title: Testovacího profil u platební brány GoPay
+title: Jak otestovat platbu přes GoPay ve FAPI
 url: /article/72-testovani-platebni-brany-gopay
 redirects:
   - "/article/382-testovani-platebni-brany-gopay"
-description: Pokud používáte GoPay přes certifikované řešení FAPI (Seznam certifikovaných dodavatelů GoPay), není provádění testovacích plateb povinné. Testovací profil u pl
+description: Jak propojit testovací profil GoPay s prodejním formulářem ve FAPI a ověřit úspěšnou platbu, zamítnutí i vypršení časového limitu bez převodu peněz.
 category: Platební brány (platba kartou)
 categorySlug: 309-platebni-brany
 categorySlugs:
@@ -12,14 +12,16 @@ categorySlugs:
   - 10-propojeni-s-externimi-systemy
   - 12-testovani
 keywords:
-  - Testovacího profil u platební brány GoPay
+  - Testovací profil u platební brány GoPay
+  - Testovací platba kartou
+  - GoPay sandbox
   - Platební brány (platba kartou)
   - Platby
   - Propojení s jinými systémy
   - Testování
 sourceUrl: https://napoveda.fapi.cz/article/72-testovani-platebni-brany-gopay
 order: 7
-updatedAt: 2026-07-13T09:30:17Z
+updatedAt: 2027-01-02T08:37:17Z
 legacyAnchors:
   - id: Kdy-m-smysl-testovac-profil-vyut-zrKhi
     tag: h2
@@ -52,133 +54,78 @@ legacyAnchors:
     occurrence: 0
     headingIndex: 5
 ---
-Pokud používáte GoPay přes **certifikované řešení FAPI** ([Seznam certifikovaných dodavatelů GoPay](https://help.gopay.com/cs/s/ve)), **není provádění testovacích plateb povinné**. Testovací profil u platební brány GoPay máte *k dispozici vždy a není potřeba si jej samostatně zakládat.*
-
-Provádění testovacích plateb je **povinné** pouze pro ty, kteří GoPay integrují **vlastním řešením mimo FAPI**.
-
-V praxi jde o možnost získat přístup do testovacího režimu GoPay, kde lze provádět platby pomocí **fiktivních platebních údajů.**
-
-Ve FAPI je tedy testovací profil pouze **dobrovolnou možností** pro ty, kteří si chtějí propojení zkoušet v testovacím prostředí.
+Platbu kartou si můžete vyzkoušet bez převodu peněz. Potřebujete k tomu **testovací propojení s GoPay** a prodejní formulář, který toto propojení používá.
 
 :::caution
-Testovací platební brána je prostředí, které vypadá stejně jako reálná platební brána, ale pracuje s fiktivními platbami. K reálným finančním tokům zde tedy nedochází.
-
-Testovací prostředí je **simulační a může se v detailech lišit od produkčního provozu**, například v rychlosti odezvy nebo způsobu zobrazení. Není určeno k ověření produkční platby.
-
-GoPay testovací platby podrobně popisuje zde:
-
-[https://help.gopay.com/cs/tema/integrace-platebni-brany/technicky-popis-integrace-platebni-brany/provadeni-plateb-v-testovacim-prostredi](https://help.gopay.com/cs/tema/integrace-platebni-brany/technicky-popis-integrace-platebni-brany/provadeni-plateb-v-testovacim-prostredi)
+**Testovací režim formuláře sám o sobě nepřepne bránu GoPay do testovacího režimu.** Použijte samostatný formulář, ke kterému nemají přístup zákazníci. Než odešlete objednávku, zkontrolujte oba režimy i to, komu se odešlou zprávy a jaké akce se spustí.
 :::
+
+- [Kdy má smysl platbu vyzkoušet](#Kdy-m-smysl-testovac-profil-vyut-zrKhi)
+- [Jak propojit GoPay a nastavit formulář](#Vytvoen-testovacho-propojen-s-platebn-brnou-GoPay--PrYSJ)
+- [Jak ověřit výsledek platby](#Testovac-scn-AqQOC)
 
 ## Kdy má smysl testovací profil využít
 
-Testovací prostředí doporučujeme hlavně v těchto situacích:
+FAPI patří mezi [certifikované dodavatele GoPay](https://help.gopay.com/cs/articles/16847440-seznam-certifikovanych-dodavatelu-gopay). Podle [pravidel GoPay pro certifikovaná řešení](https://help.gopay.com/cs/articles/16847051-obecny-postup-integrace) proto testování integrace není povinné. Hodí se ale, když chcete projít platbou jako zákazník a ověřit, že se faktura označí jako zaplacená.
 
--   chcete si sami projít celý platební proces před spuštěním prodeje,
--   chcete ověřit, že se po platbě správně označí faktura jako zaplacená,
--   chcete zkontrolovat, že se po platbě spouští návazné akce (např. e-mail, skript, přístup do členské sekce).
-
-Pokud testovací profil nepotřebujete, stačí po napojení GoPay provést běžnou zkušebni objednávku v produkčním režimu.
-
-:::tip
-**Proces objednávky je možné otestovat i bez testovací profilu.**
-
-Testovací režim využijete nejen při integraci platební brány. Testovací platby lze provádět kdykoli v průběhu používání FAPI, např. když ověřujete funkčnost prodejního procesu u nového prodejního formuláře. Více se tomuto tématu věnuje článek:
-
-[https://napoveda.fapi.cz/article/90-testovani-celeho-online-prodejniho-procesu](/article/90-testovani-celeho-online-prodejniho-procesu)
-:::
+Chcete vyzkoušet jen to, co se stane po zaplacení, například doručení e-mailu? V takovém případě můžete <a href="/article/90-testovani-celeho-online-prodejniho-procesu" target="_blank" rel="noopener">otestovat prodejní proces</a> i bez GoPay. Ručním označením faktury jako zaplacené ale neověříte propojení s bránou.
 
 ## Vytvoření testovacího propojení s platební bránou GoPay
 
-Ve FAPI v nabídce **Nastavení -\> Propojení aplikací** stiskněte tlačítko **Nové propojení s GoPay**.
+Pokud ještě nemáte obchodní účet GoPay, začněte <a href="/article/56-zalozeni-a-integrace-platebni-brany-gopay" target="_blank" rel="noopener">založením účtu u GoPay</a>. Pokud už máte ve FAPI uložené testovací propojení pro danou doménu, přejděte rovnou k nastavení formuláře.
 
-![Testovacího profil u platební brány GoPay](/assets/articles/5c39496b570c0bfc.png)
+**Připravte si testovací údaje a propojte GoPay s FAPI**
 
-Na následující stránce vyplňte údaje nezbytné pro vytvoření propojení se službou GoPay **v testovacím režimu.**
+1. V obchodním účtu GoPay otevřete **Nastavení → E-shopy**. U svého e-shopu vyberte ze seznamu akcí **Testovací rozhraní**. Podívejte se, [kde v GoPay najdete testovací údaje](https://help.gopay.com/cs/articles/16846879-jak-nastavim-testovaci-udaje-e-shopu). Pokud jste od GoPay dostali testovací integrační soupis, najdete je i v něm.
+2. Ve FAPI v nabídce **Nastavení →** <a href="https://web.fapi.cz/settings/connections" target="_blank" rel="noopener">Propojení aplikací</a> klikněte na **Nové propojení s GoPay**.
 
-![Testovacího profil u platební brány GoPay](/assets/articles/8ed9f37548a8b855.png)
+   ![Tlačítko Nové propojení s GoPay v přehledu propojení aplikací](/assets/articles/5c39496b570c0bfc.png)
 
-Do zobrazeného formuláře vyplňte všechny požadované údaje - doménu, na které budete platební bránu využívat, přístupové údaje (naleznete je v testovacím integračním soupisu zaslaném od společnosti GoPay nebo ve vašem GoPay účtu v sekci Integrace) a režim brány (pro potřeby testování vyberte **testovací režim**).
+   <a href="/assets/articles/5c39496b570c0bfc.png" target="_blank" rel="noopener">Zvětšit obrázek s tlačítkem pro nové propojení</a>
 
-Vyplněné hodnoty uložte stiskem tlačítka **Uložit nastavení**.
+3. Do pole **Doména** zadejte doménu svého prodejního webu. Z GoPay zkopírujte testovací hodnoty **Client ID**, **Client Secret** a **GoId** do stejnojmenných polí. Nepoužívejte provozní údaje.
+4. V poli **Režim** vyberte **testovací režim** a klikněte na **Uložit nastavení**.
 
+   ![Nové propojení s GoPay s vybraným testovacím režimem a tlačítkem Uložit nastavení](/assets/articles/8ed9f37548a8b855.png)
 
+   <a href="/assets/articles/8ed9f37548a8b855.png" target="_blank" rel="noopener">Zvětšit obrázek s nastavením režimu GoPay</a>
+
+**Nastavte prodejní formulář**
+
+1. Ve FAPI přejděte do **Prodej →** <a href="https://web.fapi.cz/forms/" target="_blank" rel="noopener">Prodejní formuláře</a> a otevřete úpravu formuláře určeného pro zkoušku.
+2. V kroku **1. Základní nastavení** přepněte **Režim formuláře** na <a href="/article/66-testovaci-rezim-prodejniho-formulare" target="_blank" rel="noopener">testovací</a>. Pro nové objednávky se pak použije <a href="/article/16-ciselne-rady" target="_blank" rel="noopener">testovací sada číselných řad</a>, kterou potřebujete mít v účtu.
+3. V kroku **3. Platba, doprava a fakturace** vyberte v poli **Platební brána** testovací propojení s GoPay. Pro zkoušku kartou zaškrtněte **Online platební karta (ihned)**.
+4. Klikněte na **Uložit formulář**. Formulář znovu otevřete a zkontrolujte, že v prvním i třetím kroku vidíte testovací režim.
+
+:::caution
+Pokud vás FAPI upozorní na rozdílné režimy, **formulář se i přesto uloží**. Než budete pokračovat, opravte nastavení. Na produkční bráně byste mohli zaplatit skutečnými penězi.
+:::
 
 ## Možnosti testování
 
-V testovací režimu si můžete ověřit zpracování těchto události při:
+Pro každou zkoušku použijte novou objednávku. Výsledek platby testovací kartou závisí na **konečné částce objednávky**. Zkontrolujte ji proto ještě před odesláním objednávky.
 
--   úspěšném zaplacení objednávky (stav PAID),
--   zrušení platby (stav CANCELED),
--   vypršení časového limitu platby (stav TIMEOUTED).
+### Zaplacení objednávky (stav PAID)
 
+1. Pro úspěšnou platbu nastavte cenu tak, aby částka na bráně končila na **,00**, například **10,00 Kč**.
+2. Vyplňte připravený prodejní formulář, použijte vlastní e-mail, zvolte platbu kartou a objednávku odešlete.
+3. Na testovací bráně použijte výhradně [testovací kartu z nápovědy GoPay](https://help.gopay.com/cs/articles/16847061-provadeni-plateb-v-testovacim-prostredi) a platbu potvrďte. Pokud si nejste jistí, že jste na testovací bráně, žádné údaje nezadávejte.
+4. V administraci FAPI ověřte, že je faktura k této objednávce zaplacená. V detailu dokladu <a href="/article/107-kontrola-provedene-akce-po-zaplaceni-faktury" target="_blank" rel="noopener">zkontrolujte průběh nastavených akcí</a>. Pokud jste například nastavili odeslání e-mailu po zaplacení, ověřte i jeho doručení do své schránky.
 
+![Tabulka GoPay s testovacími kartami a koncovkami částek pro úspěšnou a zamítnutou platbu](/assets/articles/4cbdd1571ae4e46b.png)
 
-Samotný postup testování je stejný jako při běžném testování prodejního procesu ve FAPI. Vytvoříte testovací objednávku, projdete platbou a následně zkontrolujete stav faktury a navazující akce.
+<a href="/assets/articles/4cbdd1571ae4e46b.png" target="_blank" rel="noopener">Zvětšit tabulku testovacích plateb GoPay</a>
 
-Podrobný návod najdete zde:
+### Zrušení platby (stav CANCELED)
 
-👉 [**Testování celého online prodejního procesu**](/article/90-testovani-celeho-online-prodejniho-procesu?utm_source=chatgpt.com).
+Pro zamítnutí platby kartou připravte objednávku s částkou končící na **,04**. Použijte stejnou testovací kartu jako při úspěšné platbě. Samotné zavření okna není spolehlivý způsob, jak vyzkoušet zamítnutí.
 
-:::tip
-Důležité je v prodejním formuláři, u kterého testování provádíte v **3\. kroku Platba, doprava a fakturace** nastavit **testovací režim** a aktivovat alespoň jednu platební metodu zajišťovanou platební bránou GoPay.
-:::
+Ověřte, že faktura zůstala nezaplacená a akce vázané na zaplacení se nespustily. Při návratu z brány se podle nastavení formuláře může zobrazit <a href="/article/102-prehled-objednavky" target="_blank" rel="noopener">přehled objednávky</a> nebo vaše chybová stránka.
 
-![Testovacího profil u platební brány GoPay](/assets/articles/cc45fce12173a4d3.png)
+### Vypršení časového limitu platby (stav TIMEOUTED)
 
-Po vytvoření objednávky, na které si proces testujete si můžete odzkoušet tyto stavy:
-
-Objednávku tvořte přes prodejní formulář, v kterém jste si nastavili testovací bránu.
-
-
-
-1.  ### Zaplacení objednávky (stav PAID)
-
-
-Po přesměrování na testovací platební bránu GoPay dokončete zaplacení - stiskněte tlačítko **Zaplatit** (na testovacím serveru GoPay se používají fiktivní peníze).
+U další objednávky zavřete okno prohlížeče s testovací bránou bez zadání platebních údajů. Pro tento [testovací scénář GoPay](https://help.gopay.com/cs/articles/16847061-provadeni-plateb-v-testovacim-prostredi) počítejte přibližně s hodinou. Po vypršení limitu zkontrolujte, že ani tato faktura není zaplacená.
 
 :::tip
-Při platbě platební kartou použijte údaje testovacích platebních karet z článku [Provádění plateb v testovacím prostředí](https://help.gopay.com/cs/tema/integrace-platebni-brany/technicky-popis-integrace-platebni-brany/provadeni-plateb-v-testovacim-prostredi) v nápovědě GoPay.
-
-![Testovacího profil u platební brány GoPay](/assets/articles/4cbdd1571ae4e46b.png)
-:::
-
-![Testovacího profil u platební brány GoPay](/assets/articles/048ecd009c49df55.png)
-
-
-
-2.  ### Zrušení platby (stav CANCELED)
-
-
-Po potvrzení objednávky, jste přesměrování na okno testovací platební brány GoPay, které pak zrušte křížkem v pravém horním rohu nebo vyplňte neplatné údaje platební karty (podle [nápovědy GoPay](https://help.gopay.com/cs/tema/integrace-platebni-brany/technicky-popis-integrace-platebni-brany/provadeni-plateb-v-testovacim-prostredi)).
-
-![Testovacího profil u platební brány GoPay](/assets/articles/cd0d6d13b16367bb.png)
-
-Správně by se vám pak měla objevit tato hláška:
-
-![Testovacího profil u platební brány GoPay](/assets/articles/7d884323ecdb47e6.png)
-
-**Po nedokončené platbě** se pak zobrazí **přehledová stránka objednávky**, která klienta informuje o vytvořené objednávce a dává mu znovu možnost uhradit.
-
-Více zde: [https://napoveda.fapi.cz/article/102-prehled-objednavky](/article/102-prehled-objednavky)
-
-nebo je klient přesměrován na vaši vlastní chybovou stránku.
-
-
-
-3.  ### Vypršení časového limitu platby (stav TIMEOUTED)
-
-
-Po přesměrování na platební bránu GoPay platbu nedokončete a platební okno ponechte bez vyplnění.
-
-Po uplynutí časového limitu platební brány (přibližně 60 minut) GoPay automaticky označí platbu jako **TIMEOUTED** a tento stav se následně propíše i do FAPI.
-
-Pro stav CREATED, tedy vytvoření žádosti pro platbu je defaultní životnost 60 minut.
-
-Objednávka je i tak vytvořená a klient o ní dostává informaci do svého e-mailu.
-
-
-
-:::tip
-Pokud jste proces testování dokončili, doporučujeme prodejní formulář správně **nastavit na produkční režim platební brány.**
+**Před spuštěním prodeje** zkontrolujte, že formulář pro zákazníky je v produkčním režimu a že jste v něm vybrali <a href="/article/56-zalozeni-a-integrace-platebni-brany-gopay" target="_blank" rel="noopener">produkční propojení s GoPay</a> s provozními údaji. Testovací platba neověří funkčnost produkční brány.
 :::
